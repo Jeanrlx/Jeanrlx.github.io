@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jean · JantheSec | Cyber Defense Analyst</title>
+<meta name="description" content="Jean (JantheSec), Cyber Defense Analyst em São Paulo. Portfólio e caderno de estudos de cybersecurity: CSIRT, forense, pentest e AI security.">
+<meta name="author" content="Jean · JantheSec">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://jeanrlx.github.io/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="JantheSec">
+<meta property="og:title" content="Jean · JantheSec | Cyber Defense Analyst">
+<meta property="og:description" content="Portfólio e caderno de estudos de cybersecurity: CSIRT, forense, pentest e AI security.">
+<meta property="og:url" content="https://jeanrlx.github.io/">
+<meta property="og:image" content="https://jeanrlx.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: um caderno quadriculado. Coluna única de leitura, seções como "páginas" com margem vermelha à esquerda; skills e matérias em grades que viram uma coluna no celular. */
+:root{
+  --paper:#f6f6f5;
+  --grid:#e7e7e5;
+  --ink:#111111;
+  --muted:#5f5f5c;
+  --pen:#111111;
+  --margin:#8a8a86;
+  --marker:#d9d9d6;
+  --card:#ffffff;
+  --line:#d4d4d1;
+  --font-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d0d0d; --grid:#1a1a1a; --ink:#f2f2f0; --muted:#a3a3a0; --pen:#f2f2f0;
+    --margin:#6e6e6b; --marker:#3a3a38; --card:#161616; --line:#2c2c2b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d0d0d; --grid:#1a1a1a; --ink:#f2f2f0; --muted:#a3a3a0; --pen:#f2f2f0;
+  --margin:#6e6e6b; --marker:#3a3a38; --card:#161616; --line:#2c2c2b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:1rem; line-height:1.6;
+}
+a{color:var(--pen)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--pen);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.ph{background:repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--margin) 14%, transparent) 6px 12px);border:1px dashed var(--margin);border-radius:4px;padding:0 .3em;color:var(--ink)}
+.mono{font-family:var(--font-mono)}
+
+/* topo */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--paper)}
+header.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:color-mix(in srgb, var(--paper) 88%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+.logo{font-family:var(--font-mono);font-weight:600;text-decoration:none;color:var(--ink)}
+.logo b{color:var(--pen)}
+nav ul{list-style:none;display:flex;gap:20px;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero .wrap{padding-block:72px 56px;display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:center}
+.hero .wrap > *{min-width:0}
+.hero-foot{grid-column:1 / -1;display:flex;flex-direction:column;gap:40px}
+.hero-foot .tags{margin-top:0;justify-content:center}
+.tags li.typing::after,.tags li.caret::after{content:"▌";margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tags li{transition:opacity .2s}
+@media (prefers-reduced-motion: reduce){.tags li.caret::after,.tags li.typing::after{animation:none}}
+.hero-foot .xp{margin-top:0}
+.eyebrow{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem, 6vw, 4.2rem);line-height:1.02;margin:.3em 0 .35em;text-wrap:balance;letter-spacing:-.02em}
+h1 mark{background:linear-gradient(transparent 55%, var(--marker) 55% 92%, transparent 92%);color:inherit;padding:0 .08em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:56ch}
+.tags{display:flex;flex-wrap:nowrap;gap:6px;margin-top:20px;padding:0 0 2px;list-style:none;overflow-x:auto;scrollbar-width:none}
+.tags::-webkit-scrollbar{display:none}
+.tags li{font-family:var(--font-mono);font-size:.82rem;border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:999px;white-space:nowrap;flex:none}
+.idcard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px;position:relative;transform:rotate(1.2deg);box-shadow:0 10px 30px -18px rgba(10,20,40,.45)}
+.idcard::before{content:"";position:absolute;top:-10px;left:50%;width:90px;height:22px;transform:translateX(-50%) rotate(-2deg);background:color-mix(in srgb, var(--marker) 70%, transparent);opacity:.9}
+.avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--pen);color:var(--card);font-family:var(--font-display);font-weight:800;font-size:2rem}
+.idcard dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:18px 0 0;font-size:.92rem}
+.idcard dt{font-family:var(--font-mono);color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.idcard dd{margin:0;min-width:0;overflow-wrap:anywhere}
+
+/* empresas: únicos elementos coloridos, nas cores de cada marca */
+.xp{margin-top:28px;display:flex;flex-direction:column;gap:10px}
+.xp ul{list-style:none;margin:0;padding:0;display:flex;gap:24px;flex-wrap:wrap}
+.xp li{display:flex;align-items:center;gap:10px}
+.xp b{display:block;font-family:var(--font-display);font-size:1rem;line-height:1.2}
+.xp small{font-family:var(--font-mono);font-size:.72rem;color:var(--muted)}
+.co{--brand:#000;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;flex:none}
+.co-ish{--brand:#1f4fd6;font-size:.82rem}
+.co-vision{--brand:#f26b1d;font-size:1.25rem}
+
+/* coluna lateral do topo: cartão, áreas e empresas */
+.side-col{display:flex;flex-direction:column;gap:24px;min-width:0}
+.areas ul{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
+.areas li{font-family:var(--font-mono);font-size:.86rem;padding:7px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+
+.xp{margin-top:24px}
+.xp ul{flex-direction:row;flex-wrap:nowrap;gap:24px;overflow-x:auto}
+.xp li{flex:none}
+.xp b{display:inline}
+.soon{font-family:var(--font-mono);font-size:.68rem;font-weight:400;border:1px dashed var(--line);padding:1px 6px;border-radius:4px;color:var(--muted);vertical-align:middle;margin-left:6px}
+
+/* trilhas de estudo + roadmap em árvore */
+.tracks{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:12px;margin-bottom:16px}
+.track{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.track:hover{border-color:var(--muted)}
+.track:focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+.track[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.track[aria-selected="true"] .track-meta,.track[aria-selected="true"] .track-kicker{color:color-mix(in srgb, var(--paper) 70%, transparent)}
+.track-kicker{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.track b{font-family:var(--font-display);font-size:1.15rem;line-height:1.2}
+.track-meta{font-family:var(--font-mono);font-size:.76rem;color:var(--muted)}
+.roadmap{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px 20px}
+.rm-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.rm-head h3{font-family:var(--font-display);font-size:1.5rem;margin:0}
+.btn.small{padding:6px 12px;font-size:.84rem}
+.rm-body{position:relative}
+.rm-body::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed var(--line)}
+.rm-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rm-lines path{fill:none;stroke:var(--line);stroke-width:1.5}
+#rm-mods{position:relative;display:flex;flex-direction:column;gap:36px}
+.mod{display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);column-gap:56px;align-items:center}
+.side{display:flex;flex-direction:column;gap:8px;min-width:0}
+.hub{position:relative;z-index:1}
+.hub-btn,.topic-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.hub-btn{background:var(--card);border:1px solid var(--ink);border-radius:6px;padding:10px 12px;font-family:var(--font-mono);font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hub-btn .num{border:1px solid var(--line);border-radius:3px;padding:1px 5px;font-weight:400;color:var(--muted)}
+.hub-btn .lbl{flex:1}
+.hub-btn[style*="--hub"]{background:var(--hub);color:var(--hubtx);border-color:var(--ink)}
+.hub-btn[style*="--hub"] .num{color:inherit;border-color:currentColor;opacity:.75}
+.hub-btn[style*="--hub"]:hover{background:var(--hub);filter:brightness(.94)}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:6px;min-width:0}
+.topic-btn{padding:9px 12px;font-size:.92rem}
+.topic-btn:hover,.hub-btn:hover{background:var(--paper)}
+.hub-btn:focus-visible,.topic-btn:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+.chev{font-family:var(--font-mono);color:var(--muted);transition:transform .15s}
+[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.topic[data-open="true"]{border-color:var(--ink)}
+.proj{position:relative;z-index:1;justify-self:center;width:min(100%, 440px);background:var(--paper);border:1px dashed var(--ink);border-radius:6px;padding:10px 14px}
+.proj small{display:block;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.proj b{font-size:.95rem}
+.refs{margin-top:20px;font-size:.86rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.refs span{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+@media (max-width: 760px){
+  .tracks{grid-template-columns:1fr}
+  .rm-body::before,.rm-lines{display:none}
+  .mod{grid-template-columns:1fr;row-gap:8px}
+  .mod .hub{order:-1}
+  .mod:not(.open) .side{display:none}
+  .side.right{margin-top:-0px}
+}
+
+.about{max-width:62ch;margin-top:12px;display:flex;flex-direction:column;gap:14px;font-size:1.05rem}
+.about p{margin:0}
+
+/* materiais dos tópicos */
+.has-mat{font-family:var(--font-mono);font-size:.66rem;color:var(--muted);margin-left:auto;margin-right:6px}
+
+.about-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:20px}
+.about em{font-style:normal;font-weight:600;background:linear-gradient(transparent 62%, var(--marker) 62% 92%, transparent 92%)}
+.photo{margin:0;border:1px dashed var(--muted);border-radius:8px;background:repeating-linear-gradient(-45deg, transparent 0 8px, var(--grid) 8px 16px);display:grid;place-items:center;min-width:0}
+.photo span{font-family:var(--font-mono);font-size:.74rem;color:var(--muted);background:var(--paper);padding:2px 8px;border-radius:4px}
+.photo-main{aspect-ratio:4/5;width:100%;max-width:360px;justify-self:end}
+.timeline{list-style:none;margin:24px 0 0;padding:0 0 0 28px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:56px}
+.job{position:relative;display:flex;flex-direction:column;gap:14px;min-width:0}
+.job::before{content:"";position:absolute;left:-34px;top:16px;width:11px;height:11px;box-sizing:border-box;border-radius:50%;background:var(--paper);border:1.5px solid var(--muted);box-shadow:0 0 0 4px var(--paper);transition:border-color .2s}
+.job.on::before{border-color:var(--ink)}
+.timeline{position:relative}
+.tl-fill{position:absolute;left:-1px;top:0;width:1px;height:0;background:var(--ink);pointer-events:none}
+.tl-dot{position:absolute;left:-6px;top:0;width:11px;height:11px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--paper);pointer-events:none;will-change:transform;z-index:1}
+.job-head{display:flex;align-items:center;gap:12px}
+.job-head h3{font-family:var(--font-display);font-size:1.3rem;margin:0;line-height:1.2}
+.when{font-family:var(--font-mono);font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;min-width:0}
+.gallery .photo{flex:none;width:150px;height:200px;scroll-snap-align:start}
+.gallery .photo.wide{width:300px}
+.gallery .photo.has{width:180px;height:240px;border:1px solid var(--line);background:none;overflow:hidden}
+.photo.has img{width:100%;height:100%;object-fit:cover;display:block}
+.job h4{font-family:var(--font-mono);font-size:1rem;margin:6px 0 0}
+.bullets{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;max-width:70ch;color:var(--muted)}
+.bullets li{position:relative;padding-left:20px}
+.bullets li::before{content:"▸";position:absolute;left:0;color:var(--ink)}
+@media (max-width: 760px){ .about-grid{grid-template-columns:1fr} .photo-main{max-width:320px} .timeline{padding-left:20px} .job::before{left:-26px} }
+
+.avatar{object-fit:cover;display:block}
+.pic{margin:0;min-width:0}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.pic-main{aspect-ratio:4/5;object-position:center top;width:100%;max-width:360px;justify-self:end}
+.pic figcaption{font-family:var(--font-mono);font-size:.74rem;color:var(--muted);margin-top:8px}
+.moments{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:14px;margin-top:40px}
+.moments .pic img{aspect-ratio:3/4;height:auto}
+.moments .pic:nth-child(even){transform:translateY(18px)}
+@media (max-width: 760px){ .pic-main{justify-self:start;max-width:320px} .moments{grid-template-columns:repeat(4, 70%);overflow-x:auto;scroll-snap-type:x mandatory} .moments .pic{scroll-snap-align:start} .moments .pic:nth-child(even){transform:none} }
+
+.profile{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;justify-self:center;width:100%;max-width:320px}
+.profile-photo{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 40%;border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(0,0,0,.55);transform:rotate(-1.5deg)}
+.profile-id{display:flex;flex-direction:column;gap:2px}
+.profile-id .hi{font-family:var(--font-mono);font-size:.78rem;color:var(--muted)}
+.profile-id strong{font-family:var(--font-display);font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+
+.profile-id .role{font-family:var(--font-mono);font-size:.82rem;color:var(--muted)}
+.profile-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pbtn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.88rem;background:var(--card);transition:background .15s,color .15s,transform .15s}
+.pbtn svg{width:16px;height:16px}
+.pbtn:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
+.pbtn.ph{border-style:dashed;cursor:default}
+@media (prefers-reduced-motion: reduce){ .pbtn:hover{transform:none} }
+
+.practice{color:var(--ink);font-size:.84rem}
+.practice b{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.rm-base{margin:4px 0 0;font-size:.84rem;color:var(--muted);max-width:70ch}
+.xp ul{justify-content:center}
+.xp{align-items:center}
+
+
+/* tópicos com assuntos + painel lateral */
+.topic-btn .tt{flex:1;min-width:0}
+.topic-btn .cnt{font-family:var(--font-mono);font-size:.7rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.topic.active,.hub-btn.active{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.topic.active > .topic-btn{background:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 10px 12px}
+.chips[hidden]{display:none}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;font-size:.8rem;line-height:1.3;padding:5px 9px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--ink)}
+.chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:focus-visible,.dr-row:focus-visible,.dr-back:focus-visible,.dr-close:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+.drawer{position:fixed;top:0;right:0;z-index:60;height:100vh;height:100dvh;width:min(440px,100vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-12px 0 40px rgba(0,0,0,.08);transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;overscroll-behavior:contain}
+.drawer.open{transform:none}
+.dr-backdrop{display:none}
+@media (max-width:760px){.dr-backdrop:not([hidden]){display:block;position:fixed;inset:0;z-index:59;background:rgba(0,0,0,.25)}}
+.dr-close{all:unset;cursor:pointer;position:sticky;top:0;float:right;margin:14px 14px 0 0;width:36px;height:36px;display:grid;place-items:center;font-size:1.5rem;border-radius:50%;background:var(--card);color:var(--ink)}
+.dr-close:hover{background:var(--paper)}
+.dr-body{padding:28px 28px 40px}
+.dr-kicker{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.dr-body h3{font-family:var(--font-display);font-size:1.75rem;line-height:1.1;margin:0 0 12px;overflow-wrap:anywhere}
+.dr-desc{margin:0 0 16px;color:var(--ink);line-height:1.6}
+.dr-practice{margin:0 0 18px;padding:12px 14px;border:1px dashed var(--ink);border-radius:6px;font-size:.92rem;display:flex;flex-direction:column;gap:4px}
+.dr-practice b{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+.dr-back{all:unset;cursor:pointer;font-size:.85rem;color:var(--muted);margin-bottom:14px;display:inline-block}
+.dr-back:hover{color:var(--ink)}
+.dr-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.dr-sec{margin-top:18px}
+.dr-h{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.dr-rows{display:flex;flex-direction:column;gap:6px}
+.dr-row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:6px;font-size:.92rem}
+.dr-row span:first-child{flex:1}
+.dr-row small{font-family:var(--font-mono);color:var(--muted);font-size:.72rem}
+.dr-row:hover{border-color:var(--ink);background:var(--paper)}
+.dr-empty{color:var(--muted);font-size:.9rem}
+.mrow{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);background:var(--card);margin-bottom:8px;transition:border-color .15s,transform .15s}
+.mrow:hover{border-color:var(--ink);transform:translateY(-1px)}
+.mthumb{position:relative;flex:none;width:112px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;background:var(--paper);border:1px solid var(--line);text-align:center;padding:4px;box-sizing:border-box}
+.mthumb b{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase}
+.mthumb i{font-style:normal;font-family:var(--font-mono);font-size:.58rem;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow.vid .mthumb{background:#0f0f0f;border-color:#0f0f0f;background-image:radial-gradient(circle at 80% 20%, #3a3a3a 0, transparent 50%),repeating-linear-gradient(135deg,#171717 0 8px,#121212 8px 16px)}
+.mrow.vid .mthumb i{position:absolute;left:6px;bottom:4px;color:#ddd;text-align:left;max-width:60%}
+.mplay{width:34px;height:24px;border-radius:7px;background:#ff0033;display:grid;place-items:center}
+.mplay::after{content:"";border-left:9px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.mbadge{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.8);color:#fff;font-family:var(--font-mono);font-size:.52rem;padding:1px 4px;border-radius:3px;text-transform:uppercase}
+.mtext{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mtext strong{font-size:.88rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mtext small{font-size:.74rem;color:var(--muted)}
+.mgo{color:var(--muted);font-family:var(--font-mono);padding-right:4px}
+@media (min-width:1280px){
+  body.dr-on #estudos{padding-right:440px;transition:padding-right .28s ease}
+}
+@media (max-width:760px){
+  .drawer{top:auto;bottom:0;height:88vh;height:88dvh;width:100vw;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;transform:translateY(100%)}
+  .drawer.open{transform:none}
+  .dr-body{padding:20px 18px 32px}
+  .dr-body h3{font-size:1.45rem}
+}
+@media (prefers-reduced-motion: reduce){ .drawer,.mrow{transition:none} }
+
+/* seções como páginas */
+section.page{padding-block:56px}
+section.page .wrap{border-left:2px solid var(--margin);padding-left:max(24px, env(safe-area-inset-left, 0px))}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem, 4vw, 2.4rem);margin:0;letter-spacing:-.01em}
+.sec-head p{margin:.2em 0 0;color:var(--muted);max-width:60ch}
+.btn{font:600 .92rem var(--font-body);display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fill, minmax(290px, 1fr));gap:16px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.skill .cmd{font-family:var(--font-mono);font-weight:600;font-size:1.15rem;color:var(--pen)}
+.skill .verb{font-family:var(--font-display);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--margin)}
+.skill p{margin:0;color:var(--muted)}
+.skill pre{margin:auto 0 0;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font:400 .82rem var(--font-mono);overflow-x:auto;white-space:pre}
+.skill .out{font-family:var(--font-mono);font-size:.76rem;color:var(--muted)}
+
+/* estudos */
+.subjects{display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));gap:16px}
+.subject{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.subject h3{font-family:var(--font-display);font-size:1.25rem;margin:0}
+.subject .meta{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.78rem;color:var(--muted);gap:8px;flex-wrap:wrap}
+.bar{height:8px;border-radius:999px;background:var(--grid);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--pen)}
+.subject ul{margin:0;padding-left:1.1em;color:var(--muted);font-size:.94rem}
+.subject li.done{text-decoration:line-through;text-decoration-color:var(--margin)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{font-family:var(--font-mono);font-size:.74rem;border:1px dashed var(--line);padding:2px 8px;border-radius:4px}
+.review{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
+.review h3{font-family:var(--font-display);margin:0 0 6px}
+.review p{margin:0 0 14px;color:var(--muted)}
+.ladder{display:grid;grid-template-columns:repeat(5, 1fr);gap:8px}
+.ladder div{border-top:3px solid var(--pen);padding-top:8px;font-family:var(--font-mono);font-size:.85rem}
+.ladder b{display:block;font-family:var(--font-display);font-size:1.4rem;font-variant-numeric:tabular-nums}
+
+/* projetos */
+.carousel{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.projects{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border:1px solid var(--line);border-radius:8px;background:var(--card);min-width:0;outline-offset:4px}
+.projects::-webkit-scrollbar{display:none}
+.project{flex:0 0 100%;scroll-snap-align:center;padding:40px clamp(20px,5vw,56px);display:flex;flex-direction:column;gap:12px;min-width:0;min-height:230px;justify-content:center}
+.project h3{font-family:var(--font-mono);font-size:1.35rem;margin:0}
+.project p{margin:0;color:var(--muted);max-width:60ch;font-size:1.02rem}
+.car-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s}
+.car-btn:hover{background:var(--ink);color:var(--paper)}
+.car-foot{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}
+.car-count{font-family:var(--font-mono);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:6px}
+.car-dots button{width:22px;height:4px;border:0;border-radius:2px;background:var(--line);cursor:pointer;padding:0}
+.car-dots button[aria-current="true"]{background:var(--ink)}
+@media (max-width:560px){.carousel{gap:6px}.car-btn{width:34px;height:34px;font-size:1.2rem}.project{padding:28px 18px}}
+.hook{display:inline-flex;gap:8px;align-items:center;color:var(--ink);border:1px dashed var(--ink);border-radius:999px;padding:5px 12px;background:var(--card)}
+.hook span{font-weight:700}
+
+footer{padding-block:40px;border-top:1px solid var(--line);margin-top:24px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom, 0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:6px;font-weight:600}
+
+@media (max-width: 760px){
+  .hero .wrap{grid-template-columns:1fr;padding-block:44px 32px}
+  .idcard{transform:none}
+  .ladder{grid-template-columns:repeat(3, 1fr)}
+  nav ul{gap:14px}
+}
+@media (prefers-reduced-motion: reduce){ .btn:hover{transform:none} }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio">JantheSec</a>
+    <nav aria-label="Seções">
+      <ul>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#estudos">Estudos</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#carreira">Carreira</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow hook"><span>&gt;_</span> Curiosidade é meu exploit favorito.</div>
+        <h1>O que eu estudo, eu <mark>anoto</mark>, testo e compartilho.</h1>
+        <p class="lead">Oi, eu sou o Jean. Trabalho com cybersecurity dos dois lados: defendo no dia a dia e estudo o ataque para entender como os sistemas realmente quebram. Aqui ficam as skills que uso para aprender de verdade e o caderno das matérias que estou estudando agora.</p>
+      </div>
+      <div class="side-col">
+      <aside class="profile" aria-label="Perfil">
+        <img class="profile-photo" src="img/formatura.jpg" alt="Jean de beca e capelo na formatura">
+        <div class="profile-id">
+          <strong>Jean · JantheSec</strong>
+          <span class="role">Cyber Defense Analyst · São Paulo</span>
+        </div>
+        <div class="profile-links">
+          <a class="pbtn" href="https://github.com/Jeanrlx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+          <a class="pbtn" href="https://www.linkedin.com/in/imjeanrodrigues" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+          <a class="pbtn" href="https://www.youtube.com/@janthesec" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>YouTube</a>
+        </div>
+      </aside>
+      </div>
+      <div class="hero-foot">
+        <ul class="tags" aria-label="Áreas">
+          <li>Pentest</li>
+          <li>Offensive Security</li>
+          <li>Cyber Defense</li>
+          <li>Digital Forensics</li>
+          <li>AI Security</li>
+        </ul>
+        <div class="xp">
+          <span class="eyebrow">Onde já trabalhei</span>
+          <ul>
+            <li><span class="co co-vision" aria-hidden="true">V</span><b>Vision Cybersecurity</b></li>
+            <li><span class="co co-ish" aria-hidden="true">ISH</span><b>ISH Tecnologia</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Skills</h2>
+          <p>Skills pequenas e independentes para agentes de IA. Cada uma faz uma coisa só, para encaixar no seu jeito de trabalhar em vez de impor o meu.</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="copy-install" type="button">Copiar pedido de instalação</button>
+          <a class="btn ghost" href="https://github.com/Jeanrlx">Ver no GitHub</a>
+        </div>
+      </div>
+      <div class="skills">
+        <article class="skill">
+          <span class="verb">Aprenda</span>
+          <div class="cmd">/lesson</div>
+          <p>Monta um material de estudo sobre qualquer tema: mapa de conceitos, glossário, perguntas-guia e fontes primárias para aprofundar.</p>
+          <pre>/lesson o que é kerberoasting</pre>
+          <span class="out">saída: estudos/&lt;tema&gt;/aula.html</span>
+        </article>
+        <article class="skill">
+          <span class="verb">Entenda</span>
+          <div class="cmd">/video-lesson</div>
+          <p>Transforma um tema, link ou PDF num vídeo curto e narrado, com capítulos, para entender a ideia central em poucos minutos.</p>
+          <pre>/video-lesson https://link-do-artigo</pre>
+          <span class="out">saída: estudos/&lt;tema&gt;/video.mp4</span>
+        </article>
+        <article class="skill">
+          <span class="verb">Questione</span>
+          <div class="cmd">/quiz</div>
+          <p>Faz perguntas socráticas, com dicas e correção comentada. Ótimo para entender o código que o agente acabou de gerar.</p>
+          <pre>/quiz src/auth/</pre>
+          <span class="out">saída: conversa guiada + resumo de lacunas</span>
+        </article>
+        <article class="skill">
+          <span class="verb">Fixe</span>
+          <div class="cmd">/spaced-repetition</div>
+          <p>Revisão espaçada no estilo flashcard, com perguntas novas a cada rodada, seguindo os intervalos 1, 3, 7, 15 e 30 dias.</p>
+          <pre>/spaced-repetition csirt</pre>
+          <span class="out">saída: estudos/revisoes.md</span>
+        </article>
+        <article class="skill">
+          <span class="verb">Visualize</span>
+          <div class="cmd">/arch-maps</div>
+          <p>Desenha mapas de arquitetura do seu projeto, claros e enxutos, prontos para colocar na documentação.</p>
+          <pre>/arch-maps fluxo de resposta a incidentes</pre>
+          <span class="out">saída: docs/arquitetura/*.svg</span>
+        </article>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="estudos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Estudos</h2>
+          <p>Os roadmaps do que estou estudando agora. Escolha uma trilha, abra um tópico e clique nos assuntos para ver a explicação e os materiais.</p>
+        </div>
+      </div>
+      <div class="tracks" role="tablist" aria-label="Trilhas de estudo" id="tracks"></div>
+      <div class="roadmap" id="roadmap" role="tabpanel">
+        <div class="rm-head">
+          <div><h3 id="rm-title"></h3><p class="rm-base" id="rm-base"></p></div>
+          <button class="btn ghost small" type="button" id="rm-expand">Expandir tudo</button>
+        </div>
+        <div class="rm-body" id="rm-body">
+          <svg class="rm-lines" id="rm-lines" aria-hidden="true"></svg>
+          <div id="rm-mods"></div>
+        </div>
+      </div>
+      <div class="review">
+        <h3>Como eu reviso</h3>
+        <p>Cada tópico novo entra numa escada de revisão. Se eu erro, ele volta um degrau.</p>
+        <div class="ladder">
+          <div><b>1</b>dia</div>
+          <div><b>3</b>dias</div>
+          <div><b>7</b>dias</div>
+          <div><b>15</b>dias</div>
+          <div><b>30</b>dias</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="projetos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Projetos</h2>
+          <p>Código aberto que nasceu dos estudos.</p>
+        </div>
+      </div>
+      <div class="carousel">
+        <button class="car-btn" type="button" id="proj-prev" aria-label="Projeto anterior">‹</button>
+        <div class="projects" id="proj-track" tabindex="0" aria-label="Projetos, use as setas para navegar">
+        <article class="project" role="group" aria-roledescription="projeto">
+          <h3>jean-skills <span class="soon">repo em breve</span></h3>
+          <p>As skills desta página, prontas para instalar no seu agente de IA.</p>
+        </article>
+        <article class="project" role="group" aria-roledescription="projeto">
+          <h3>second-brain <span class="soon">repo em breve</span></h3>
+          <p>Meu segundo cérebro: um servidor MCP na Cloudflare onde a IA salva e busca minhas notas de estudo.</p>
+        </article>
+        <article class="project" role="group" aria-roledescription="projeto">
+          <h3>ioc-analyzer <span class="soon">em planejamento</span></h3>
+          <p>Recebe um IP, domínio, URL ou hash e cruza a reputação em várias fontes, como VirusTotal, Shodan, AbuseIPDB, IBM X-Force e Hybrid Analysis, num veredito único.</p>
+        </article>
+      </div>
+        <button class="car-btn" type="button" id="proj-next" aria-label="Próximo projeto">›</button>
+      </div>
+      <div class="car-foot"><span class="car-count" id="proj-count">01 / 03</span><div class="car-dots" id="proj-dots"></div></div>
+</div>
+    </div>
+  </section>
+
+  <section class="page" id="sobre">
+    <div class="wrap">
+      <h2>Sobre mim</h2>
+      <div class="about-grid">
+        <div class="about">
+          <p>Comecei pela base. Era <em>suporte de sistemas</em> e estudava programação e banco de dados por conta própria. Na faculdade mergulhei em segurança, e o estudo virou a primeira oportunidade na área.</p>
+          <p>Hoje trabalho com <em>resposta a incidentes</em>. O que mais me destaca é a <em>comunicação</em>: alinhar o time e explicar o que está acontecendo para quem precisa decidir.</p>
+          <p>Gosto dos desafios mais complexos e de tomar a frente de projetos. A <em>curiosidade</em> de explorar o que nem todo mundo vê é o que me puxa para esse lado da força.</p>
+          <p>Quero ser <em>referência em cybersecurity</em>, inspirar outras pessoas e liderar times.</p>
+        </div>
+        <figure class="pic pic-main"><img src="img/retrato.jpg" alt="Jean sorrindo"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="carreira">
+    <div class="wrap">
+      <h2>Minha experiência</h2>
+      <ol class="timeline">
+        <li class="job">
+          <div class="job-head">
+            <span class="co co-vision" aria-hidden="true">V</span>
+            <div><h3>Vision Cybersecurity</h3><span class="when">atual</span></div>
+          </div>
+          <div class="gallery" tabindex="0" aria-label="Fotos na Vision">
+            <figure class="photo has"><img src="img/vision-mesa.jpg" alt="Mesa de trabalho com o kit de boas-vindas da Vision" loading="lazy"></figure>
+            <figure class="photo has"><img src="img/vision-evento.jpg" alt="Jean com crachá de evento" loading="lazy"></figure>
+          </div>
+          <h4>Cyber Defense Analyst</h4>
+          <ul class="bullets">
+            <li>Referência técnica do time: a coordenação me direciona as demandas críticas, e oriento a fila para manter o SLA nos picos.</li>
+            <li>Reduzi de 80% a 90% o ruído das regras que ajustei, revisando até 5+ casos de uso por dia a partir do histórico do SIEM.</li>
+            <li>Investigo de ponta a ponta alertas de EDR e de 7 SIEMs (QRadar, Google SecOps, Sentinel, Elastic, RSA, Securonix e Harpia), com cada caso mapeado no MITRE ATT&amp;CK.</li>
+            <li>Conduzo war rooms de incidentes críticos com o cliente, sustentando a contenção com evidências e fechando o ciclo nos feedbacks.</li>
+            <li>Formei 4+ analistas no onboarding e escrevi playbooks que padronizaram a resposta do time.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <div class="job-head">
+            <span class="co co-ish" aria-hidden="true">ISH</span>
+            <div><h3>ISH Tecnologia</h3></div>
+          </div>
+          <div class="gallery" tabindex="0" aria-label="Fotos na ISH Tecnologia">
+            <figure class="photo has"><img src="img/ish-kit.jpg" alt="Kit de boas-vindas da ISH Tecnologia com notebook, mochila e camisa" loading="lazy"></figure>
+            <figure class="photo has"><img src="img/ish-elevador.jpg" alt="Jean no elevador a caminho do trabalho" loading="lazy"></figure>
+          </div>
+          <h4>Cyber Defense Analyst</h4>
+          <ul class="bullets">
+            <li>Tratei alertas de SIEM e EDR num SOC multicliente, enriquecendo IOCs em fontes de reputação dentro do SLA de cada cliente.</li>
+            <li>Reduzi de 80% a 90% os falsos positivos das regras que ajustei, guiado pelos relatórios de volumetria.</li>
+            <li>Apoiei a torre de Threat Hunting e os war rooms com coleta de evidências e apontamento de falhas de detecção.</li>
+            <li>Ajudei a documentar processos do SOC e formei um novo analista por shadowing na fila.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="dr-backdrop" id="dr-backdrop" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-label="Detalhes" hidden>
+  <button class="dr-close" type="button" aria-label="Fechar painel">×</button>
+  <div class="dr-body" id="dr-body"></div>
+</aside>
+<footer>
+  <div class="wrap">
+    <span class="mono">JantheSec · portfólio e caderno de estudos</span>
+    <a href="https://github.com/Jeanrlx">github.com/Jeanrlx</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden>Pedido copiado</div>
+
+<script>
+const installText = "Clone https://github.com/Jeanrlx/jean-skills e instale as skills seguindo o AGENTS.md do repositório.";
+const btn = document.getElementById('copy-install');
+const toast = document.getElementById('toast');
+function show(msg){ toast.textContent = msg; toast.hidden = false; clearTimeout(show.t); show.t = setTimeout(()=>toast.hidden = true, 2200); }
+btn.addEventListener('click', () => {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(installText).then(() => show('Pedido copiado'), () => show(installText));
+  } else { show(installText); }
+});
+
+const TRACKS = [
+ {id:'csirt', kicker:'Trilha 1 · foco atual', name:'CSIRT e forense', title:'Roadmap de CSIRT e forense',
+  base:'NIST SP 800-61r3, SANS PICERL, MITRE ATT&CK e o roadmap de Cyber Security do roadmap.sh',
+  mods:[
+   {n:'Fundamentos de resposta', d:'Vocabulário, ciclos e papéis. É a base que toda entrevista de CSIRT cobra.',
+    L:[['Evento x incidente','Evento é qualquer ocorrência observável. Incidente é o evento que viola ou ameaça a confidencialidade, integridade ou disponibilidade, ou uma política de segurança.',['NIST SP 800-61r3','CIA'],'Classifique 10 alertas reais do seu dia como evento ou incidente e justifique cada um.'],
+       ['Severidade e prioridade','Severidade mede o impacto técnico; prioridade cruza impacto no negócio com urgência. A matriz define quem é acionado e o SLA de cada nível.',['Matriz de impacto','SLA','P1 a P4'],'Monte uma matriz 4x4 de impacto x urgência para um banco fictício.'],
+       ['Ciclos de resposta','O NIST 800-61r3 alinha a resposta às funções do CSF 2.0 (Govern, Identify, Protect, Detect, Respond, Recover). O SANS usa PICERL: Preparation, Identification, Containment, Eradication, Recovery, Lessons learned.',['CSF 2.0','PICERL'],'Desenhe um mesmo incidente de phishing passando pelas fases do NIST e do SANS.']],
+    R:[['Papéis de um CSIRT','Incident commander, analistas L1/L2/L3, forense, comunicação, jurídico e liderança. Papéis claros evitam decisões duplicadas no meio da crise.',['FIRST','Incident commander','RACI'],'Escreva a matriz RACI de um incidente de ransomware.'],
+       ['Escalonamento','Quando e para quem subir: liderança, jurídico, DPO, clientes e autoridades. Vazamento de dados pessoais tem prazos de comunicação à ANPD.',['LGPD','ANPD','Comunicação'],'Liste os gatilhos que fazem um incidente sair do SOC e chegar à diretoria.'],
+       ['Métricas','MTTD, MTTA, MTTR e taxa de falso positivo mostram se a operação melhora. Métrica boa gera decisão, não só gráfico.',['MTTD','MTTR','Falso positivo'],'Calcule o MTTR do último mês a partir dos tickets fechados.']]},
+   {n:'Telemetria e preparação', d:'Sem log certo, não existe investigação. Tudo aqui acontece antes do incidente.',
+    L:[['Logs do Windows','Eventos que mais aparecem em investigação: 4624/4625 (logon), 4688 (criação de processo), 4720 (conta criada), 4732 (grupo alterado), 1102 (log apagado).',['Event ID','Security log','Auditoria'],'Gere um logon com falha numa VM e encontre o 4625 no Event Viewer.'],
+       ['Logs e retenção','Defina quais fontes coletar, por quanto tempo guardar e como proteger contra exclusão. Sysmon complementa o Windows com processo, rede e hashes.',['Sysmon','Syslog','Retenção'],'Instale o Sysmon com uma config pública e compare com o log nativo.'],
+       ['Fontes de rede','Firewall, proxy, DNS e NetFlow mostram para onde a máquina falou. DNS é a fonte que mais denuncia C2 e exfiltração.',['DNS','Proxy','NetFlow','Zeek'],'Encontre num pcap de laboratório consultas DNS com padrão de DGA.']],
+    R:[['Playbooks e runbooks','Playbook diz o que decidir; runbook diz como executar. Comece pelos cenários mais comuns: phishing, conta comprometida, malware e vazamento.',['Playbook','Runbook','SOAR'],'Escreva o playbook de conta comprometida em uma página.'],
+       ['Inventário de ativos','Criticidade, dono e exposição de cada ativo definem a prioridade da resposta. Sem inventário, a contenção vira chute.',['CMDB','Criticidade','Crown jewels'],'Liste os 5 ativos mais críticos de um cliente e o impacto de cada um parado.'],
+       ['Comunicação de crise','Canal fora da rede comprometida, mensagem padrão para clientes e porta-voz definido antes do incidente.',['Out-of-band','War room'],'Monte o template de comunicado inicial de incidente para um cliente.']]},
+   {n:'Detecção e engenharia de detecção', d:'Transformar comportamento de atacante em regra que dispara na hora certa.',
+    L:[['SIEM e correlação','Correlação junta eventos de fontes diferentes para enxergar o que nenhuma mostra sozinha, como vários 4625 seguidos de um 4624 vindo do mesmo IP.',['Splunk','Elastic','Wazuh','QRadar'],'Escreva uma busca de brute force seguido de sucesso no SIEM que você usa.'],
+       ['Regras Sigma','Formato aberto de regra de detecção que converte para vários SIEMs. Permite versionar e revisar detecções como código.',['Sigma','Detection as code'],'Converta uma regra Sigma pública para a linguagem do seu SIEM.'],
+       ['Casos de uso e tuning','Todo caso de uso tem objetivo, fonte, lógica, severidade e resposta. Tuning reduz ruído sem cegar a detecção.',['Use case','Tuning','Volumetria'],'Pegue a regra mais ruidosa do mês e proponha uma exceção justificada.']],
+    R:[['MITRE ATT&CK','Matriz de táticas e técnicas de adversários reais. Serve para mapear cobertura de detecção e classificar o que foi visto.',['TTPs','Navigator','Cobertura'],'Mapeie no Navigator as técnicas que suas regras atuais cobrem.'],
+       ['IOC x IOA','IOC é rastro estático (hash, IP, domínio) e muda fácil. IOA é comportamento (ex.: Office abrindo PowerShell) e é mais difícil de o atacante trocar.',['Pyramid of Pain','Comportamento'],'Reescreva uma detecção baseada em hash como detecção de comportamento.'],
+       ['Threat hunting','Busca proativa guiada por hipótese, como “há persistência via tarefa agendada em servidores”. O resultado vira regra nova ou ajuste.',['Hipótese','Hunting','Baseline'],'Faça uma caçada a tarefas agendadas criadas nos últimos 30 dias.']]},
+   {n:'Análise e triagem', d:'Separar verdadeiro de falso positivo rápido, com critério que se repete.',
+    L:[['Triagem de alertas','Perguntas fixas: o que disparou, em qual ativo, por qual usuário, é esperado, há contexto parecido antes? Registre a decisão e a evidência.',['L1','Falso positivo','Contexto'],'Crie um checklist de triagem de 8 perguntas e use em 10 alertas.'],
+       ['Análise de phishing','Cabeçalhos (SPF, DKIM, DMARC, Received), URL real, anexo em sandbox e quem mais recebeu. Depois: bloqueio, busca e remoção nas caixas.',['SPF','DKIM','DMARC','Sandbox'],'Analise os cabeçalhos de um phishing real da sua caixa de spam.'],
+       ['Linha de comando suspeita','PowerShell codificado, LOLBins (certutil, mshta, rundll32) e processos filhos estranhos são sinais clássicos de execução maliciosa.',['LOLBins','PowerShell','Parent-child'],'Decodifique um comando powershell -enc de um laboratório.']],
+    R:[['EDR e endpoint','Árvore de processos, conexões, módulos carregados e alterações de registro mostram a história do host. EDR também é a principal ferramenta de contenção.',['EDR','Process tree','Telemetria'],'Reconstrua a árvore de processos de um alerta de EDR e explique cada nó.'],
+       ['Enriquecimento de IOCs','Reputação de IP, domínio, URL e hash em várias fontes, com data da última observação. Reputação ajuda, mas não substitui o contexto do ambiente.',['VirusTotal','AbuseIPDB','OTX'],'Enriqueça 5 IOCs e escreva um veredito para cada um.'],
+       ['Malware básico','Análise estática (strings, hashes, imports, PE) e dinâmica em sandbox respondem o que o arquivo faz sem precisar de engenharia reversa profunda.',['Strings','PE','Sandbox','YARA'],'Escreva uma regra YARA simples para uma amostra de laboratório.']]},
+   {proj:'Playbook de phishing de ponta a ponta, da triagem à remoção nas caixas'},
+   {n:'Contenção, erradicação e recuperação', d:'Parar o dano sem destruir evidência e voltar a operar com segurança.',
+    L:[['Isolamento de host','Isolar pela rede via EDR mantendo a máquina ligada preserva a memória. Desligar destrói evidência volátil.',['Network containment','EDR'],'Simule o isolamento de uma VM e liste o que continua acessível.'],
+       ['Rotação de credenciais','Troque senhas, tokens, chaves de API e sessões que o atacante pode ter visto. Em AD comprometido, o krbtgt é trocado duas vezes.',['krbtgt','Tokens','Sessões'],'Liste todas as credenciais a rotacionar após o comprometimento de um servidor.'],
+       ['Identidade e nuvem','Em nuvem, contenção é revogar sessões, remover apps OAuth maliciosos e regras de encaminhamento de e-mail criadas pelo atacante.',['Entra ID','OAuth','BEC'],'Monte o playbook de contenção de um BEC no Microsoft 365.']],
+    R:[['Erradicação','Remover persistência: tarefas agendadas, serviços, chaves Run, WMI, contas criadas e web shells. Encontrar todas antes de liberar o ambiente.',['Persistence','Autoruns','Web shell'],'Crie 3 persistências numa VM e encontre todas com Autoruns.'],
+       ['Recuperação','Restaurar de backup confiável, aplicar correções e monitorar de perto. O atacante costuma tentar voltar nas primeiras semanas.',['Backup imutável','Monitoramento'],'Defina os critérios de “ambiente liberado” para um cliente.'],
+       ['Ransomware','Decisões críticas: isolar segmentos, preservar evidências, avaliar backups e acionar jurídico. Pagar resgate é decisão de negócio, não técnica.',['Ransomware','Double extortion'],'Faça um tabletop de ransomware de 30 minutos com colegas.']]},
+   {n:'Forense digital', d:'Coletar e analisar evidências de forma que se sustentem depois.',
+    L:[['Ordem de volatilidade','Coletar primeiro o que some primeiro: memória, conexões e processos; depois disco e logs remotos.',['RFC 3227','Volátil'],'Escreva o roteiro de coleta para um servidor Windows ainda ligado.'],
+       ['Cadeia de custódia','Registre quem coletou, quando, como, onde ficou guardado e o hash da evidência. Sem isso a evidência pode ser contestada.',['Hash','Custódia'],'Preencha um formulário de cadeia de custódia para uma imagem de disco.'],
+       ['Aquisição','Imagem de disco e dump de memória com ferramentas confiáveis, sempre gerando hash na origem e na cópia.',['FTK Imager','KAPE','DumpIt'],'Faça a coleta triagem de uma VM com KAPE.']],
+    R:[['Forense de memória','Encontra processos injetados, conexões e credenciais que nunca tocaram o disco.',['Volatility','Injeção','LSASS'],'Analise um dump de memória de desafio e identifique o processo malicioso.'],
+       ['Artefatos do Windows','Prefetch, Amcache, ShimCache, LNK, Jump Lists, Shellbags e Registro provam execução e acesso a arquivos.',['Prefetch','Amcache','Registro'],'Prove que um executável rodou usando dois artefatos diferentes.'],
+       ['Linha do tempo','Ordenar artefatos de disco, logs e rede para contar a história do ataque, do acesso inicial ao impacto.',['Plaso','MFT','Super timeline'],'Monte a timeline de um caso de laboratório e destaque o acesso inicial.']]},
+   {n:'Pós-incidente e melhoria', d:'Aprender com o incidente para o próximo ser menor.',
+    L:[['Lições aprendidas','Reunião sem caça às bruxas: o que funcionou, o que faltou, o que muda e quem é dono de cada ação.',['Post-mortem','Ações'],'Escreva o post-mortem de um incidente que você atendeu.'],
+       ['Relatórios','Executivo para a diretoria (impacto, risco, decisão) e técnico para o time (timeline, IOCs, causa-raiz, recomendações).',['Executive summary','Causa-raiz'],'Reescreva um relatório técnico como resumo executivo de meia página.']],
+    R:[['Threat intel','Compartilhar e consumir inteligência com TLP, MISP e feeds. Transformar intel em detecção é o que gera valor.',['TLP','MISP','CTI'],'Transforme um relatório público de ameaça em 3 detecções.'],
+       ['Purple team','Atacante e defensor juntos validam se as detecções disparam de verdade.',['Atomic Red Team','Validação'],'Rode um teste do Atomic Red Team e confira se o SIEM alertou.']]},
+   {proj:'Investigar um incidente simulado (CyberDefenders ou BTLO) e escrever o relatório'}
+  ],
+  refs:[['NIST SP 800-61r3','https://csrc.nist.gov/pubs/sp/800/61/r3/final'],['MITRE ATT&CK','https://attack.mitre.org/'],['roadmap.sh Cyber Security','https://roadmap.sh/cyber-security']]},
+
+ {id:'pentest', kicker:'Trilha 2 · próximo passo', name:'Pentest e offensive security', title:'Roadmap de pentest',
+  base:'PTES, OWASP WSTG, o roadmap de Cyber Security do roadmap.sh e o conteúdo típico de certificações práticas como OSCP e PNPT',
+  mods:[
+   {n:'Fundamentos e ética', d:'O que separa um pentest de um ataque: autorização, escopo e método.',
+    L:[['Escopo e regras','Alvos, horários, técnicas proibidas e contato de emergência ficam definidos nas regras de engajamento.',['Rules of engagement','Escopo'],'Escreva as regras de engajamento de um teste web fictício.'],
+       ['Autorização por escrito','Sem documento assinado pelo dono do ativo, não existe pentest. No Brasil, a Lei 12.737 tipifica a invasão de dispositivo.',['Lei 12.737','Contrato'],'Liste o que um termo de autorização precisa conter.'],
+       ['Tipos de teste','Black, gray e white box mudam o tempo e a profundidade. Externo, interno, web, mobile e wireless têm metodologias próprias.',['Black box','White box'],'Compare custo e cobertura de um teste black box e white box.']],
+    R:[['Metodologias','Roteiros reconhecidos garantem que nenhuma etapa fica de fora e que o resultado pode ser comparado.',['PTES','OWASP WSTG','NIST 800-115'],'Mapeie as fases do PTES no seu próximo laboratório.'],
+       ['Laboratório','VMs isoladas, Kali ou Parrot e alvos vulneráveis como Metasploitable e DVWA. Nunca teste fora do seu laboratório ou escopo.',['Kali','VirtualBox','DVWA'],'Monte uma rede isolada com Kali e dois alvos vulneráveis.'],
+       ['Anotações e evidências','Registre comandos, prints e horários enquanto testa. É disso que sai o relatório.',['Obsidian','CherryTree','Evidência'],'Crie um template de anotação por alvo.']]},
+   {n:'Base técnica', d:'O que todo pentester precisa dominar antes de atacar qualquer coisa.',
+    L:[['Redes','TCP/IP, modelo OSI, portas, subnetting, NAT e roteamento. Quem não entende rede não entende o que está explorando.',['TCP/IP','OSI','Subnetting'],'Capture um handshake TCP no Wireshark e explique cada flag.'],
+       ['Linux','Permissões, processos, serviços, cron e shell. A maioria dos alvos e das ferramentas roda em Linux.',['Bash','Permissões','SUID'],'Resolva os níveis iniciais do OverTheWire Bandit.'],
+       ['Windows e PowerShell','Serviços, registro, usuários e grupos, UAC e PowerShell para enumerar sem ferramentas externas.',['PowerShell','UAC','Registro'],'Enumere usuários, grupos e serviços de uma VM só com PowerShell.']],
+    R:[['Protocolos comuns','HTTP, DNS, SMB, LDAP, Kerberos, RDP e SSH: como funcionam e onde costumam falhar.',['SMB','LDAP','Kerberos'],'Descreva o que um atacante consegue com SMB anônimo habilitado.'],
+       ['Scripting','Bash e Python para automatizar enumeração, adaptar exploits e tratar saídas.',['Python','Bash','Requests'],'Escreva um port scanner simples em Python.'],
+       ['Criptografia aplicada','Hash x cifra x encoding, TLS e por que senhas são quebradas offline.',['Hashcat','TLS','Base64'],'Quebre hashes de laboratório com Hashcat e uma wordlist.']]},
+   {n:'Reconhecimento e enumeração', d:'Descobrir a superfície de ataque antes de tocar no alvo.',
+    L:[['OSINT','Informação pública sobre empresa, pessoas, tecnologias e vazamentos.',['Google dorks','theHarvester','Shodan'],'Faça o OSINT de uma empresa de programa de bug bounty, dentro das regras.'],
+       ['Enumeração de DNS','Subdomínios esquecidos e registros mal configurados costumam ser a porta mais fácil.',['Subfinder','crt.sh','Zone transfer'],'Enumere subdomínios de um alvo de bug bounty autorizado.']],
+    R:[['Varredura de portas','Quais serviços estão expostos e em quais versões, sem derrubar o alvo.',['Nmap','Masscan','NSE'],'Compare as saídas de -sS, -sV e -sC no mesmo alvo.'],
+       ['Fingerprinting','Identificar a tecnologia por trás de cada serviço para buscar falhas conhecidas.',['WhatWeb','Banner grabbing'],'Identifique a stack completa de uma aplicação de laboratório.'],
+       ['Enumeração de serviços','SMB, FTP, SNMP, LDAP e NFS costumam vazar usuários, arquivos e configurações.',['enum4linux','smbclient','snmpwalk'],'Enumere um alvo do Metasploitable serviço por serviço.']]},
+   {n:'Aplicações web e APIs', d:'Onde está a maior parte das falhas encontradas em pentests.',
+    L:[['SQL injection','Entrada do usuário virando comando no banco de dados. Union, error, blind e time-based.',['sqlmap','Prepared statements'],'Explore manualmente uma SQLi antes de usar o sqlmap.'],
+       ['XSS','Script injetado que roda no navegador da vítima: stored, reflected e DOM.',['Stored','Reflected','DOM','CSP'],'Roube um cookie de sessão num laboratório com XSS stored.'],
+       ['Controle de acesso','Trocar um ID e ver dados de outra pessoa (IDOR) é uma das falhas mais comuns e graves.',['IDOR','BOLA'],'Teste todos os endpoints de um app trocando o ID do usuário.'],
+       ['Upload e path traversal','Upload sem validação vira web shell; caminhos mal tratados expõem arquivos do servidor.',['Web shell','LFI','../'],'Faça um bypass de filtro de extensão num laboratório de upload.']],
+    R:[['SSRF','Fazer o servidor buscar URLs internas por você, como o endpoint de metadata da nuvem.',['169.254.169.254','SSRF'],'Acesse um serviço interno via SSRF num laboratório.'],
+       ['Autenticação e sessão','Senhas fracas, enumeração de usuários, tokens previsíveis, JWT mal validado e MFA contornável.',['JWT','MFA bypass','Brute force'],'Explore um JWT com algoritmo “none” num laboratório.'],
+       ['Proxy de interceptação','Ver, alterar e repetir cada requisição entre navegador e servidor.',['Burp Suite','OWASP ZAP'],'Domine Repeater e Intruder do Burp em um laboratório.'],
+       ['APIs','APIs expõem lógica direto. OWASP API Top 10: BOLA, autenticação quebrada, exposição excessiva de dados e falta de limite de taxa.',['OWASP API Top 10','REST','GraphQL'],'Teste uma API de laboratório com Postman e Burp.']]},
+   {proj:'Resolver os labs da Web Security Academy por tema'},
+   {n:'Exploração e pós-exploração', d:'Transformar falha em acesso e ampliar esse acesso.',
+    L:[['Busca de exploits','Achar, ler e adaptar exploits públicos para a versão exata encontrada. Nunca rode exploit sem entender o que ele faz.',['Exploit-DB','searchsploit','CVE'],'Adapte um exploit público em Python para o seu alvo de laboratório.'],
+       ['Shells reversos','Fazer o alvo conectar de volta em você e estabilizar o terminal.',['Netcat','Metasploit','TTY'],'Estabilize um shell reverso com Python e stty.'],
+       ['Pivoting','Usar a máquina comprometida para alcançar redes internas.',['Chisel','SSH tunnel','Ligolo-ng'],'Alcance uma segunda rede de laboratório a partir do primeiro host.']],
+    R:[['Privesc no Linux','SUID, sudo mal configurado, cron, capabilities, kernel desatualizado e credenciais esquecidas.',['GTFOBins','LinPEAS','Capabilities'],'Escale privilégio em 5 máquinas Linux e documente o vetor de cada uma.'],
+       ['Privesc no Windows','Serviços inseguros, privilégios de token (SeImpersonate), AlwaysInstallElevated e senhas em arquivos.',['WinPEAS','SeImpersonate','LOLBAS'],'Explore SeImpersonate numa máquina de laboratório.'],
+       ['Persistência e limpeza','Entender persistência ajuda a detectá-la. Ao fim do teste, remova tudo o que criou.',['Persistence','Cleanup'],'Liste o que você criou num teste e remova item por item.']]},
+   {n:'Active Directory', d:'O coração da maioria das redes corporativas e o alvo favorito.',
+    L:[['Enumeração de AD','Usuários, grupos, GPOs, delegações e confianças entre domínios.',['PowerView','ldapsearch','NetExec'],'Enumere um domínio de laboratório só com um usuário comum.'],
+       ['Kerberos','Como funcionam AS-REQ, TGT e TGS, e por que isso abre ataques.',['TGT','TGS','KDC'],'Desenhe o fluxo Kerberos de um logon com as mensagens trocadas.'],
+       ['Roasting','Kerberoasting pede tickets de contas de serviço; AS-REP roasting mira contas sem pré-autenticação. Ambos quebram a senha offline.',['Kerberoasting','AS-REP','Hashcat'],'Faça Kerberoasting num laboratório e quebre o hash.']],
+    R:[['Pass-the-hash e relay','Usar o hash sem saber a senha e retransmitir autenticação NTLM para outro serviço.',['NTLM','Responder','ntlmrelayx'],'Capture e retransmita um hash NTLM num laboratório.'],
+       ['Caminhos de ataque','Mapear relações do AD até Domain Admin.',['BloodHound','ACLs'],'Encontre e explore um caminho até Domain Admin no BloodHound.'],
+       ['ADCS','Templates de certificado mal configurados permitem se passar por qualquer usuário (ESC1 a ESC8).',['ADCS','Certipy','ESC1'],'Explore um ESC1 num laboratório de ADCS.']]},
+   {n:'Relatório e comunicação', d:'O entregável do pentest: sem relatório bom, o teste não vale.',
+    L:[['Classificação de risco','Pontuar cada achado de forma consistente, combinando severidade técnica e contexto do cliente.',['CVSS 4.0','Risco'],'Pontue 3 achados com CVSS e justifique as métricas.'],
+       ['Recomendações','Correção clara e priorizada, com evidência e passo a passo para reproduzir.',['PoC','Remediação'],'Reescreva uma recomendação genérica como ação específica.']],
+    R:[['Resumo executivo','Uma página para quem decide: risco ao negócio, o que corrigir primeiro e quanto esforço custa.',['Executive summary'],'Escreva o resumo executivo de um laboratório que você resolveu.'],
+       ['Reteste','Validar as correções e registrar o que foi resolvido, mitigado ou continua aberto.',['Reteste','Status'],'Crie a tabela de reteste do seu relatório.']]},
+   {proj:'Máquinas de laboratório com write-up no estilo de relatório'}
+  ],
+  refs:[['PTES','http://www.pentest-standard.org/'],['OWASP WSTG','https://owasp.org/www-project-web-security-testing-guide/'],['roadmap.sh Cyber Security','https://roadmap.sh/cyber-security']]},
+
+ {id:'ia', kicker:'Trilha 3 · arquitetura, não ferramenta', name:'IA e segurança de IA', title:'Roadmap de IA e segurança de IA',
+  base:'o roadmap de AI Red Teaming do roadmap.sh, OWASP Top 10 for LLM Applications, MITRE ATLAS e NIST AI RMF',
+  mods:[
+   {n:'Fundamentos de ML e LLM', d:'O mínimo para entender o que acontece dentro de um modelo.',
+    L:[['Como modelos aprendem','Treino ajusta pesos para reduzir erro; inferência usa os pesos prontos. Overfitting é decorar em vez de generalizar.',['Treino','Inferência','Overfitting'],'Explique com suas palavras a diferença entre treino e inferência.'],
+       ['Transformers e atenção','A atenção deixa cada token “olhar” para os outros e pesar o que importa. É a base de todos os LLMs atuais.',['Transformer','Attention'],'Assista à playlist do 3Blue1Brown e desenhe o fluxo de atenção.'],
+       ['Tokens e contexto','O modelo lê pedaços de texto e só enxerga o que cabe na janela de contexto. Tudo fora dela não existe para ele.',['Context window','Tokenizer'],'Conte os tokens de um log grande e veja quanto cabe no contexto.']],
+    R:[['Embeddings','Texto virando vetor de números, para medir significado parecido. É a base de busca semântica e RAG.',['Similaridade','Cosseno'],'Compare a similaridade de 5 frases sobre phishing e 5 sobre outros temas.'],
+       ['Temperatura','Controla o quanto a resposta varia. Baixa para classificação e extração, alta para tarefas criativas.',['top-p','Sampling'],'Rode a mesma classificação com temperaturas 0 e 1 e compare.'],
+       ['Alucinação','O modelo completa com algo plausível mesmo sem saber. Mitiga-se com contexto, citação de fonte e avaliação.',['Grounding','Citações'],'Peça a um modelo CVEs de um produto e confira quais existem.']]},
+   {n:'Construindo com LLMs', d:'Como uma aplicação de IA é montada de verdade.',
+    L:[['Prompt engineering','Papel, tarefa, contexto, exemplos e formato de saída. Prompt vago gera resposta vaga.',['System prompt','Few-shot'],'Escreva um prompt que classifica alertas em 4 severidades com exemplos.'],
+       ['Saída estruturada','Pedir JSON com esquema definido torna a resposta utilizável por código.',['JSON Schema','Structured output'],'Extraia IOCs de um relatório em JSON validado por esquema.'],
+       ['Avaliação (evals)','Conjunto de casos com resposta esperada para medir se uma mudança melhorou ou piorou.',['Golden set','LLM-as-judge'],'Monte 20 casos de teste para o seu classificador de alertas.']],
+    R:[['Prompt x RAG x fine-tuning','Prompt muda instruções, RAG traz conhecimento novo, fine-tuning muda comportamento. Na maioria dos casos, comece por prompt e RAG.',['Fine-tuning','RAG'],'Escolha a abordagem para 3 casos de uso do SOC e justifique.'],
+       ['Custo e latência','Modelos maiores custam mais e demoram mais. Cache, lote e modelos menores para tarefas simples reduzem os dois.',['Prompt caching','Batch'],'Estime o custo mensal de resumir todos os alertas do seu SOC.'],
+       ['Observabilidade','Registrar prompts, respostas, ferramentas chamadas e custo de cada execução.',['Tracing','Logs'],'Defina quais campos logar em cada chamada a um LLM.']]},
+   {n:'RAG', d:'Dar ao modelo os documentos certos na hora da pergunta.',
+    L:[['Chunking','Como cortar documentos em pedaços que façam sentido sozinhos. Pedaço ruim gera resposta ruim.',['Overlap','Chunk size'],'Divida um playbook em chunks e veja quais perguntas cada um responde.'],
+       ['Busca vetorial','Encontrar os trechos mais parecidos com a pergunta num banco vetorial.',['Vector DB','pgvector'],'Indexe 10 relatórios de incidente e faça perguntas sobre eles.'],
+       ['Busca híbrida','Busca vetorial falha com siglas, hashes e nomes próprios. Combinar com busca por palavra-chave (BM25) cobre o ponto cego.',['BM25','Hybrid search'],'Busque um hash exato com vetorial e com BM25 e compare.']],
+    R:[['Reranking','Reordenar os resultados para colocar o mais útil primeiro antes de mandar ao modelo.',['Cross-encoder','Rerank'],'Meça a diferença de qualidade com e sem reranking em 10 perguntas.'],
+       ['Envenenamento da base','Um documento malicioso na base vira instrução para o modelo. A base de conhecimento é superfície de ataque.',['Data poisoning','LLM04'],'Insira um documento com instrução escondida e veja se o modelo obedece.'],
+       ['Controle de acesso no RAG','O usuário só pode receber trechos de documentos que ele já poderia ler. Filtrar depois da busca é tarde demais.',['ACL','Multitenancy'],'Desenhe como filtrar documentos por permissão antes da busca.']]},
+   {n:'Agentes e fluxos', d:'Quando o modelo deixa de só responder e passa a agir.',
+    L:[['Tool use','O modelo escolhe e chama funções e APIs para buscar dados ou executar ações.',['Function calling','Tools'],'Crie uma ferramenta que consulta reputação de IP e deixe o modelo usá-la.'],
+       ['Workflows x agentes','Workflow segue passos fixos e previsíveis; agente decide o próximo passo sozinho. Comece por workflow.',['Orquestração','Determinismo'],'Desenhe a triagem de phishing como workflow e como agente.'],
+       ['Memória','Curto prazo é o contexto; longo prazo é guardado fora e recuperado. Memória também pode ser envenenada.',['Memória','Estado'],'Defina o que um agente de SOC deveria lembrar entre conversas.']],
+    R:[['MCP','Protocolo padrão para conectar ferramentas e dados a agentes de IA. Cada servidor MCP é uma superfície de ataque.',['Servidor MCP','Protocolo'],'Liste as permissões que um servidor MCP do seu SIEM deveria ter.'],
+       ['Human-in-the-loop','Uma pessoa aprova ações sensíveis, como bloquear um usuário ou isolar um host, antes da execução.',['Aprovação','Guardrail'],'Separe as ações de um agente de resposta em automáticas e com aprovação.'],
+       ['Multiagente','Vários agentes especializados conversando. Mais poder e mais pontos de falha e de injeção.',['Orquestrador','Subagentes'],'Desenhe um sistema de 3 agentes para investigar um alerta.']]},
+   {proj:'RAG de relatórios de incidentes com busca híbrida'},
+   {n:'Ataques a IA', d:'Como sistemas de IA são explorados, seguindo o OWASP LLM Top 10.',
+    L:[['Prompt injection','Texto que faz o modelo ignorar as instruções originais. É o risco número 1 do OWASP para LLMs.',['LLM01','Direct injection'],'Passe dos primeiros níveis do Gandalf e anote cada técnica.'],
+       ['Injeção indireta','A instrução maliciosa vem de um site, e-mail ou documento que o modelo lê, sem o usuário perceber.',['Indirect injection','Conteúdo não confiável'],'Esconda uma instrução num e-mail e veja se um assistente obedece ao resumir.'],
+       ['Jailbreak','Contornar as regras de segurança do modelo com personas, roteiros e codificação.',['Jailbreak','Roleplay'],'Classifique 5 jailbreaks públicos pela técnica usada.']],
+    R:[['Vazamento de dados','Fazer o modelo revelar system prompt, dados de outros usuários ou segredos que estavam no contexto.',['LLM02','LLM07','Exfiltração'],'Tente extrair o system prompt de um app de laboratório.'],
+       ['Agência excessiva','Agente com ferramentas e permissões demais transforma uma injeção em ação real, como apagar dados ou enviar e-mails.',['LLM06','Excessive agency'],'Revise as ferramentas de um agente e corte o que não é necessário.'],
+       ['Cadeia de suprimentos','Modelos, datasets e plugins de terceiros podem vir adulterados.',['LLM03','Model supply chain'],'Liste os componentes de terceiros de um app de IA e o risco de cada um.']]},
+   {n:'Defesas e guardrails', d:'Camadas para reduzir o estrago quando o ataque funciona.',
+    L:[['Guardrails','Filtros na entrada e na saída para bloquear conteúdo e ações indevidas. Nenhum guardrail sozinho é suficiente.',['Input filtering','Output filtering'],'Implemente um filtro de saída que bloqueia segredos no texto.'],
+       ['Menor privilégio','O agente só acessa as ferramentas e dados de que realmente precisa, com credenciais próprias e limitadas.',['Least privilege','Escopo'],'Defina o escopo mínimo de credenciais para um agente de triagem.'],
+       ['Conteúdo não confiável','Separar instrução de dado: tudo que vem de fora é tratado como dado, nunca como ordem.',['Isolamento','Spotlighting'],'Reescreva um prompt para marcar claramente o conteúdo externo.']],
+    R:[['Red teaming de IA','Atacar o próprio sistema de forma estruturada antes que alguém de fora faça.',['PyRIT','Garak','Avaliação adversarial'],'Rode uma ferramenta de red teaming contra um modelo local.'],
+       ['Monitoramento','Logar prompts, chamadas de ferramenta e respostas para detectar abuso e investigar depois.',['Logs','Detecção','Auditoria'],'Escreva 3 regras de detecção de abuso para um app de IA.'],
+       ['Frameworks','Referências para avaliar e governar riscos de IA.',['OWASP LLM Top 10','MITRE ATLAS','NIST AI RMF'],'Mapeie um app de IA no OWASP LLM Top 10.']]},
+   {n:'IA aplicada à segurança', d:'Usar IA nos dois lados: na defesa e no ataque.',
+    L:[['Triagem com IA','Resumir alertas, sugerir severidade e próximos passos, sempre com o analista decidindo.',['SOC','Copiloto'],'Compare a triagem do modelo com a sua em 20 alertas.'],
+       ['Enriquecimento de IOCs','Consultar várias fontes de reputação e montar um veredito com evidências.',['Threat intel','Automação'],'Automatize o enriquecimento de um IOC em 3 fontes.'],
+       ['Geração de detecções','Usar LLM para rascunhar regras Sigma e consultas, validando sempre com testes.',['Sigma','Detection as code'],'Peça uma regra Sigma a um modelo e teste com Atomic Red Team.']],
+    R:[['Análise de logs','LLMs ajudam a explicar logs e comandos estranhos, mas erram com volume e precisão. Use para explicar, não para contar.',['Logs','Explicação'],'Peça a explicação de 5 comandos suspeitos e confira cada uma.'],
+       ['Riscos de IA no SOC','Vazamento de dados de cliente para provedores, alucinação em relatório e dependência excessiva.',['Privacidade','Governança'],'Escreva a política de uso de IA para um time de SOC.']]},
+   {proj:'ioc-analyzer: agente que enriquece IOCs e gera veredito'}
+  ],
+  refs:[['roadmap.sh AI Red Teaming','https://roadmap.sh/ai-red-teaming'],['OWASP GenAI','https://genai.owasp.org/llm-top-10/'],['MITRE ATLAS','https://atlas.mitre.org/']]}
+];
+
+
+const YT_13 = ['Canal','13Cubed · DFIR no YouTube','https://www.youtube.com/@13Cubed'];
+const PEASS = ['Ferramenta','PEASS-ng (LinPEAS e WinPEAS)','https://github.com/peass-ng/PEASS-ng'];
+const PI = ['Artigo','Simon Willison · série sobre prompt injection','https://simonwillison.net/series/prompt-injection/'];
+const AGENTS = ['Artigo','Anthropic · Building effective agents','https://www.anthropic.com/engineering/building-effective-agents'];
+const PS = (path, t) => ['Lab', 'Web Security Academy · ' + t, 'https://portswigger.net/web-security/' + path];
+const MAT = {
+  'Ciclos de resposta':[['Doc','NIST SP 800-61r3 · Incident Response','https://csrc.nist.gov/pubs/sp/800/61/r3/final']],
+  'Logs do Windows':[['Ferramenta','Sysmon · Microsoft Learn','https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon']],
+  'Regras Sigma':[['Repositório','SigmaHQ · regras de detecção','https://github.com/SigmaHQ/sigma']],
+  'Malware básico':[['Doc','YARA · documentação','https://yara.readthedocs.io/']],
+  'Purple team':[['Repositório','Atomic Red Team','https://github.com/redcanaryco/atomic-red-team']],
+  'Threat intel':[['Site','MISP · plataforma de threat intel','https://www.misp-project.org/']],
+  'Linux':[['Lab','OverTheWire · Bandit','https://overthewire.org/wargames/bandit/']],
+  'Upload e path traversal':[PS('file-upload','File upload'), PS('file-path-traversal','Path traversal')],
+  'APIs':[['Doc','OWASP API Security Top 10','https://owasp.org/www-project-api-security/']],
+  'Roasting':[['Ferramenta','BloodHound · SpecterOps','https://github.com/SpecterOps/BloodHound']],
+  'Transformers e atenção':[['Playlist','3Blue1Brown · Neural networks','https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi']],
+  'Agência excessiva':[['Doc','OWASP Top 10 for LLM Applications','https://genai.owasp.org/llm-top-10/']],
+  'Evento x incidente':[['Doc','NIST SP 800-61r3 · Incident Response','https://csrc.nist.gov/pubs/sp/800/61/r3/final']],
+  'Papéis de um CSIRT':[['Site','FIRST · comunidade global de CSIRTs','https://www.first.org/']],
+  'Logs e retenção':[['Ferramenta','Sysmon · Microsoft Learn','https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon']],
+  'SIEM e correlação':[['Doc','Wazuh · documentação','https://documentation.wazuh.com/'],['Repositório','SigmaHQ · regras de detecção','https://github.com/SigmaHQ/sigma']],
+  'IOC x IOA':[['Artigo','David Bianco · The Pyramid of Pain','https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html']],
+  'MITRE ATT&CK':[['Site','MITRE ATT&CK','https://attack.mitre.org/'],['Ferramenta','ATT&CK Navigator','https://mitre-attack.github.io/attack-navigator/']],
+  'Erradicação':[['Ferramenta','Autoruns · Microsoft Learn','https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns']],
+  'Ordem de volatilidade':[['Doc','RFC 3227 · coleta de evidências','https://www.rfc-editor.org/rfc/rfc3227']],
+  'Forense de memória':[['Ferramenta','Volatility 3','https://github.com/volatilityfoundation/volatility3'], YT_13],
+  'Linha do tempo':[['Ferramenta','Plaso (log2timeline)','https://github.com/log2timeline/plaso'], YT_13],
+  'Metodologias':[['Doc','PTES · Penetration Testing Execution Standard','http://www.pentest-standard.org/'],['Doc','OWASP Web Security Testing Guide','https://owasp.org/www-project-web-security-testing-guide/']],
+  'Varredura de portas':[['Livro','Nmap Network Scanning (online)','https://nmap.org/book/']],
+  'SQL injection':[PS('sql-injection','SQL injection')],
+  'XSS':[PS('cross-site-scripting','Cross-site scripting')],
+  'Controle de acesso':[PS('access-control','Access control')],
+  'SSRF':[PS('ssrf','SSRF')],
+  'Autenticação e sessão':[PS('authentication','Authentication')],
+  'Proxy de interceptação':[['Doc','Burp Suite · documentação','https://portswigger.net/burp/documentation']],
+  'Busca de exploits':[['Site','Exploit-DB','https://www.exploit-db.com/']],
+  'Shells reversos':[['Canal','IppSec · máquinas resolvidas no YouTube','https://www.youtube.com/@ippsec']],
+  'Privesc no Linux':[['Site','GTFOBins','https://gtfobins.github.io/'], PEASS],
+  'Privesc no Windows':[['Site','LOLBAS','https://lolbas-project.github.io/'], PEASS],
+  'Caminhos de ataque':[['Ferramenta','BloodHound · SpecterOps','https://github.com/SpecterOps/BloodHound']],
+  'Classificação de risco':[['Doc','CVSS · FIRST','https://www.first.org/cvss/']],
+  'Tokens e contexto':[['Vídeo','Andrej Karpathy · Intro to Large Language Models','https://www.youtube.com/watch?v=zjkBMFhNj_g'],['Vídeo',"Andrej Karpathy · Let's build the GPT Tokenizer",'https://www.youtube.com/watch?v=zduSFxRajkE']],
+  'Embeddings':[['Playlist','3Blue1Brown · Neural networks','https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi']],
+  'Tool use':[AGENTS],
+  'Workflows x agentes':[AGENTS],
+  'MCP':[['Doc','Model Context Protocol · documentação','https://modelcontextprotocol.io/']],
+  'Prompt injection':[PI,['Lab','Gandalf (Lakera) · desafio de prompt injection','https://gandalf.lakera.ai/']],
+  'Injeção indireta':[PI],
+  'Red teaming de IA':[['Ferramenta','PyRIT · red teaming de IA','https://github.com/Azure/PyRIT']],
+  'Frameworks':[['Doc','OWASP Top 10 for LLM Applications','https://genai.owasp.org/llm-top-10/'],['Site','MITRE ATLAS','https://atlas.mitre.org/'],['Doc','NIST AI RMF','https://www.nist.gov/itl/ai-risk-management-framework']]
+};
+const CHIP = {
+'NIST SP 800-61r3':'Guia do NIST para resposta a incidentes, revisado em 2025 para se alinhar às funções do CSF 2.0.',
+'CIA':'Confidencialidade, integridade e disponibilidade. Um incidente é o evento que ameaça pelo menos um desses três pilares.',
+'Matriz de impacto':'Tabela que cruza impacto no negócio com urgência para definir a prioridade de cada incidente.',
+'SLA':'Prazo combinado para reconhecer e resolver cada nível de prioridade. Em SOC multicliente, cada contrato tem o seu.',
+'P1 a P4':'Escala de prioridade: P1 é crítico e aciona todo mundo na hora; P4 é baixo e entra na fila normal.',
+'CSF 2.0':'Cybersecurity Framework do NIST, com seis funções: Govern, Identify, Protect, Detect, Respond e Recover.',
+'PICERL':'Ciclo do SANS: Preparation, Identification, Containment, Eradication, Recovery e Lessons learned.',
+'FIRST':'Fórum global que reúne CSIRTs e mantém padrões como CVSS e TLP.',
+'Incident commander':'Quem coordena a resposta: decide prioridades, distribui tarefas e fala com a liderança. Não precisa ser o mais técnico.',
+'RACI':'Matriz que diz quem executa (R), quem responde (A), quem é consultado (C) e quem é informado (I) em cada atividade.',
+'LGPD':'Lei Geral de Proteção de Dados. Incidente com dado pessoal pode exigir comunicação à ANPD e aos titulares.',
+'ANPD':'Autoridade Nacional de Proteção de Dados. O regulamento de 2024 dá 3 dias úteis para comunicar incidentes relevantes.',
+'Comunicação':'Quem precisa saber, o quê e quando. Mensagens erradas no meio de um incidente geram pânico ou vazam informação.',
+'MTTD':'Mean Time to Detect: tempo médio entre o início do ataque e a detecção.',
+'MTTR':'Mean Time to Respond ou Resolve: tempo médio entre a detecção e a contenção ou resolução.',
+'Falso positivo':'Alerta que disparou sem ameaça real. Muitos falsos positivos cansam o time e escondem os verdadeiros.',
+'Event ID':'Número que identifica cada tipo de evento no Windows, como 4624 (logon) e 4688 (processo criado).',
+'Security log':'Log de segurança do Windows, onde ficam logons, mudanças de conta e auditoria de objetos.',
+'Auditoria':'Política que define o que o Windows registra. Sem auditoria ligada, o evento nunca chega ao log.',
+'Sysmon':'Ferramenta gratuita da Microsoft que registra processos, conexões de rede, hashes e mais, com detalhe que o log nativo não tem.',
+'Syslog':'Padrão para enviar logs pela rede, usado por firewalls, Linux e equipamentos de rede.',
+'Retenção':'Por quanto tempo os logs ficam guardados. Ataques costumam ser descobertos meses depois, então retenção curta cega a investigação.',
+'DNS':'Toda conexão começa com uma consulta DNS, por isso ela denuncia C2, DGA e exfiltração.',
+'Proxy':'Registra a navegação web: URL, usuário, categoria e bytes. Mostra downloads e acessos suspeitos.',
+'NetFlow':'Resumo das conexões (quem falou com quem, quando e quanto), sem o conteúdo dos pacotes.',
+'Zeek':'Monitor de rede que transforma tráfego em logs ricos de conexões, DNS, HTTP e TLS.',
+'Playbook':'Documento de decisão: o que fazer em cada cenário e quem decide.',
+'Runbook':'Passo a passo técnico para executar uma ação, como isolar um host ou resetar uma conta.',
+'SOAR':'Plataforma que automatiza playbooks: enriquecimento, bloqueio e abertura de ticket sem intervenção manual.',
+'CMDB':'Base de configuração com os ativos, seus donos e suas dependências.',
+'Criticidade':'Quanto o negócio sofre se o ativo parar ou vazar. Define a prioridade da resposta.',
+'Crown jewels':'Os ativos mais valiosos da empresa, que recebem proteção e monitoramento extra.',
+'Out-of-band':'Canal de comunicação fora da rede comprometida, para o atacante não ler a conversa do time.',
+'War room':'Sala de guerra: o grupo reunido durante um incidente crítico, com ritmo de atualização definido.',
+'Splunk':'SIEM comercial muito usado, com a linguagem de busca SPL.',
+'Elastic':'Stack Elasticsearch e Kibana, usada como SIEM com regras de detecção prontas.',
+'Wazuh':'SIEM e XDR de código aberto, ótimo para montar laboratório em casa.',
+'QRadar':'SIEM da IBM, comum em grandes empresas e em SOCs brasileiros.',
+'Sigma':'Formato aberto de regra de detecção em YAML, que converte para a linguagem de vários SIEMs.',
+'Detection as code':'Tratar regras como código: versionadas no Git, revisadas e testadas antes de ir para produção.',
+'Use case':'Caso de uso: uma ameaça que se quer detectar, com fonte de dados, lógica e resposta esperada.',
+'Tuning':'Ajustar regras e exceções para cortar falso positivo sem perder a detecção real.',
+'Volumetria':'Análise de quantos alertas cada regra gera. Mostra onde o tuning tem mais retorno.',
+'TTPs':'Táticas, técnicas e procedimentos: o jeito como um atacante opera, mais difícil de trocar que um IP.',
+'Navigator':'Ferramenta web do ATT&CK para pintar técnicas e mostrar cobertura de detecção.',
+'Cobertura':'Quais técnicas do ATT&CK suas regras realmente detectam. Ajuda a priorizar novas detecções.',
+'Pyramid of Pain':'Modelo de David Bianco: bloquear hashes é fácil de contornar; bloquear TTPs dói no atacante.',
+'Comportamento':'Detectar o que o atacante faz, não o artefato que ele usa. É a base dos IOAs.',
+'Hipótese':'Ponto de partida do hunting, como "um atacante usaria WMI para movimentação lateral aqui".',
+'Hunting':'Busca proativa por ameaças que as regras não pegaram.',
+'Baseline':'Retrato do comportamento normal. Sem baseline, não dá para dizer o que é anômalo.',
+'L1':'Primeiro nível do SOC: triagem, enriquecimento e escalonamento dos alertas.',
+'Contexto':'Quem é o usuário, o que o host faz, se o comportamento é esperado. Contexto decide a maioria das triagens.',
+'SPF':'Registro DNS que lista quais servidores podem enviar e-mail em nome do domínio.',
+'DKIM':'Assinatura criptográfica no cabeçalho que prova que o e-mail não foi alterado.',
+'DMARC':'Política que diz o que fazer quando SPF e DKIM falham, e envia relatórios ao dono do domínio.',
+'Sandbox':'Ambiente isolado para executar um anexo ou URL e observar o que ele faz.',
+'LOLBins':'Binários legítimos do sistema, como certutil e mshta, usados pelo atacante para não levantar suspeita.',
+'PowerShell':'Shell e linguagem do Windows, muito usado por administradores e atacantes.',
+'Parent-child':'Relação entre processo pai e filho. Word abrindo PowerShell é um clássico sinal de alerta.',
+'EDR':'Endpoint Detection and Response: agente que grava a telemetria do host e permite responder remotamente.',
+'Process tree':'Árvore de processos de um alerta, que mostra a cadeia de execução do início ao fim.',
+'Telemetria':'Os dados que o agente ou a fonte enviam: processos, rede, arquivos, registro.',
+'VirusTotal':'Serviço que analisa arquivos, URLs, IPs e domínios com dezenas de antivírus e fontes de reputação.',
+'AbuseIPDB':'Base colaborativa de denúncias de IPs maliciosos.',
+'OTX':'Open Threat Exchange, da AlienVault/LevelBlue: pulses de IOCs compartilhados pela comunidade.',
+'Strings':'Extrair textos legíveis de um binário para achar URLs, comandos e pistas rápidas.',
+'PE':'Portable Executable, formato dos executáveis do Windows. Imports e seções revelam muito do comportamento.',
+'YARA':'Linguagem para escrever regras que reconhecem famílias de malware por padrões.',
+'Network containment':'Isolar o host da rede mantendo só a conexão com o EDR, para investigar sem deixar o ataque se espalhar.',
+'krbtgt':'Conta que assina os tickets Kerberos do domínio. Resetar duas vezes invalida golden tickets.',
+'Tokens':'Credenciais de sessão, como tokens OAuth e cookies. Trocar a senha não derruba um token já roubado.',
+'Sessões':'Sessões ativas precisam ser revogadas junto com a troca de senha, senão o atacante continua logado.',
+'Entra ID':'O antigo Azure AD: identidade em nuvem da Microsoft, alvo comum em ataques a contas.',
+'OAuth':'Protocolo de autorização. Apps maliciosos com consentimento do usuário ganham acesso persistente.',
+'BEC':'Business Email Compromise: fraude por e-mail corporativo comprometido, geralmente para desviar pagamentos.',
+'Persistence':'Mecanismos que o atacante usa para voltar depois de um reboot, como serviços, tarefas e chaves Run.',
+'Autoruns':'Ferramenta da Sysinternals que lista tudo que inicia automaticamente no Windows.',
+'Web shell':'Script deixado num servidor web que dá controle remoto ao atacante.',
+'Backup imutável':'Backup que não pode ser alterado nem apagado por um período, nem com credencial de admin.',
+'Monitoramento':'Vigilância reforçada depois da recuperação, para pegar o atacante se ele tentar voltar.',
+'Ransomware':'Malware que cifra os dados e pede resgate. Hoje quase sempre vem com roubo de dados antes.',
+'Double extortion':'O grupo cifra e também ameaça publicar os dados roubados.',
+'RFC 3227':'Guia da IETF para coleta e preservação de evidências, incluindo a ordem de volatilidade.',
+'Volátil':'Dado que some ao desligar a máquina, como memória, conexões e processos. Coleta-se primeiro.',
+'Hash':'Impressão digital do arquivo (SHA-256). Prova que a evidência não mudou desde a coleta.',
+'Custódia':'Registro de quem teve a evidência, quando e por quê, do início ao fim.',
+'FTK Imager':'Ferramenta gratuita para criar imagens de disco e de memória.',
+'KAPE':'Coletor rápido de artefatos do Windows, que já processa os dados com as ferramentas do Eric Zimmerman.',
+'DumpIt':'Utilitário simples para capturar a memória RAM de um host Windows.',
+'Volatility':'Framework de código aberto para analisar dumps de memória.',
+'Injeção':'Código malicioso colocado dentro de um processo legítimo para se esconder.',
+'LSASS':'Processo do Windows que guarda credenciais em memória, alvo clássico do Mimikatz.',
+'Prefetch':'Arquivos que provam que um programa foi executado, com data e quantidade de execuções.',
+'Amcache':'Registro com caminho e hash de executáveis que rodaram no sistema.',
+'Registro':'O registro do Windows guarda persistência, configurações e rastros de uso.',
+'Plaso':'Ferramenta (log2timeline) que junta dezenas de artefatos numa linha do tempo única.',
+'MFT':'Master File Table do NTFS, com os registros de criação, modificação e acesso de cada arquivo.',
+'Super timeline':'Linha do tempo que mistura todos os artefatos, para ver a sequência completa do ataque.',
+'Post-mortem':'Revisão do incidente sem buscar culpados, focada no que mudar.',
+'Ações':'Cada lição vira uma ação com dono e prazo. Lição sem ação se repete.',
+'Executive summary':'Resumo de uma página para a liderança: o que aconteceu, impacto, risco atual e decisões necessárias.',
+'Causa-raiz':'O motivo que permitiu o incidente, não só o sintoma. Ex.: MFA ausente, não "senha vazada".',
+'TLP':'Traffic Light Protocol: rótulos (CLEAR, GREEN, AMBER, RED) que dizem com quem a informação pode ser compartilhada.',
+'MISP':'Plataforma aberta para compartilhar e organizar inteligência de ameaças.',
+'CTI':'Cyber Threat Intelligence: informação sobre atores, campanhas e TTPs que orienta a defesa.',
+'Atomic Red Team':'Biblioteca de testes pequenos mapeados no ATT&CK para validar se as detecções funcionam.',
+'Validação':'Executar a técnica de propósito e confirmar que o alerta dispara e o time responde.',
+'Rules of engagement':'Regras do teste: horários, técnicas proibidas, contatos de emergência e o que fazer se achar dado sensível.',
+'Escopo':'Lista exata do que pode ser testado. Fora do escopo é crime, mesmo que esteja vulnerável.',
+'Lei 12.737':'A Lei Carolina Dieckmann tipifica a invasão de dispositivo. A autorização por escrito é o que separa pentest de crime.',
+'Contrato':'Documento assinado com escopo, período e responsáveis. Sem ele, não se começa.',
+'Black box':'O testador começa sem informação, como um atacante externo.',
+'White box':'O testador recebe código, arquitetura e credenciais. Encontra mais em menos tempo.',
+'PTES':'Penetration Testing Execution Standard: metodologia do pré-contrato ao relatório.',
+'OWASP WSTG':'Guia de testes de aplicações web da OWASP, organizado por categoria de teste.',
+'NIST 800-115':'Guia técnico do NIST para testes e avaliações de segurança.',
+'Kali':'Distribuição Linux com as ferramentas de pentest já instaladas.',
+'VirtualBox':'Virtualizador gratuito para montar o laboratório com máquinas isoladas.',
+'DVWA':'Damn Vulnerable Web Application: app propositalmente vulnerável para treinar ataques web.',
+'Obsidian':'App de notas em Markdown, bom para organizar comandos, achados e evidências.',
+'CherryTree':'Caderno hierárquico popular entre quem estuda para OSCP.',
+'Evidência':'Print, requisição e resposta de cada achado. Sem evidência, o achado não entra no relatório.',
+'TCP/IP':'Pilha de protocolos da internet. Entender handshake e portas é base para varredura e exploração.',
+'OSI':'Modelo de 7 camadas para entender onde cada protocolo e cada ataque acontecem.',
+'Subnetting':'Dividir redes com máscara e CIDR. Necessário para saber o tamanho do escopo e pivotar.',
+'Bash':'Shell padrão do Linux, usado para automatizar tarefas e encadear ferramentas.',
+'Permissões':'Dono, grupo e outros (rwx). Permissão errada é caminho comum de escalação.',
+'SUID':'Bit que faz o binário rodar como o dono dele, muitas vezes root. Clássico de privesc.',
+'UAC':'Controle de Conta de Usuário do Windows, que separa privilégios mesmo de administradores.',
+'SMB':'Compartilhamento de arquivos do Windows, porta 445. Fonte de enumeração e de relay.',
+'LDAP':'Protocolo de consulta ao diretório. Lê usuários, grupos e políticas do AD.',
+'Kerberos':'Protocolo de autenticação do AD, baseado em tickets emitidos pelo KDC.',
+'Python':'Linguagem mais usada para automatizar testes e adaptar exploits.',
+'Requests':'Biblioteca Python para requisições HTTP, base de qualquer script de teste web.',
+'Hashcat':'Quebrador de hashes por GPU, com modos de dicionário, regras e máscara.',
+'TLS':'Protocolo que cifra o tráfego. Versões antigas e cifras fracas viram achado.',
+'Base64':'Codificação, não criptografia. Aparece em tokens, cookies e payloads.',
+'Google dorks':'Buscas avançadas (site:, filetype:, inurl:) para achar arquivos e páginas expostas.',
+'theHarvester':'Coleta e-mails, subdomínios e nomes a partir de fontes públicas.',
+'Shodan':'Buscador de dispositivos e serviços expostos na internet.',
+'Subfinder':'Descobre subdomínios de forma passiva em dezenas de fontes.',
+'crt.sh':'Busca nos logs de Certificate Transparency, que revelam subdomínios com certificado.',
+'Zone transfer':'Pedido AXFR que, se o DNS estiver mal configurado, entrega a zona inteira.',
+'Nmap':'O scanner de portas padrão do mercado, com detecção de serviço, versão e scripts.',
+'Masscan':'Scanner muito rápido para varrer grandes faixas de IP.',
+'NSE':'Nmap Scripting Engine: scripts para enumerar e checar vulnerabilidades.',
+'WhatWeb':'Identifica tecnologias de um site: servidor, CMS, frameworks e versões.',
+'Banner grabbing':'Ler a mensagem de boas-vindas do serviço para descobrir produto e versão.',
+'enum4linux':'Enumera usuários, compartilhamentos e políticas via SMB.',
+'smbclient':'Cliente SMB de linha de comando para listar e baixar compartilhamentos.',
+'snmpwalk':'Lê a árvore SNMP de um dispositivo, que pode vazar processos, usuários e rotas.',
+'sqlmap':'Ferramenta que automatiza a detecção e a exploração de SQL injection.',
+'Prepared statements':'Consultas parametrizadas: a defesa correta contra SQL injection.',
+'Stored':'XSS armazenado: o payload fica salvo e atinge todo mundo que abre a página.',
+'Reflected':'XSS refletido: o payload vem na própria requisição, geralmente num link.',
+'DOM':'XSS baseado em DOM: o JavaScript da página insere o dado sem tratar.',
+'CSP':'Content Security Policy: cabeçalho que limita de onde scripts podem carregar.',
+'IDOR':'Trocar um ID na requisição e acessar dados de outra pessoa.',
+'BOLA':'Broken Object Level Authorization, o IDOR das APIs e primeiro do OWASP API Top 10.',
+'LFI':'Local File Inclusion: incluir arquivos locais do servidor via parâmetro.',
+'../':'Sequência de path traversal para subir diretórios e ler arquivos fora da pasta permitida.',
+'169.254.169.254':'Endereço de metadados da nuvem. Via SSRF, pode entregar credenciais temporárias.',
+'SSRF':'Server-Side Request Forgery: fazer o servidor requisitar URLs internas por você.',
+'JWT':'JSON Web Token. Falhas comuns: alg none, chave fraca e assinatura não verificada.',
+'MFA bypass':'Contornar o segundo fator por fluxo mal implementado, como pular a etapa ou reusar código.',
+'Brute force':'Tentar muitas senhas. Rate limit e bloqueio são as defesas esperadas.',
+'Burp Suite':'Proxy de interceptação padrão para testes web.',
+'OWASP ZAP':'Alternativa de código aberto ao Burp, com scanner automatizado.',
+'OWASP API Top 10':'Lista dos riscos mais comuns em APIs, como BOLA e autenticação quebrada.',
+'REST':'Estilo de API sobre HTTP com recursos e verbos (GET, POST, PUT, DELETE).',
+'GraphQL':'Linguagem de consulta de APIs. Introspecção ligada costuma revelar o schema inteiro.',
+'Exploit-DB':'Arquivo público de exploits mantido pela OffSec.',
+'searchsploit':'Busca offline no Exploit-DB direto do terminal.',
+'CVE':'Identificador público de vulnerabilidade, como CVE-2021-44228 (Log4Shell).',
+'Netcat':'Canivete suíço de rede, usado para ouvir conexões e receber shells.',
+'Metasploit':'Framework de exploração com módulos, payloads e pós-exploração.',
+'TTY':'Transformar uma shell simples num terminal interativo completo.',
+'Chisel':'Túnel TCP/UDP sobre HTTP para alcançar redes internas.',
+'SSH tunnel':'Encaminhamento de portas com SSH (-L, -R e -D) para pivotar.',
+'Ligolo-ng':'Ferramenta de pivoting que cria uma interface de rede no atacante, sem precisar de proxychains.',
+'GTFOBins':'Lista de binários Unix que permitem escalar privilégio quando mal configurados.',
+'LinPEAS':'Script que enumera caminhos de escalação de privilégio no Linux.',
+'Capabilities':'Permissões finas do Linux. Uma capability como cap_setuid num binário vira root.',
+'WinPEAS':'Versão do PEASS para Windows, que lista configurações fracas.',
+'SeImpersonate':'Privilégio comum em contas de serviço que permite virar SYSTEM com ataques Potato.',
+'LOLBAS':'O GTFOBins do Windows: binários legítimos com usos ofensivos.',
+'Cleanup':'Remover contas, arquivos e ferramentas criados no teste e registrar o que foi feito.',
+'PowerView':'Módulo PowerShell para enumerar usuários, grupos, ACLs e confianças do AD.',
+'ldapsearch':'Cliente LDAP de linha de comando para consultar o diretório a partir do Linux.',
+'NetExec':'Sucessor do CrackMapExec: testa credenciais e enumera SMB, LDAP, WinRM e outros em massa.',
+'TGT':'Ticket-Granting Ticket: prova de identidade emitida no logon e usada para pedir outros tickets.',
+'TGS':'Ticket de serviço, cifrado com a senha da conta do serviço. É o que o Kerberoasting quebra.',
+'KDC':'Key Distribution Center, o serviço do controlador de domínio que emite os tickets.',
+'Kerberoasting':'Pedir tickets de serviço e quebrar offline a senha das contas de serviço.',
+'AS-REP':'AS-REP roasting: contas sem pré-autenticação entregam um hash quebrável sem precisar de senha.',
+'NTLM':'Protocolo de autenticação legado do Windows, sujeito a relay e pass-the-hash.',
+'Responder':'Envenena LLMNR, NBT-NS e mDNS para capturar hashes NTLM na rede.',
+'ntlmrelayx':'Ferramenta do Impacket que repassa autenticações NTLM capturadas para outros serviços.',
+'BloodHound':'Mapeia o AD como grafo e encontra caminhos de ataque até Domain Admin.',
+'ACLs':'Permissões sobre objetos do AD. GenericAll ou WriteDACL mal dados viram caminho de ataque.',
+'ADCS':'Active Directory Certificate Services: a PKI do AD, com templates que podem ser abusados.',
+'Certipy':'Ferramenta para enumerar e explorar ADCS a partir do Linux.',
+'ESC1':'Template que deixa o solicitante escolher o nome no certificado, permitindo se passar por um admin.',
+'CVSS 4.0':'Versão atual do Common Vulnerability Scoring System, mantido pelo FIRST.',
+'Risco':'Probabilidade vezes impacto no contexto do cliente. A nota CVSS sozinha não é o risco.',
+'PoC':'Prova de conceito: passos reproduzíveis que mostram que a falha é real.',
+'Remediação':'Correção recomendada, específica e priorizada, de preferência com referência oficial.',
+'Reteste':'Novo teste depois da correção para confirmar que a falha foi resolvida.',
+'Status':'Situação de cada achado no reteste: corrigido, parcialmente corrigido ou aberto.',
+'Treino':'Fase em que o modelo ajusta seus pesos a partir de muitos exemplos.',
+'Inferência':'Uso do modelo já treinado para gerar respostas. É o que acontece em cada chamada.',
+'Overfitting':'Quando o modelo decora os dados de treino e vai mal em dados novos.',
+'Transformer':'Arquitetura de 2017 que está por trás dos LLMs, baseada em atenção.',
+'Attention':'Mecanismo que deixa cada token olhar para os outros e pesar o que importa no contexto.',
+'Context window':'Quantos tokens o modelo enxerga de uma vez, somando entrada e saída.',
+'Tokenizer':'Quebra o texto em tokens, pedaços de palavra que o modelo entende.',
+'Similaridade':'Quão perto dois embeddings estão. Textos com sentido parecido ficam próximos.',
+'Cosseno':'Medida de similaridade pelo ângulo entre dois vetores. É a mais usada em busca semântica.',
+'top-p':'Amostragem que considera só os tokens mais prováveis até somar a probabilidade p.',
+'Sampling':'Como o próximo token é escolhido: sempre o mais provável ou sorteado entre os candidatos.',
+'Grounding':'Ancorar a resposta em fontes fornecidas, para reduzir invenção.',
+'Citações':'Pedir que o modelo cite o trecho usado. Facilita checar e reduz alucinação.',
+'System prompt':'Instruções fixas que definem papel, regras e formato da aplicação.',
+'Few-shot':'Dar alguns exemplos de entrada e saída no prompt para guiar o formato.',
+'JSON Schema':'Padrão para descrever a estrutura de um JSON e validar a saída do modelo.',
+'Structured output':'Forçar o modelo a responder num formato fixo, como JSON válido.',
+'Golden set':'Conjunto de perguntas com respostas esperadas, usado para medir regressões.',
+'LLM-as-judge':'Usar um modelo para avaliar as respostas de outro, com critérios explícitos.',
+'Fine-tuning':'Treinar mais um modelo com seus dados para mudar estilo ou comportamento.',
+'RAG':'Retrieval-Augmented Generation: buscar documentos relevantes e colocar no prompt antes de responder.',
+'Prompt caching':'Reaproveitar a parte fixa do prompt entre chamadas para cortar custo e latência.',
+'Batch':'Processar muitas requisições de forma assíncrona, mais barato quando não há pressa.',
+'Tracing':'Registrar cada passo de uma chamada ou agente para depurar e auditar.',
+'Logs':'Registro de prompts, respostas e chamadas de ferramenta, com cuidado com dados sensíveis.',
+'Overlap':'Repetir um pedaço entre chunks vizinhos para não cortar uma ideia no meio.',
+'Chunk size':'Tamanho de cada pedaço. Pequeno demais perde contexto, grande demais traz ruído.',
+'Vector DB':'Banco que guarda embeddings e busca os mais próximos de uma consulta.',
+'pgvector':'Extensão do PostgreSQL que adiciona tipo vetor e busca por similaridade.',
+'BM25':'Algoritmo clássico de busca por palavras-chave. Pega termos exatos que a busca vetorial perde.',
+'Hybrid search':'Combinar busca por palavra-chave com busca vetorial e fundir os resultados.',
+'Cross-encoder':'Modelo que lê pergunta e documento juntos e dá uma nota de relevância mais precisa.',
+'Rerank':'Reordenar os candidatos da busca antes de mandar para o modelo.',
+'Data poisoning':'Inserir dados maliciosos no treino ou na base para manipular respostas.',
+'LLM04':'Item do OWASP LLM Top 10 2025 sobre envenenamento de dados e de modelo.',
+'ACL':'Lista de quem pode ver cada documento. O RAG precisa respeitá-la na busca.',
+'Multitenancy':'Vários clientes na mesma base. Um vazamento entre tenants é incidente grave.',
+'Function calling':'O modelo devolve uma chamada estruturada de função que a aplicação executa.',
+'Tools':'Ferramentas que o modelo pode acionar: busca, código, APIs, arquivos.',
+'Orquestração':'Quem decide a ordem dos passos: o código (workflow) ou o próprio modelo (agente).',
+'Determinismo':'Workflows fixos são previsíveis e fáceis de testar. Agentes trocam isso por flexibilidade.',
+'Memória':'Como o agente guarda o que aprendeu entre passos ou sessões: contexto, arquivos ou banco.',
+'Estado':'Os dados da tarefa em andamento, que precisam sobreviver a erros e retomadas.',
+'Servidor MCP':'Programa que expõe ferramentas e dados para um cliente de IA pelo Model Context Protocol.',
+'Protocolo':'O MCP padroniza como clientes descobrem e chamam ferramentas, em vez de cada app inventar o seu.',
+'Aprovação':'Pausar antes de ações sensíveis e pedir confirmação humana.',
+'Guardrail':'Controle que limita o que entra, o que sai ou o que o sistema pode fazer.',
+'Orquestrador':'Agente principal que divide a tarefa e distribui para subagentes.',
+'Subagentes':'Agentes especializados que recebem uma parte da tarefa com contexto próprio.',
+'LLM01':'Prompt injection, o primeiro risco do OWASP LLM Top 10.',
+'Direct injection':'O próprio usuário escreve instruções para sobrepor as regras do sistema.',
+'Indirect injection':'A instrução maliciosa vem escondida num conteúdo que o modelo lê, como página, e-mail ou arquivo.',
+'Conteúdo não confiável':'Tudo que vem de fora (web, e-mail, documentos) deve ser tratado como dado, nunca como ordem.',
+'Jailbreak':'Técnica para fazer o modelo ignorar suas próprias políticas de segurança.',
+'Roleplay':'Pedir que o modelo "interprete um personagem" para contornar recusas.',
+'LLM02':'Divulgação de informação sensível no OWASP LLM Top 10 2025.',
+'LLM07':'Vazamento do system prompt no OWASP LLM Top 10 2025.',
+'Exfiltração':'Fazer o modelo enviar dados para fora, por exemplo numa URL de imagem em Markdown.',
+'LLM06':'Agência excessiva: o sistema tem mais permissões ou autonomia do que precisa.',
+'Excessive agency':'Agente com ferramentas e permissões demais. Um prompt injection vira ação real.',
+'LLM03':'Cadeia de suprimentos no OWASP LLM Top 10 2025: modelos, datasets e plugins de terceiros.',
+'Model supply chain':'Riscos de baixar modelos e pesos de fontes não verificadas, que podem ter backdoor.',
+'Input filtering':'Checar a entrada antes do modelo: injeção, dados sensíveis e assuntos fora do escopo.',
+'Output filtering':'Checar a saída antes do usuário ou da ferramenta: dados sensíveis, links e comandos.',
+'Least privilege':'Dar a cada ferramenta e agente só o acesso necessário para a tarefa.',
+'Isolamento':'Separar conteúdo não confiável das instruções e limitar o que ele pode acionar.',
+'Spotlighting':'Técnica da Microsoft que marca o conteúdo externo para o modelo distinguir dado de instrução.',
+'PyRIT':'Framework da Microsoft para automatizar red teaming de sistemas de IA.',
+'Garak':'Scanner de código aberto da NVIDIA que testa LLMs contra dezenas de ataques.',
+'Avaliação adversarial':'Testar o sistema com entradas feitas para quebrá-lo, antes de ir para produção.',
+'Detecção':'Alertas para padrões de abuso: tentativas de injeção, uso anômalo de ferramentas, picos de custo.',
+'OWASP LLM Top 10':'Os 10 riscos mais críticos em aplicações com LLM, mantidos pela OWASP.',
+'MITRE ATLAS':'O ATT&CK para IA: táticas e técnicas de ataque contra sistemas de machine learning.',
+'NIST AI RMF':'Framework do NIST para gerenciar riscos de IA: Govern, Map, Measure e Manage.',
+'SOC':'Centro de operações de segurança, onde a IA pode acelerar triagem e documentação.',
+'Copiloto':'Assistente que sugere, resume e explica, mas deixa a decisão com o analista.',
+'Threat intel':'Usar IA para resumir relatórios e extrair IOCs e TTPs de textos longos.',
+'Automação':'Encadear enriquecimento e consultas sem trabalho manual, com revisão humana no fim.',
+'Explicação':'Pedir que a IA explique um log ou comando ofuscado em linguagem simples.',
+'Privacidade':'Logs têm dados pessoais e segredos. Cuidado com o que vai para modelos externos.',
+'Governança':'Regras de uso de IA no SOC: o que pode ser enviado, quem aprova e como auditar.'
+};
+const NIST61 = ['Doc','NIST SP 800-61r3 · Incident Response','https://csrc.nist.gov/pubs/sp/800/61/r3/final'];
+const CISA_PB = ['Doc','CISA · Incident and Vulnerability Response Playbooks','https://cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf'];
+const MS_PB = ['Doc','Microsoft · Incident response playbooks','https://learn.microsoft.com/en-us/security/operations/incident-response-playbooks'];
+const STOPR = ['Doc','CISA · #StopRansomware Guide','https://www.cisa.gov/resources-tools/resources/stopransomware-guide'];
+const NIST115 = ['Doc','NIST SP 800-115 · Information Security Testing','https://csrc.nist.gov/pubs/sp/800/115/final'];
+const PTES_PRE = ['Doc','PTES · Pre-engagement','http://www.pentest-standard.org/index.php/Pre-engagement'];
+const REPORT_V = ['Vídeo','Writing a Pentest Report','https://www.youtube.com/watch?v=EOoBAq6z4Zk'];
+const PUBREP = ['Repositório','Public pentesting reports','https://github.com/juliocesarfort/public-pentesting-reports'];
+const NETEXEC = ['Repositório','NetExec','https://github.com/Pennyw0rth/NetExec'];
+const KERB_V = ['Vídeo','Kerberos Explained (In 3 Levels Of Detail)','https://www.youtube.com/watch?v=snGeZlDQL2Q'];
+const KARPATHY = ['Vídeo','Andrej Karpathy · Intro to Large Language Models','https://www.youtube.com/watch?v=zjkBMFhNj_g'];
+const B3 = ['Playlist','3Blue1Brown · Neural networks','https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi'];
+const CTXR = ['Artigo','Anthropic · Contextual retrieval','https://www.anthropic.com/news/contextual-retrieval'];
+const LLM06 = ['Doc','OWASP LLM06:2025 · Excessive Agency','https://genai.owasp.org/llmrisk/llm062025-excessive-agency/'];
+const LLM08 = ['Doc','OWASP LLM08:2025 · Vector and Embedding Weaknesses','https://genai.owasp.org/llmrisk/llm08-excessive-agency/'];
+const SPOT = ['Paper','Microsoft · Defending against indirect prompt injection with Spotlighting','https://arxiv.org/abs/2403.14720'];
+const OTEL = ['Doc','OpenTelemetry · Gen AI semantic conventions','https://opentelemetry.io/docs/specs/semconv/gen-ai/'];
+const WENG = ['Artigo','Lilian Weng · LLM Powered Autonomous Agents','https://lilianweng.github.io/posts/2023-06-23-agent/'];
+const SBERT = ['Doc','Sentence Transformers · embeddings e cross-encoders','https://www.sbert.net/'];
+const SIGMA_V = ['Vídeo','Sigma Rules Explained: Write One Detection for Any SIEM','https://www.youtube.com/watch?v=KFHf0Wfe6A4'];
+const MORE = {
+  'Severidade e prioridade':[CISA_PB, NIST61],
+  'Papéis de um CSIRT':[MS_PB],
+  'Escalonamento':[['Doc','ANPD · Comunicação de incidente de segurança','https://www.gov.br/anpd/pt-br/assuntos/incidente-de-seguranca'], CISA_PB],
+  'Métricas':[['Vídeo','Key Cybersecurity Metrics: MTTD and MTTR','https://www.youtube.com/watch?v=usftP4sF-Lk'],['Vídeo','What is MTTD and MTTR?','https://www.youtube.com/watch?v=eNqU-4rhiPk']],
+  'Fontes de rede':[['Vídeo','Intro To Zeek Network Security Monitoring','https://www.youtube.com/watch?v=DtYl3tpdx1c'],['Vídeo','An Introduction to Threat Hunting With Zeek (Bro)','https://www.youtube.com/watch?v=R5mnIvjQn-g']],
+  'Playbooks e runbooks':[MS_PB,['Doc','Microsoft · Phishing investigation playbook','https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-phishing'], CISA_PB],
+  'Inventário de ativos':[['Doc','CIS Control 1 · Inventory of Enterprise Assets','https://cas.docs.cisecurity.org/en/latest/source/Controls1/'],['Doc','CIS · Enterprise Asset Management Policy Template','https://www.cisecurity.org/insights/white-papers/enterprise-asset-management-policy-template']],
+  'Comunicação de crise':[['Doc','CISA · Tabletop Exercise Package','https://www.cisa.gov/resources-tools/resources/cisa-tabletop-exercise-package'], NIST61],
+  'Regras Sigma':[SIGMA_V],
+  'Casos de uso e tuning':[['Vídeo','SOC Alert Tuning and False Positive Reduction','https://www.youtube.com/watch?v=wZBXJGf8OuY'],['Vídeo','SIEM Use Cases: Alerts, Detections, and Tuning','https://www.youtube.com/watch?v=pnkWKoZytgg']],
+  'IOC x IOA':[['Site','MITRE ATT&CK','https://attack.mitre.org/']],
+  'Threat hunting':[['Vídeo','Threat Hunting Crash Course','https://www.youtube.com/watch?v=5OuPcohUfvY'],['Vídeo','Threat Hunting w/ SIGMA · SOC Level 2','https://www.youtube.com/watch?v=wGDasAvTgy4']],
+  'Triagem de alertas':[['Vídeo','How to Triage Alerts Like a SOC Analyst','https://www.youtube.com/watch?v=bc6wdMfrMGM'],['Vídeo','Alert Triage Walkthrough: Malware (As a SOC Analyst)','https://www.youtube.com/watch?v=I1bkmI4fwDo']],
+  'Análise de phishing':[['Vídeo','Email Authentication Explained: SPF, DKIM & DMARC','https://www.youtube.com/watch?v=a3WkGF-Y0nI'],['Vídeo','Phishing Email Analysis · Part 1','https://www.youtube.com/watch?v=H4bLUpdFDYo'],['Doc','Microsoft · Phishing investigation playbook','https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-phishing']],
+  'Linha de comando suspeita':[['Vídeo','Living Off The Land Attacks: LOLBins','https://www.youtube.com/watch?v=3kFA8eTyI3o'],['Site','LOLBAS','https://lolbas-project.github.io/']],
+  'EDR e endpoint':[['Vídeo','Introduction to EDR for SOC Analysts','https://www.youtube.com/watch?v=6LarQuC6rKk'],['Doc','Microsoft Defender for Endpoint · Investigate devices','https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines']],
+  'Enriquecimento de IOCs':[['Vídeo','How to Investigate Any IP Address Like a SOC Analyst','https://www.youtube.com/watch?v=-L69Jcz9oDI'],['Vídeo','IoCs from Wazuh + VirusTotal Enrichment','https://www.youtube.com/watch?v=fNybop2FTRE'],['Site','VirusTotal','https://www.virustotal.com/'],['Site','AbuseIPDB','https://www.abuseipdb.com/']],
+  'Malware básico':[['Ferramenta','ANY.RUN · sandbox interativa','https://any.run/']],
+  'Isolamento de host':[['Doc','Microsoft Defender · Live response','https://learn.microsoft.com/en-us/defender-endpoint/live-response'],['Doc','Microsoft Defender XDR · Automatic attack disruption','https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption']],
+  'Rotação de credenciais':[['Doc','Microsoft · Reset the krbtgt password','https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password'],['Doc','Microsoft · Password spray investigation','https://learn.microsoft.com/en-us/security/operations/incident-response-playbook-password-spray']],
+  'Identidade e nuvem':[['Vídeo','Business Email Compromise in Microsoft 365: Detection Engineering','https://www.youtube.com/watch?v=LP1cZCQy37w'],['Doc','Microsoft · App consent grant investigation','https://learn.microsoft.com/en-us/security/operations/incident-response-playbook-app-consent']],
+  'Erradicação':[['Doc','MITRE ATT&CK · T1505.003 Web Shell','https://attack.mitre.org/techniques/T1505/003/']],
+  'Recuperação':[STOPR,['Doc','Microsoft · Ransomware incident response approach','https://learn.microsoft.com/en-us/security/ransomware/incident-response-playbook-dart-ransomware-approach']],
+  'Ransomware':[['Vídeo','DFIR · Ransomware Attack','https://www.youtube.com/watch?v=HZUZjUsTsW4'],['Site','CISA · Ransomware 101','https://www.cisa.gov/stopransomware/ransomware-101'], STOPR],
+  'Ordem de volatilidade':[['Vídeo','13Cubed · Introduction to Memory Forensics','https://www.youtube.com/watch?v=1PAGcPJFwbE']],
+  'Cadeia de custódia':[['Vídeo','Chain of Custody Starts Here: Hash Your Evidence First','https://www.youtube.com/watch?v=dsGGwJy5f5g'],['Vídeo','What is chain of custody and why is it important?','https://www.youtube.com/watch?v=9sJkM0bUF3c'],['Doc','RFC 3227 · coleta de evidências','https://www.rfc-editor.org/rfc/rfc3227']],
+  'Aquisição':[['Vídeo','Introduction to KAPE','https://www.youtube.com/watch?v=L9H1uj2HSb8'],['Vídeo','Forensic Memory Acquisition in Windows · FTK Imager','https://www.youtube.com/watch?v=1OxR4KLj-4I']],
+  'Artefatos do Windows':[['Vídeo','Prefetch Deep Dive','https://www.youtube.com/watch?v=f4RAtR_3zcs'],['Vídeo','SANS DFIR · AmCache Investigation','https://www.youtube.com/watch?v=_DqTBYeQ8yA']],
+  'Lições aprendidas':[['Vídeo','Conducting a Lessons-Learned Meeting','https://www.youtube.com/watch?v=-AcOT6FRnGU'],['Vídeo','Post-Incident Review: Learn from Incidents Effectively','https://www.youtube.com/watch?v=dEAXin7a2xo']],
+  'Relatórios':[['Artigo','SANS · Report writing for digital forensics','https://www.sans.org/blog/report-writing-for-digital-forensics-part-ii'], NIST61],
+  'Threat intel':[['Doc','FIRST · Traffic Light Protocol (TLP)','https://www.first.org/tlp/']],
+  'Purple team':[['Vídeo','Atomic Red Team: Executing Atomic Tests w/ Invoke-Atomic','https://www.youtube.com/watch?v=7guUoRQEEiE']],
+  'Escopo e regras':[PTES_PRE, NIST115],
+  'Autorização por escrito':[['Lei','Lei 12.737/2012 · Planalto','https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12737.htm'], PTES_PRE],
+  'Tipos de teste':[NIST115,['Doc','OWASP Web Security Testing Guide','https://owasp.org/www-project-web-security-testing-guide/']],
+  'Laboratório':[['Vídeo','Build Your Own Hacking Lab: Kali & Metasploitable in VirtualBox','https://www.youtube.com/watch?v=8gPwxmCgRlU'],['Repositório','DVWA','https://github.com/digininja/DVWA'],['Doc','Kali Linux · documentação','https://www.kali.org/docs/']],
+  'Anotações e evidências':[['Site','Obsidian','https://obsidian.md/'], REPORT_V],
+  'Redes':[['Vídeo','Networking for Ethical Hackers · Network Subnetting','https://www.youtube.com/watch?v=1892iszqnCg'],['Vídeo','Subnetting Explained: Networking Basics','https://www.youtube.com/watch?v=hbdT_Q9DM8w']],
+  'Linux':[['Site','GTFOBins','https://gtfobins.github.io/']],
+  'Windows e PowerShell':[['Doc','Microsoft · PowerShell','https://learn.microsoft.com/en-us/powershell/'],['Vídeo','Windows Privilege Escalation Tutorial For Beginners','https://www.youtube.com/watch?v=aD_KlzVK834']],
+  'Protocolos comuns':[KERB_V,['Repositório','Impacket','https://github.com/fortra/impacket']],
+  'Scripting':[['Playlist','Python for Ethical Hacking: Complete Course','https://www.youtube.com/playlist?list=PL_AvuD2wQzlAGwChaPEGlL95W5G06o1Ak'],['Doc','Requests · documentação','https://requests.readthedocs.io/']],
+  'Criptografia aplicada':[['Doc','Hashcat · wiki','https://hashcat.net/wiki/'],['Ferramenta','CyberChef','https://gchq.github.io/CyberChef/']],
+  'OSINT':[['Vídeo','Zero to Hero Pentesting · Five Phases of Hacking + Passive OSINT','https://www.youtube.com/watch?v=ChdUC32lsYQ'],['Site','Shodan','https://www.shodan.io/'],['Repositório','theHarvester','https://github.com/laramies/theHarvester']],
+  'Enumeração de DNS':[['Site','crt.sh · Certificate Transparency','https://crt.sh/'],['Repositório','Subfinder','https://github.com/projectdiscovery/subfinder']],
+  'Varredura de portas':[['Vídeo','Nmap Tutorial for Beginners: Nmap Basics','https://www.youtube.com/watch?v=wR0bh5Z1oa0']],
+  'Fingerprinting':[['Repositório','WhatWeb','https://github.com/urbanadventurer/WhatWeb'],['Livro','Nmap · detecção de serviço e versão','https://nmap.org/book/man-version-detection.html']],
+  'Enumeração de serviços':[NETEXEC,['Repositório','enum4linux-ng','https://github.com/cddmp/enum4linux-ng']],
+  'SQL injection':[['Playlist','Rana Khalil · Web Security Academy: SQL Injection','https://www.youtube.com/playlist?list=PLqyUgadpThTKCbhRaRkK5LPryTWgbyPFq']],
+  'XSS':[['Vídeo','Cross-Site Scripting (XSS) Explained','https://www.youtube.com/watch?v=EoaDgUgS6QA']],
+  'Controle de acesso':[['Vídeo','Techniques For Finding Higher Level IDORs','https://www.youtube.com/watch?v=BZIbeVdQw_0']],
+  'SSRF':[['Vídeo','Server-Side Request Forgery: How it Works','https://www.youtube.com/watch?v=EWdphas_OP4']],
+  'Autenticação e sessão':[['Lab','PortSwigger Academy · JWT attacks','https://portswigger.net/web-security/jwt']],
+  'Proxy de interceptação':[['Vídeo','Getting Started with Burp Suite · Gin and Juice Shop','https://www.youtube.com/watch?v=FPzoD_nUQYU']],
+  'APIs':[['Lab','PortSwigger Academy · API testing','https://portswigger.net/web-security/api-testing']],
+  'Busca de exploits':[['Doc','SearchSploit · manual','https://www.exploit-db.com/searchsploit']],
+  'Shells reversos':[['Ferramenta','revshells.com · gerador de reverse shells','https://www.revshells.com/']],
+  'Pivoting':[['Vídeo','Pivoting Made EASY with Ligolo-ng!','https://www.youtube.com/watch?v=txFnX5NPqKc'],['Repositório','Ligolo-ng','https://github.com/nicocha30/ligolo-ng'],['Repositório','Chisel','https://github.com/jpillora/chisel']],
+  'Privesc no Windows':[['Vídeo','Token Impersonation With RoguePotato & PrintSpoofer','https://www.youtube.com/watch?v=j0bh6aG1VC4']],
+  'Persistência e limpeza':[['Doc','MITRE ATT&CK · Persistence (TA0003)','https://attack.mitre.org/tactics/TA0003/'],['Doc','MITRE ATT&CK · Indicator Removal (T1070)','https://attack.mitre.org/techniques/T1070/']],
+  'Enumeração de AD':[NETEXEC,['Playlist','Hacking Active Directory · OSCP, CPTS e CRTO','https://www.youtube.com/playlist?list=PLM1644RoigJuTWKG4ZUgAFkiY3WBMqoyQ']],
+  'Kerberos':[KERB_V,['Vídeo','Kerberos (Authentication Protocol) Explained','https://www.youtube.com/watch?v=G0dr_rLoeOw']],
+  'Roasting':[['Doc','MITRE ATT&CK · Kerberoasting (T1558.003)','https://attack.mitre.org/techniques/T1558/003/']],
+  'Pass-the-hash e relay':[['Vídeo','Practical Exploitation · Effective NTLM / SMB Relaying','https://www.youtube.com/watch?v=05W5tUG7z2M'],['Repositório','Responder','https://github.com/lgandx/Responder'],['Doc','MITRE ATT&CK · Pass the Hash (T1550.002)','https://attack.mitre.org/techniques/T1550/002/']],
+  'ADCS':[['Vídeo','Exploiting Vulnerable AD Certificate Template: ESC1','https://www.youtube.com/watch?v=uOzX36XXrDs'],['Repositório','Certipy','https://github.com/ly4k/Certipy']],
+  'Classificação de risco':[['Doc','CVSS v4.0 · FIRST','https://www.first.org/cvss/v4-0/']],
+  'Recomendações':[['Vídeo','Tutorial: Writing An Effective Penetration Testing Report','https://www.youtube.com/watch?v=OKN5pUgQKIM'], PUBREP],
+  'Resumo executivo':[REPORT_V,['Doc','PTES · Reporting','http://www.pentest-standard.org/index.php/Reporting']],
+  'Reteste':[['Vídeo','How to Read a Pentest Report Like a Pro','https://www.youtube.com/watch?v=hlRdDPa2BcI'], PUBREP],
+  'Como modelos aprendem':[B3, KARPATHY],
+  'Transformers e atenção':[KARPATHY],
+  'Embeddings':[SBERT],
+  'Temperatura':[['Vídeo','Gentle Introduction to LLM Sampling: Greedy, Top-k, Top-p, Temperature','https://www.youtube.com/watch?v=M4X07FFRKik'],['Vídeo','Temperature, Top-K & Top-P Explained in 10 Minutes','https://www.youtube.com/watch?v=YMIQrH9BQK0']],
+  'Alucinação':[['Vídeo','Why Language Models Hallucinate (artigo da OpenAI)','https://www.youtube.com/watch?v=Li2Vuc1nd5g'],['Vídeo','Why LLMs Hallucinate (and How to Stop It)','https://www.youtube.com/watch?v=APWG1hEqOKk']],
+  'Prompt engineering':[['Doc','Claude Platform · Prompt engineering overview','https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview'],['Site','Prompt Engineering Guide','https://www.promptingguide.ai/']],
+  'Saída estruturada':[['Doc','JSON Schema','https://json-schema.org/'],['Site','Prompt Engineering Guide','https://www.promptingguide.ai/']],
+  'Avaliação (evals)':[['Artigo','Hamel Husain · Your AI product needs evals','https://hamel.dev/blog/posts/evals/'],['Artigo','The Pragmatic Engineer · Evals','https://newsletter.pragmaticengineer.com/p/evals']],
+  'Prompt x RAG x fine-tuning':[['Vídeo','RAG Explained','https://www.youtube.com/watch?v=qppV3n3YlF8'], CTXR],
+  'Custo e latência':[['Doc','Claude Platform · Prompt caching','https://platform.claude.com/docs/en/build-with-claude/prompt-caching'],['Artigo','Anthropic · Building effective agents','https://www.anthropic.com/engineering/building-effective-agents']],
+  'Observabilidade':[OTEL,['Artigo','OpenTelemetry · AI Agent Observability','https://opentelemetry.io/blog/2025/ai-agent-observability/']],
+  'Chunking':[['Vídeo','RAG Chunking Strategies Explained','https://www.youtube.com/watch?v=SPl-_Z4_c9w'], CTXR],
+  'Busca vetorial':[['Repositório','pgvector','https://github.com/pgvector/pgvector'],['Vídeo','How does Retrieval Augmented Generation (RAG) work?','https://www.youtube.com/watch?v=9jKwz7JOwEo']],
+  'Busca híbrida':[['Vídeo','Hybrid Search for RAG: BM25 + Vector Search Explained','https://www.youtube.com/watch?v=nA3j1jaQAxo'], CTXR],
+  'Reranking':[SBERT, CTXR],
+  'Envenenamento da base':[['Vídeo','Hacking AI: RAG Poisoning & Vector Database Attacks (LLM08)','https://www.youtube.com/watch?v=mnf5IpNUHg8'], LLM08],
+  'Controle de acesso no RAG':[['Vídeo','Secure Your RAG Pipeline: Vector DB Vulnerabilities & RBAC','https://www.youtube.com/watch?v=nU6n1xQxJS8'], LLM08],
+  'Tool use':[['Vídeo','How AI Agents Actually Work: Tools, MCP, Memory & the Agent Loop','https://www.youtube.com/watch?v=nz2GPauH1io']],
+  'Workflows x agentes':[WENG],
+  'Memória':[['Vídeo','Agent Memory Explained in 5 Minutes','https://www.youtube.com/watch?v=0P-ACuHyu-0'], WENG],
+  'MCP':[['Doc','OWASP MCP Top 10 · Tool Poisoning','https://owasp.org/www-project-mcp-top-10/2025/MCP03-2025%E2%80%93Tool-Poisoning'],['Artigo','Elastic Security Labs · MCP tools: attack and defense','https://www.elastic.co/security-labs/mcp-tools-attack-defense-recommendations']],
+  'Human-in-the-loop':[['Artigo','Anthropic · Building effective agents','https://www.anthropic.com/engineering/building-effective-agents'], LLM06],
+  'Multiagente':[['Artigo','Anthropic · How we built our multi-agent research system','https://www.anthropic.com/engineering/multi-agent-research-system'],['Artigo','Anthropic · Patterns and problems in multiagent systems','https://www.anthropic.com/research/multiagent-systems']],
+  'Prompt injection':[['Doc','OWASP LLM01:2025 · Prompt Injection','https://genai.owasp.org/llmrisk/llm01-prompt-injection/']],
+  'Injeção indireta':[SPOT],
+  'Jailbreak':[['Vídeo','Jailbreak Techniques and Defenses for LLMs Explained','https://www.youtube.com/watch?v=KE7uMgdNV60'],['Lab','Gandalf (Lakera) · desafio de prompt injection','https://gandalf.lakera.ai/']],
+  'Vazamento de dados':[['Doc','OWASP LLM07:2025 · System Prompt Leakage','https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/'],['Artigo','Simon Willison · série sobre prompt injection','https://simonwillison.net/series/prompt-injection/']],
+  'Agência excessiva':[LLM06],
+  'Cadeia de suprimentos':[['Doc','OWASP LLM · Supply Chain','https://genai.owasp.org/llm2026/llm042026-supply-chain/'],['Site','MITRE ATLAS','https://atlas.mitre.org/']],
+  'Guardrails':[['Repositório','NVIDIA NeMo Guardrails','https://github.com/NVIDIA/NeMo-Guardrails'],['Vídeo','Llama Guard to Secure LLM Deployment','https://www.youtube.com/watch?v=4mjZiC33Ys0']],
+  'Menor privilégio':[LLM06,['Artigo','Anthropic · Building effective agents','https://www.anthropic.com/engineering/building-effective-agents']],
+  'Conteúdo não confiável':[SPOT,['Artigo','Simon Willison · série sobre prompt injection','https://simonwillison.net/series/prompt-injection/']],
+  'Red teaming de IA':[['Repositório','garak · scanner de vulnerabilidades em LLMs','https://github.com/NVIDIA/garak']],
+  'Monitoramento':[OTEL,['Site','MITRE ATLAS','https://atlas.mitre.org/']],
+  'Triagem com IA':[['Vídeo','AI SOC vs. AI in your SOC: What is real today','https://www.youtube.com/watch?v=3WpGfjCayKU'],['Vídeo','What SOC practitioners need to know about AI','https://www.youtube.com/watch?v=9jhZ9iI_ok8']],
+  'Geração de detecções':[SIGMA_V,['Repositório','SigmaHQ · regras de detecção','https://github.com/SigmaHQ/sigma']],
+  'Análise de logs':[['Vídeo','AI in Security Operations','https://www.youtube.com/watch?v=k2DMBLj0yVc'],['Doc','Wazuh · documentação','https://documentation.wazuh.com/']],
+  'Riscos de IA no SOC':[['Doc','NIST AI RMF','https://www.nist.gov/itl/ai-risk-management-framework'],['Doc','OWASP Top 10 for LLM Applications','https://genai.owasp.org/llm-top-10/']]
+};
+Object.entries(MORE).forEach(([k, xs]) => { const arr = (MAT[k] = MAT[k] || []); xs.forEach(x => { if (!arr.some(y => y[2] === x[2])) arr.push(x); }); });
+const V = (t, id) => ['Vídeo', t, 'https://www.youtube.com/watch?v=' + id];
+const D = (t, u) => ['Doc', t, u];
+const S = (t, u) => ['Site', t, u];
+const CHIPMAT = {
+'NIST SP 800-61r3':[NIST61, D('NIST · Cybersecurity Framework 2.0','https://www.nist.gov/cyberframework')],
+'CIA':[V('Cyber Security Essentials · The CIA Triad Explained','bkJuj2OZubI'), V('The CIA Triad: A Visual Explanation','eN-oFSTqMx8')],
+'Matriz de impacto':[CISA_PB, D('SANS · Incident Handler\'s Handbook','https://www.sans.org/white-papers/33901')],
+'SLA':[V('MTTR Explained: First Response Time in Incident Management','vkBNOCM56Nw'), CISA_PB],
+'P1 a P4':[V('How to Prioritize Security Incidents using QRadar Magnitude','Y-C7la31c38'), CISA_PB],
+'CSF 2.0':[D('NIST · Cybersecurity Framework 2.0','https://www.nist.gov/cyberframework'), NIST61],
+'PICERL':[D('SANS · Incident Handler\'s Handbook','https://www.sans.org/white-papers/33901'), V('Incident Response Process Explained','DR4iGzBN6wg')],
+'FIRST':[S('FIRST · comunidade global de CSIRTs','https://www.first.org/'), S('FIRST · padrões (CVSS, TLP e outros)','https://www.first.org/standards/')],
+'Incident commander':[V('Introduction to Being an Incident Commander','1rlewOtT74w'), V('Incident Response Plan Roles, Escalation, and Communication','qqc6VTcW8vA')],
+'RACI':[V('Incident Response Plan Roles, Escalation, and Communication','qqc6VTcW8vA'), MS_PB],
+'LGPD':[['Lei','Lei 13.709/2018 (LGPD) · Planalto','https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm'], D('ANPD · Comunicação de incidente de segurança','https://www.gov.br/anpd/pt-br/assuntos/incidente-de-seguranca')],
+'ANPD':[D('ANPD · Comunicação de incidente de segurança','https://www.gov.br/anpd/pt-br/assuntos/incidente-de-seguranca'), ['Artigo','Serpro · incidentes de segurança com dados pessoais','https://www.serpro.gov.br/menu/noticias/noticias-2025/incidentes-seguranca-dados-pessoais']],
+'Comunicação':[V('Incident Response Plan Roles, Escalation, and Communication','qqc6VTcW8vA'), D('CISA · Tabletop Exercise Package','https://www.cisa.gov/resources-tools/resources/cisa-tabletop-exercise-package')],
+'MTTD':[V('Key Cybersecurity Metrics: MTTD and MTTR','usftP4sF-Lk'), V('What is MTTD and MTTR?','eNqU-4rhiPk')],
+'MTTR':[V('MTTR Explained: Mean Time to Resolve Guide','ThjEJL5NzPk'), V('Key Cybersecurity Metrics: MTTD and MTTR','usftP4sF-Lk')],
+'Falso positivo':[V('SOC & IR #1 · False positive discarding','HrK4w4L4-O0'), V('Managing False Positives and Alert Fatigue in SIEM','hI6nnDRgvKM')],
+'Event ID':[D('Microsoft · Appendix L: Events to Monitor','https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor'), D('Microsoft · 4624: An account was successfully logged on','https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624')],
+'Security log':[V('SANS DFIR · Incident Response Event Log Analysis','Xw536W7kbDQ'), V('Windows Security Monitoring Crash Course','a_PzlNyWzjo')],
+'Auditoria':[D('Microsoft · Advanced security audit policy settings','https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings'), D('Microsoft · Audit policy recommendations','https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/audit-policy-recommendations')],
+'Sysmon':[['Ferramenta','Sysmon · Microsoft Learn','https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon'], ['Repositório','SwiftOnSecurity · sysmon-config','https://github.com/SwiftOnSecurity/sysmon-config']],
+'Syslog':[D('RFC 5424 · The Syslog Protocol','https://www.rfc-editor.org/rfc/rfc5424'), D('Wazuh · documentação','https://documentation.wazuh.com/')],
+'Retenção':[D('Microsoft · Monitoring Active Directory for signs of compromise','https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/monitoring-active-directory-for-signs-of-compromise'), NIST61],
+'DNS':[V('Hunting Threats with Zeek: DNS Monitoring (DGA, NXDOMAIN, C2 Beacons)','ihtCL7NTn3s'), V('Detect DNS Beaconing with Splunk · Threat Hunting Tutorial','xqukCIPQ1wE')],
+'Proxy':[V('Attack Detection Fundamentals · Workshop #4: C2 and Exfiltration','dHyU0Q32_v8'), V('How to Monitor Network Traffic Like a SOC Analyst','JSP-yOBRbrg')],
+'NetFlow':[V('How to Monitor Network Traffic Like a SOC Analyst','JSP-yOBRbrg'), V('Intro To Zeek Network Security Monitoring','DtYl3tpdx1c')],
+'Zeek':[V('Intro To Zeek Network Security Monitoring','DtYl3tpdx1c'), S('Zeek · site oficial','https://zeek.org/')],
+'Playbook':[D('Microsoft · Phishing investigation playbook','https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-phishing'), CISA_PB],
+'Runbook':[D('Microsoft · Compromised identity SOP template','https://learn.microsoft.com/en-us/defender-xdr/sop-documentation-template'), MS_PB],
+'SOAR':[V('What is SOAR? Explained by a SecOps Professional','uGwiEEbyh5U'), V('What is SOAR? Security Automation and Orchestration','S1yLzqcZFNE')],
+'CMDB':[D('CIS Control 1 · Inventory of Enterprise Assets','https://cas.docs.cisecurity.org/en/latest/source/Controls1/'), D('CIS · Enterprise Asset Management Policy Template','https://www.cisecurity.org/insights/white-papers/enterprise-asset-management-policy-template')],
+'Criticidade':[D('MITRE · Crown Jewels Analysis','https://www.mitre.org/our-impact/intellectual-property/crown-jewels-analysis'), D('CIS Control 1 · Inventory of Enterprise Assets','https://cas.docs.cisecurity.org/en/latest/source/Controls1/')],
+'Crown jewels':[D('MITRE · Crown Jewels Analysis','https://www.mitre.org/our-impact/intellectual-property/crown-jewels-analysis'), D('MITRE · Crown Jewels Analysis no guia de engenharia','https://www.mitre.org/publications/systems-engineering-guide/enterprise-engineering/systems-engineering-for-mission-assurance/crown-jewels-analysis')],
+'Out-of-band':[NIST61, D('CISA · Tabletop Exercise Package','https://www.cisa.gov/resources-tools/resources/cisa-tabletop-exercise-package')],
+'War room':[V('Introduction to Being an Incident Commander','1rlewOtT74w'), D('CISA · Tabletop Exercise Package','https://www.cisa.gov/resources-tools/resources/cisa-tabletop-exercise-package')],
+'Splunk':[['Lab','Splunk · Boss of the SOC (BOTS) dataset','https://www.splunk.com/en_us/blog/security/boss-of-the-soc-scoring-server-questions-and-answers-and-dataset-open-sourced-and-ready-for-download.html'], V('Detect DNS Beaconing with Splunk','xqukCIPQ1wE')],
+'Elastic':[D('Elastic Security · Get started with SIEM','https://www.elastic.co/docs/solutions/security/get-started/get-started-detect-with-siem'), ['Repositório','elastic/detection-rules','https://github.com/elastic/detection-rules']],
+'Wazuh':[D('Wazuh · documentação','https://documentation.wazuh.com/'), V('IoCs from Wazuh + VirusTotal Enrichment','fNybop2FTRE')],
+'QRadar':[V('How to Manage and Investigate Security Offenses in IBM QRadar','SZFlUDJR5Rc'), V('Master the IBM QRadar Interface','6CZV1IFR_lc')],
+'Sigma':[V('Sigma Rules Explained: Write One Detection for Any SIEM','KFHf0Wfe6A4'), ['Repositório','SigmaHQ · regras de detecção','https://github.com/SigmaHQ/sigma']],
+'Detection as code':[V('BSidesSF 2022 · Detection-as-code: Why it works and where to start','VaZp7A6Q9zE'), V('From soup to nuts: Building a Detection-as-Code pipeline','anWP7-qwWeY')],
+'Use case':[V('SIEM Use Cases: Alerts, Detections, and Tuning','pnkWKoZytgg'), V('SIEM best practices and use cases','X0B8xawW7zw')],
+'Tuning':[V('SOC Alert Tuning and False Positive Reduction','wZBXJGf8OuY'), V('Tune Detection Use Cases: Reduce Noise Without Missing True Positives','x1ZU4TgUCgw')],
+'Volumetria':[V('Managing False Positives and Alert Fatigue in SIEM','hI6nnDRgvKM'), V('SOC Alert Tuning and False Positive Reduction','wZBXJGf8OuY')],
+'TTPs':[S('MITRE ATT&CK','https://attack.mitre.org/'), ['Artigo','David Bianco · The Pyramid of Pain','https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html']],
+'Navigator':[['Ferramenta','ATT&CK Navigator','https://mitre-attack.github.io/attack-navigator/'], S('MITRE ATT&CK','https://attack.mitre.org/')],
+'Cobertura':[['Ferramenta','ATT&CK Navigator','https://mitre-attack.github.io/attack-navigator/'], ['Repositório','DeTT&CT · cobertura de detecção','https://github.com/rabobank-cdc/DeTTECT']],
+'Pyramid of Pain':[['Artigo','David Bianco · The Pyramid of Pain','https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html'], S('MITRE ATT&CK','https://attack.mitre.org/')],
+'Comportamento':[V('Threat Hunting vs. Investigation','7j8MfTPVVTE'), ['Artigo','David Bianco · The Pyramid of Pain','https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html']],
+'Hipótese':[V('Develop hypotheses for threat hunting','Wf7JVyxXJ2E'), V('Cyber Threat Intelligence: How to Form Actionable Hypotheses','R4mTWPXNMpE')],
+'Hunting':[V('Threat Hunting Crash Course','5OuPcohUfvY'), V('Threat Hunting in Defender and Sentinel','hQkmpqCjWfw')],
+'Baseline':[D('SANS · Hunt Evil (processos normais do Windows)','https://www.sans.org/posters/hunt-evil'), V('How To Spot a Suspicious Process in Windows','INjOa3o09d4')],
+'L1':[V('SOC L1 Alert Triage Explained (Step-by-Step)','4ymMlVAsZuI'), V('How to Triage Alerts Like a SOC Analyst','bc6wdMfrMGM')],
+'Contexto':[V('SOC & IR #2 · Confirming malicious intent','d4YMngmJ3Fw'), V('SOC L2 Alert Triage Walkthrough','tYheCOQ7u3w')],
+'SPF':[V('Email Authentication Explained: SPF, DKIM & DMARC','a3WkGF-Y0nI'), V('How to Review Email Headers for Authentication','0dtTgppiG9I')],
+'DKIM':[V('How DKIM, SPF & DMARC Work to Protect Against Email Spoofing','KJM8IdP27cQ'), V('Email Authentication Explained: SPF, DKIM & DMARC','a3WkGF-Y0nI')],
+'DMARC':[S('DMARC.org','https://dmarc.org/'), V('Email Security Explained: SPF, DKIM & DMARC for Beginners','e3s9ExfEtPs')],
+'Sandbox':[['Ferramenta','ANY.RUN · sandbox interativa','https://any.run/'], ['Ferramenta','Hybrid Analysis','https://www.hybrid-analysis.com/']],
+'LOLBins':[V('Living Off The Land Attacks: LOLBins','3kFA8eTyI3o'), S('LOLBAS','https://lolbas-project.github.io/')],
+'PowerShell':[V('Detect Malicious PowerShell Code','dN1hNgsk8cc'), D('Microsoft · PowerShell','https://learn.microsoft.com/en-us/powershell/')],
+'Parent-child':[D('SANS · Hunt Evil (processos normais do Windows)','https://www.sans.org/posters/hunt-evil'), V('How To Spot a Suspicious Process in Windows','INjOa3o09d4')],
+'EDR':[V('Introduction to EDR for SOC Analysts','6LarQuC6rKk'), V('How a Managed EDR Analyst Hunts, Investigates, and Remediates','WMexohE0m30')],
+'Process tree':[V('Malicious Process Execution Triage · Splunk & EDR','qKKjIh_x9G8'), D('Microsoft Defender for Endpoint · Investigate devices','https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines')],
+'Telemetria':[D('Microsoft Defender for Endpoint · EDR overview','https://learn.microsoft.com/en-us/defender-endpoint/overview-endpoint-detection-response'), ['Ferramenta','Sysmon · Microsoft Learn','https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon']],
+'VirusTotal':[S('VirusTotal','https://www.virustotal.com/'), V('IoC and VirusTotal','sHcL-WDEkCA')],
+'AbuseIPDB':[S('AbuseIPDB','https://www.abuseipdb.com/'), V('How to Investigate Any IP Address Like a SOC Analyst','-L69Jcz9oDI')],
+'OTX':[S('AlienVault OTX','https://otx.alienvault.com/'), V('SOC & IR #8 · What if the IOC is not in VirusTotal','RsyOCTfbN68')],
+'Strings':[V('Malware Analysis Part #1: Basic Static Analysis','SIem8ZIe1xk'), V('Malware Static Analysis Basics','f0SZb5vyOHc')],
+'PE':[V('Analyzing Portable Executable Files with PEStudio','i2-NQ_73V50'), V('PEStudio Explained','Pun5SwgU6K0')],
+'YARA':[D('YARA · documentação','https://yara.readthedocs.io/'), V('Master YARA Rules: Custom Detections','NqprZjLiEO0')],
+'Network containment':[D('Microsoft Defender XDR · Automatic attack disruption','https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption'), D('Microsoft Defender · Device entity page (ações de resposta)','https://learn.microsoft.com/en-us/defender-xdr/entity-page-device')],
+'krbtgt':[D('Microsoft · Reset the krbtgt password','https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password'), D('MITRE ATT&CK · Golden Ticket (T1558.001)','https://attack.mitre.org/techniques/T1558/001/')],
+'Tokens':[D('Microsoft Entra · Revoke user access in an emergency','https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access'), V('When Attackers Get Past MFA: ITDR for Microsoft 365','dBgRPYn5Z7Q')],
+'Sessões':[D('Microsoft Entra · Revoke user access in an emergency','https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access'), D('Microsoft · Respond to a compromised email account','https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account')],
+'Entra ID':[D('Microsoft · Remediate compromised identities','https://learn.microsoft.com/en-us/defender-for-identity/remediation-actions'), D('Microsoft · Password spray investigation','https://learn.microsoft.com/en-us/security/operations/incident-response-playbook-password-spray')],
+'OAuth':[D('Microsoft · App consent grant investigation','https://learn.microsoft.com/en-us/security/operations/incident-response-playbook-app-consent'), D('Microsoft · Compromised and malicious applications','https://learn.microsoft.com/en-us/security/operations/incident-response-playbook-compromised-malicious-app')],
+'BEC':[V('Business Email Compromise in Microsoft 365: Detection Engineering','LP1cZCQy37w'), V('Speed Up BEC Investigations: Collect Evidence from M365 & Google','10DHYkgwc4c')],
+'Persistence':[D('MITRE ATT&CK · Persistence (TA0003)','https://attack.mitre.org/tactics/TA0003/'), D('MITRE ATT&CK · Registry Run Keys (T1547.001)','https://attack.mitre.org/techniques/T1547/001/')],
+'Autoruns':[['Ferramenta','Autoruns · Microsoft Learn','https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns'], D('MITRE ATT&CK · Persistence (TA0003)','https://attack.mitre.org/tactics/TA0003/')],
+'Web shell':[D('MITRE ATT&CK · T1505.003 Web Shell','https://attack.mitre.org/techniques/T1505/003/'), V('Linux EDR Reverse Shell Detection, Investigation, and Forensics','ShjgECMrFAo')],
+'Backup imutável':[STOPR, D('Microsoft · Ransomware incident response approach','https://learn.microsoft.com/en-us/security/ransomware/incident-response-playbook-dart-ransomware-approach')],
+'Monitoramento':[D('Microsoft · Ransomware incident response approach','https://learn.microsoft.com/en-us/security/ransomware/incident-response-playbook-dart-ransomware-approach'), NIST61],
+'Ransomware':[S('CISA · Ransomware 101','https://www.cisa.gov/stopransomware/ransomware-101'), V('Stopping Ransomware Before Encryption','L8oxosjL1Do')],
+'Double extortion':[V('Double Extortion Ransomware: What It Is and How To Avoid It','lecZJIHBqUU'), V('Understanding Double Extortion Ransomware','PBqNiKyXnME')],
+'RFC 3227':[D('RFC 3227 · coleta de evidências','https://www.rfc-editor.org/rfc/rfc3227'), V('Preserve electronic evidence while maintaining chain of custody','40Ev58sYlKY')],
+'Volátil':[V('13Cubed · Introduction to Memory Forensics','1PAGcPJFwbE'), D('RFC 3227 · ordem de volatilidade','https://www.rfc-editor.org/rfc/rfc3227')],
+'Hash':[V('Chain of Custody Starts Here: Hash Your Evidence First','dsGGwJy5f5g'), ['Ferramenta','CyberChef','https://gchq.github.io/CyberChef/']],
+'Custódia':[V('What is chain of custody and why is it important?','9sJkM0bUF3c'), V('Understanding the Need of Chain of Custody in Digital Forensics','z_x7gCtntIc')],
+'FTK Imager':[V('Forensic Memory Acquisition in Windows · FTK Imager','1OxR4KLj-4I'), V('Using FTK Imager To Create An Image Of A Suspect\'s Drive','Kb1nktfZcJA')],
+'KAPE':[V('Introduction to KAPE','L9H1uj2HSb8'), V('Express Artifact Analysis and Timeline Development with KAPE','O5VW0Yr7guQ')],
+'DumpIt':[['Ferramenta','Magnet DumpIt for Windows','https://magnetforensics.com/resources/magnet-dumpit-for-windows'], ['Artigo','SANS ISC · Acquiring memory images with DumpIt','https://isc.sans.edu/diary/17216']],
+'Volatility':[D('Volatility 3 · documentação','https://volatility3.readthedocs.io/'), V('Windows Memory Forensics Challenge','6JN6iAenEoA')],
+'Injeção':[D('MITRE ATT&CK · Process Injection (T1055)','https://attack.mitre.org/techniques/T1055/'), V('13Cubed · Introduction to Memory Forensics','1PAGcPJFwbE')],
+'LSASS':[D('MITRE ATT&CK · LSASS Memory (T1003.001)','https://attack.mitre.org/techniques/T1003/001/'), V('Windows Memory Forensics Challenge','6JN6iAenEoA')],
+'Prefetch':[V('Prefetch Deep Dive','f4RAtR_3zcs'), V('Extracting Prefetch from Memory','6y9Wxch7NKk')],
+'Amcache':[V('SANS DFIR · AmCache Investigation','_DqTBYeQ8yA'), V('Digital Forensic Artifacts and Tools to Analyze Them','OL7DhSqvHLw')],
+'Registro':[V('Windows Registry Forensics Explained','8h1rSwsDcu8'), V('Let\'s Talk About MUICache','ea2nvxN878s')],
+'Plaso':[V('Getting Started with Plaso and Log2Timeline','sAvyRwOmE10'), ['Repositório','Plaso (log2timeline)','https://github.com/log2timeline/plaso']],
+'MFT':[V('Introduction to MFTECmd · NTFS MFT and Journal Forensics','_qElVZJqlGY'), V('Windows MACB Timestamps (NTFS Forensics)','OTea54BelTg')],
+'Super timeline':[V('Pre-CTF DFIR Training: Zimmerman Tools + Plaso SuperTimeline','aLd20R0UJyg'), V('Overview of Installing log2timeline and using Timesketch','vnv9US2u894')],
+'Post-mortem':[V('Conducting Meaningful Post-Incident Reviews','CmwUMPeZO_4'), V('Post-Incident Review: Learn from Incidents Effectively','dEAXin7a2xo')],
+'Ações':[V('Post-Incident Activities: Lessons, RCA, and Controls','79WL2e42c5k'), V('Conducting a Lessons-Learned Meeting','-AcOT6FRnGU')],
+'Executive summary':[['Artigo','SANS · Report writing for digital forensics','https://www.sans.org/blog/report-writing-for-digital-forensics-part-ii'], NIST61],
+'Causa-raiz':[V('Post-Incident Review: The 5 Whys of Security Failures','DjH5IyoTokw'), V('Post-Incident Activities: Lessons, RCA, and Controls','79WL2e42c5k')],
+'TLP':[D('FIRST · Traffic Light Protocol (TLP)','https://www.first.org/tlp/'), D('FIRST · TLP 2.0: definições e uso','https://www.first.org/tlp/docs/tlp-a4.pdf')],
+'MISP':[S('MISP · plataforma de threat intel','https://www.misp-project.org/'), V('Automatiser et analyser des IOC avec MISP, VirusTotal et n8n','sWOjK8dNC4Y')],
+'CTI':[V('Introduction to Cyber Threat Intelligence (CTI) for Beginners','_NqnKjsS1ZE'), V('The Cyber Threat Intelligence Lifecycle Explained','e3zbGFbHoLs')],
+'Atomic Red Team':[['Repositório','Atomic Red Team','https://github.com/redcanaryco/atomic-red-team'], V('Security Assessment With Atomic Red Team Tutorial','suaapUrTtRc')],
+'Validação':[V('Atomic Red Team: Executing Atomic Tests w/ Invoke-Atomic','7guUoRQEEiE'), V('Purple Teaming with ARTifacts · Wes Lambert','9HmYNDTIsJ0')]
+};
+Object.assign(CHIPMAT, {
+'Rules of engagement':[V('The Rules of Engagement For Performing Penetration Testing','xuuj9hQYlcs'), PTES_PRE],
+'Escopo':[V('How to Scope a Pentest Like a Pro (RoE, Assets, Depth, Deliverables)','fBaGn-5YT_M'), PTES_PRE],
+'Lei 12.737':[['Lei','Lei 12.737/2012 · Planalto','https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12737.htm'], V('Before You Pentest: Scope, Targets & Legal Boundaries','f7Ym3I89QxI')],
+'Contrato':[PTES_PRE, V('Pre Engagement In Pentesting','tRWkyNCO9IE')],
+'Black box':[V('Black Box vs Grey Box vs White Box: Which Penetration Test is Best?','n2sRttJtlmw'), V('Black Box Penetration Testing Explained','MtMkFRmHhvE')],
+'White box':[V('White, Grey, and Black Box Hacking Methods','STFxkNbRyfs'), V('Black Box vs Grey Box vs White Box: Which Penetration Test is Best?','n2sRttJtlmw')],
+'PTES':[['Doc','PTES · Penetration Testing Execution Standard','http://www.pentest-standard.org/'], PTES_PRE],
+'OWASP WSTG':[['Doc','OWASP Web Security Testing Guide','https://owasp.org/www-project-web-security-testing-guide/'], PS('', 'visão geral')],
+'NIST 800-115':[NIST115, V('Plan penetration tests safely: scope control, RoE and reporting','FzMkRaaDCf0')],
+'Kali':[['Doc','Kali Linux · documentação','https://www.kali.org/docs/'], V('How to Set Up Kali Linux','Rvl1Hyno-1A')],
+'VirtualBox':[S('VirtualBox','https://www.virtualbox.org/'), V('Build Your Own Hacking Lab: Kali & Metasploitable in VirtualBox','8gPwxmCgRlU')],
+'DVWA':[['Repositório','DVWA','https://github.com/digininja/DVWA'], V('Build the Ultimate Ethical Hacking Lab in 30 Minutes','fAwJgwIuFHI')],
+'Obsidian':[S('Obsidian','https://obsidian.md/'), REPORT_V],
+'CherryTree':[S('CherryTree','https://www.giuspen.net/cherrytree/'), REPORT_V],
+'Evidência':[REPORT_V, PUBREP],
+'TCP/IP':[V('OSI & TCP/IP Models Explained in 9 minutes','6fYsCkvuPbw'), V('TCP/IP Model Explained (OSI vs TCP/IP & Real-World Data Flow)','IjIZGyMwUdI')],
+'OSI':[V('OSI Model Explained: All 7 Layers in Depth','tuGwtYRo0lo'), V('OSI & TCP/IP Models Explained in 9 minutes','6fYsCkvuPbw')],
+'Subnetting':[V('Networking for Ethical Hackers · Network Subnetting','1892iszqnCg'), V('Subnetting Explained: Networking Basics','hbdT_Q9DM8w')],
+'Bash':[['Lab','OverTheWire · Bandit','https://overthewire.org/wargames/bandit/'], S('GTFOBins','https://gtfobins.github.io/')],
+'Permissões':[V('Privilege escalation explained in Linux: SUID, SGID, Sudo and GTFOBins','xLYbK_1ADh8'), ['Lab','OverTheWire · Bandit','https://overthewire.org/wargames/bandit/']],
+'SUID':[V('Gaining Root Access on Linux by Abusing SUID Binaries','nj-dYB3D2dA'), S('GTFOBins','https://gtfobins.github.io/')],
+'PowerShell':CHIPMAT['PowerShell'],
+'UAC':[V('Windows UAC Bypass Explained','-r-p0VT7zzg'), ['Doc','MITRE ATT&CK · Bypass UAC (T1548.002)','https://attack.mitre.org/techniques/T1548/002/']],
+'SMB':[V('Enumerating SMB Shares with SMBMap & Smbclient','91wXJ0fKkoU'), ['Repositório','Impacket','https://github.com/fortra/impacket']],
+'LDAP':[V('Enumeration Deep Dive: SMB, SNMP, DNS, LDAP','O_N2qmHS8GU'), NETEXEC],
+'Kerberos':[KERB_V, V('Kerberos Explained (Animated)','3T_GOYYTJXA')],
+'Python':[['Playlist','Python for Ethical Hacking: Complete Course','https://www.youtube.com/playlist?list=PL_AvuD2wQzlAGwChaPEGlL95W5G06o1Ak'], V('Python for Hackers Full Course','j4XWNC7wrog')],
+'Requests':[['Doc','Requests · documentação','https://requests.readthedocs.io/'], V('Python for Ethical Hackers · The Ultimate Course','nMs2-RUmc9s')],
+'Hashcat':[['Doc','Hashcat · wiki','https://hashcat.net/wiki/'], V('OSINT + Password Cracking · Defensive Guide for Pen Testers','yLMXXz8PzEo')],
+'TLS':[['Ferramenta','testssl.sh','https://github.com/testssl/testssl.sh'], ['Doc','OWASP WSTG · Testing for weak transport layer security','https://owasp.org/www-project-web-security-testing-guide/']],
+'Base64':[['Ferramenta','CyberChef','https://gchq.github.io/CyberChef/'], ['Doc','RFC 4648 · Base16, Base32 e Base64','https://www.rfc-editor.org/rfc/rfc4648']],
+'Google dorks':[S('Exploit-DB · Google Hacking Database','https://www.exploit-db.com/google-hacking-database'), V('OSINT Framework','ZyFJ49ukbXk')],
+'theHarvester':[['Repositório','theHarvester','https://github.com/laramies/theHarvester'], V('Discover OSINT for Pentesters: 3 Must-Have Tools for Recon','5WsRbjwFNPo')],
+'Shodan':[S('Shodan','https://www.shodan.io/'), V('Zero to Hero Pentesting · Five Phases of Hacking + Passive OSINT','ChdUC32lsYQ')],
+'Subfinder':[['Repositório','Subfinder','https://github.com/projectdiscovery/subfinder'], S('crt.sh · Certificate Transparency','https://crt.sh/')],
+'crt.sh':[S('crt.sh · Certificate Transparency','https://crt.sh/'), ['Repositório','Subfinder','https://github.com/projectdiscovery/subfinder']],
+'Zone transfer':[['Doc','RFC 5936 · DNS Zone Transfer (AXFR)','https://www.rfc-editor.org/rfc/rfc5936'], V('Enumeration Deep Dive: SMB, SNMP, DNS, LDAP','O_N2qmHS8GU')],
+'Nmap':[V('Nmap Tutorial for Beginners: Nmap Basics','wR0bh5Z1oa0'), ['Livro','Nmap Network Scanning (online)','https://nmap.org/book/']],
+'Masscan':[['Repositório','Masscan','https://github.com/robertdavidgraham/masscan'], ['Livro','Nmap Network Scanning (online)','https://nmap.org/book/']],
+'NSE':[['Doc','Nmap Scripting Engine','https://nmap.org/book/nse.html'], V('The Ultimate NMAP Tutorial for Beginners','nJwZ2f__9rk')],
+'WhatWeb':[['Repositório','WhatWeb','https://github.com/urbanadventurer/WhatWeb'], ['Livro','Nmap · detecção de serviço e versão','https://nmap.org/book/man-version-detection.html']],
+'Banner grabbing':[V('Netcat Banner Grabbing','dPQRO3mIohw'), ['Livro','Nmap · detecção de serviço e versão','https://nmap.org/book/man-version-detection.html']],
+'enum4linux':[['Repositório','enum4linux-ng','https://github.com/cddmp/enum4linux-ng'], V('SMB Enumeration: Use enum4linux to gather information','V7um09FGgCM')],
+'smbclient':[V('Enumerating SMB Shares with SMBMap & Smbclient','91wXJ0fKkoU'), V('Enumerate and Exploit SMB Shares','AwLBd2nyC3Y')],
+'snmpwalk':[V('SNMP Enumeration','PtK7JyGMKic'), V('Enumeration Deep Dive: SMB, SNMP, DNS, LDAP','O_N2qmHS8GU')],
+'sqlmap':[S('sqlmap','https://sqlmap.org/'), ['Playlist','Rana Khalil · Web Security Academy: SQL Injection','https://www.youtube.com/playlist?list=PLqyUgadpThTKCbhRaRkK5LPryTWgbyPFq']],
+'Prepared statements':[['Doc','OWASP · SQL Injection Prevention Cheat Sheet','https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html'], PS('sql-injection','SQL injection')],
+'Stored':[PS('cross-site-scripting/stored','Stored XSS'), V('Cross-Site Scripting (XSS) Explained','EoaDgUgS6QA')],
+'Reflected':[PS('cross-site-scripting/reflected','Reflected XSS'), V('cross-site scripting (XSS) explained and demonstrated','w2NDE0oATqc')],
+'DOM':[PS('cross-site-scripting/dom-based','DOM-based XSS'), V('XSS (Cross-Site Scripting) Explained','X4iAk8TAH8o')],
+'CSP':[PS('cross-site-scripting/content-security-policy','Content Security Policy'), ['Doc','OWASP · Content Security Policy Cheat Sheet','https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html']],
+'IDOR':[PS('access-control/idor','IDOR'), V('Techniques For Finding Higher Level IDORs','BZIbeVdQw_0')],
+'BOLA':[['Doc','OWASP API1:2023 · Broken Object Level Authorization','https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/'], PS('api-testing','API testing')],
+'Web shell':CHIPMAT['Web shell'].concat([PS('file-upload','File upload')]),
+'LFI':[PS('file-path-traversal','Path traversal'), V('Path Traversal Lab Walkthrough using Burp Suite CE','LFBs-UpZmfU')],
+'../':[PS('file-path-traversal','Path traversal'), V('Path Traversal Lab Walkthrough using Burp Suite CE','LFBs-UpZmfU')],
+'169.254.169.254':[['Artigo','AWS · Defense in depth for the EC2 Instance Metadata Service','https://aws.amazon.com/blogs/security/defense-in-depth-open-firewalls-reverse-proxies-ssrf-vulnerabilities-ec2-instance-metadata-service/'], PS('ssrf','SSRF')],
+'SSRF':[PS('ssrf','SSRF'), V('Server-Side Request Forgery: How it Works','EWdphas_OP4')],
+'JWT':[PS('jwt','JWT attacks'), S('jwt.io · debugger de JWT','https://jwt.io/')],
+'MFA bypass':[PS('authentication/multi-factor','Vulnerabilities in multi-factor authentication'), PS('authentication','Authentication')],
+'Brute force':[PS('authentication/password-based','Password-based login'), ['Doc','OWASP · Authentication Cheat Sheet','https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html']],
+'Burp Suite':[V('Getting Started with Burp Suite · Gin and Juice Shop','FPzoD_nUQYU'), ['Doc','Burp Suite · documentação','https://portswigger.net/burp/documentation']],
+'OWASP ZAP':[S('ZAP · site oficial','https://www.zaproxy.org/'), ['Doc','ZAP · Getting Started','https://www.zaproxy.org/getting-started/']],
+'OWASP API Top 10':[['Doc','OWASP API Security Top 10','https://owasp.org/www-project-api-security/'], PS('api-testing','API testing')],
+'REST':[PS('api-testing','API testing'), ['Doc','OWASP · REST Security Cheat Sheet','https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html']],
+'GraphQL':[PS('graphql','GraphQL API vulnerabilities'), ['Doc','OWASP · GraphQL Cheat Sheet','https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html']],
+'Exploit-DB':[S('Exploit-DB','https://www.exploit-db.com/'), ['Doc','SearchSploit · manual','https://www.exploit-db.com/searchsploit']],
+'searchsploit':[['Doc','SearchSploit · manual','https://www.exploit-db.com/searchsploit'], S('Exploit-DB','https://www.exploit-db.com/')],
+'CVE':[S('CVE.org','https://www.cve.org/'), S('NVD · National Vulnerability Database','https://nvd.nist.gov/')],
+'Netcat':[V('Netcat HowTo: Banner Grabbing, Bind Shell, Reverse Shell and Webserver','kxwsl73p6AQ'), V('Reverse Shells with Netcat · Beginner Pentesting Tutorial','MJ6GI0xAWQA')],
+'Metasploit':[V('Metasploit For Beginners #1: Modules, Exploits & Payloads','8lR27r8Y_ik'), ['Doc','Metasploit · documentação','https://docs.metasploit.com/']],
+'TTY':[V('How to Upgrade a Dumb Netcat Reverse Shell to Fully Interactive','MJNbPKvc8kY'), V('What Happens In a "Shell Upgrade"?','DqE6DxqJg8Q')],
+'Chisel':[['Repositório','Chisel','https://github.com/jpillora/chisel'], ['Playlist','Pivoting & Network Tunneling (Ligolo-NG, Chisel, Real Labs)','https://www.youtube.com/playlist?list=PLM1644RoigJsNBxsDd8R638f8PU2XR2A9']],
+'SSH tunnel':[V('SSH Tunneling: Local & Remote Port Forwarding (by Example)','N8f5zv9UUMI'), V('Reverse and Dynamic SSH Tunneling','9jMQA4l8Vwk')],
+'Ligolo-ng':[V('Pivoting Made EASY with Ligolo-ng!','txFnX5NPqKc'), ['Repositório','Ligolo-ng','https://github.com/nicocha30/ligolo-ng']],
+'GTFOBins':[S('GTFOBins','https://gtfobins.github.io/'), V('Privilege escalation explained in Linux: SUID, SGID, Sudo and GTFOBins','xLYbK_1ADh8')],
+'LinPEAS':[PEASS, V('PenTesting Tutorial: Kernel Exploits, Sudo & SUID','Na1T7ItJkCc')],
+'Capabilities':[['Doc','man7 · capabilities(7)','https://man7.org/linux/man-pages/man7/capabilities.7.html'], S('GTFOBins','https://gtfobins.github.io/')],
+'WinPEAS':[PEASS, V('Windows Privilege Escalation Tutorial For Beginners','aD_KlzVK834')],
+'SeImpersonate':[V('Token Impersonation With RoguePotato & PrintSpoofer','j0bh6aG1VC4'), V('SeImpersonatePrivilege Exploitation','01ODXD-oqyc')],
+'LOLBAS':[S('LOLBAS','https://lolbas-project.github.io/'), V('Living Off The Land Attacks: LOLBins','3kFA8eTyI3o')],
+'Persistence':CHIPMAT['Persistence'],
+'Cleanup':[['Doc','MITRE ATT&CK · Indicator Removal (T1070)','https://attack.mitre.org/techniques/T1070/'], ['Doc','PTES · Reporting','http://www.pentest-standard.org/index.php/Reporting']],
+'PowerView':[V('Active Directory Enumeration With PowerView','n3Ow_LKanMo'), V('Domain Enumeration with PowerView','fvmbyeAxrhY')],
+'ldapsearch':[V('Enumeration Deep Dive: SMB, SNMP, DNS, LDAP','O_N2qmHS8GU'), NETEXEC],
+'NetExec':[NETEXEC, S('NetExec · wiki','https://www.netexec.wiki/')],
+'TGT':[KERB_V, ['Doc','MITRE ATT&CK · Steal or Forge Kerberos Tickets (T1558)','https://attack.mitre.org/techniques/T1558/']],
+'TGS':[V('Kerberos (Authentication Protocol) Explained','G0dr_rLoeOw'), ['Doc','MITRE ATT&CK · Kerberoasting (T1558.003)','https://attack.mitre.org/techniques/T1558/003/']],
+'KDC':[V('The Kerberos Authentication Protocol Explained','NqTSf5xbgXE'), KERB_V],
+'Kerberoasting':[['Doc','MITRE ATT&CK · Kerberoasting (T1558.003)','https://attack.mitre.org/techniques/T1558/003/'], ['Playlist','Hacking Active Directory · OSCP, CPTS e CRTO','https://www.youtube.com/playlist?list=PLM1644RoigJuTWKG4ZUgAFkiY3WBMqoyQ']],
+'AS-REP':[['Doc','MITRE ATT&CK · AS-REP Roasting (T1558.004)','https://attack.mitre.org/techniques/T1558/004/'], ['Repositório','Impacket','https://github.com/fortra/impacket']],
+'NTLM':[V('CQURE Hacks #68: NTLM Relay Attacks Explained','7py2n9gwzko'), V('BlueHat · Deprecating NTLM is Easy and Other Lies','zlhoAYsSd4c')],
+'Responder':[['Repositório','Responder','https://github.com/lgandx/Responder'], V('How to Capture Net-NTLMv2 Hashes Using DHCP w/ Responder','3X1emxdjMVE')],
+'ntlmrelayx':[V('Practical Exploitation · Effective NTLM / SMB Relaying','05W5tUG7z2M'), ['Repositório','Impacket','https://github.com/fortra/impacket']],
+'BloodHound':[['Doc','BloodHound CE · Quickstart','https://bloodhound.specterops.io/get-started/quickstart/community-edition-quickstart'], ['Doc','Introduction to BloodHound','https://bloodhound.specterops.io/get-started/introduction']],
+'ACLs':[['Doc','Introduction to BloodHound','https://bloodhound.specterops.io/get-started/introduction'], ['Artigo','The Hacker Recipes · Active Directory','https://www.thehacker.recipes/ad/movement/adcs/']],
+'ADCS':[['Paper','SpecterOps · Certified Pre-Owned','https://specterops.io/research/certified-pre-owned/'], ['Artigo','The Hacker Recipes · AD CS','https://www.thehacker.recipes/ad/movement/adcs/']],
+'Certipy':[['Repositório','Certipy','https://github.com/ly4k/Certipy'], V('Certipy and ADCSync attacks against AD CS','0sPyKQWT1GE')],
+'ESC1':[V('Exploiting Vulnerable AD Certificate Template: ESC1','uOzX36XXrDs'), ['Paper','SpecterOps · Certified Pre-Owned','https://specterops.io/research/certified-pre-owned/']],
+'CVSS 4.0':[['Doc','CVSS v4.0 · FIRST','https://www.first.org/cvss/v4-0/'], ['Ferramenta','CVSS v4.0 · calculadora','https://www.first.org/cvss/calculator/4-0']],
+'Risco':[['Doc','OWASP · Risk Rating Methodology','https://owasp.org/www-community/OWASP_Risk_Rating_Methodology'], ['Doc','CVSS v4.0 · FIRST','https://www.first.org/cvss/v4-0/']],
+'PoC':[V('Tutorial: Writing An Effective Penetration Testing Report','OKN5pUgQKIM'), PUBREP],
+'Remediação':[['Site','OWASP Cheat Sheet Series','https://cheatsheetseries.owasp.org/'], PUBREP],
+'Reteste':[V('How to Read a Pentest Report Like a Pro','hlRdDPa2BcI'), PUBREP],
+'Status':[V('Pentest Reporting and Best Practices','6QIrXgPGJhM'), PUBREP]
+});
+const AI_OW = (n, t, u) => D('OWASP GenAI · ' + n + ' ' + t, u);
+const AI_L01 = AI_OW('LLM01', 'Prompt Injection', 'https://genai.owasp.org/llmrisk/llm01-prompt-injection/');
+const AI_L02 = AI_OW('LLM02', 'Sensitive Information Disclosure', 'https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure/');
+const AI_L03 = AI_OW('LLM03', 'Supply Chain', 'https://genai.owasp.org/llmrisk/llm032025-supply-chain/');
+const AI_L04 = AI_OW('LLM04', 'Data and Model Poisoning', 'https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/');
+const AI_L06 = AI_OW('LLM06', 'Excessive Agency', 'https://genai.owasp.org/llmrisk/llm062025-excessive-agency/');
+const AI_L07 = AI_OW('LLM07', 'System Prompt Leakage', 'https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/');
+const AI_PROMPT = D('Claude Docs · Prompting best practices', 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices');
+const AI_PEO = D('Claude Docs · Prompt engineering overview', 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview');
+const AI_TOOLS = D('Claude Docs · Tool use overview', 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview');
+const AI_HOWTOOLS = D('Claude Docs · How tool use works', 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works');
+const AI_BEA = D('Anthropic · Building effective agents', 'https://www.anthropic.com/engineering/building-effective-agents');
+const AI_MARS = D('Anthropic · How we built our multi-agent research system', 'https://www.anthropic.com/engineering/multi-agent-research-system');
+const AI_MCPI = D('MCP · Introduction', 'https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro');
+const AI_MCPS = D('MCP · Specification', 'https://modelcontextprotocol.io/specification/2026-07-28');
+const AI_HAMEL = D('Hamel Husain · Your AI product needs evals', 'https://hamel.dev/blog/posts/evals/');
+const AI_OTEL = D('OpenTelemetry · GenAI semantic conventions', 'https://opentelemetry.io/docs/specs/semconv/gen-ai/');
+const AI_OTELA = D('OpenTelemetry · AI agent observability', 'https://opentelemetry.io/blog/2025/ai-agent-observability/');
+const AI_OTELG = D('OpenTelemetry · GenAI observability', 'https://opentelemetry.io/blog/2026/genai-observability/');
+const AI_SBR = D('Sentence Transformers · Retrieve & Re-Rank', 'https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html');
+const AI_CE = D('Sentence Transformers · Cross-encoder usage', 'https://sbert.net/docs/cross_encoder/usage/usage.html');
+const AI_CTX = D('Anthropic · Contextual retrieval', 'https://www.anthropic.com/news/contextual-retrieval');
+const AI_MSRAG = D('Microsoft Learn · Secure multitenant RAG', 'https://learn.microsoft.com/azure/architecture/ai-ml/guide/secure-multitenant-rag');
+const AI_AWSRAG = D('AWS · Secure multi-tenant RAG with Bedrock and Verified Permissions', 'https://aws.amazon.com/blogs/architecture/secure-multi-tenant-rag-with-amazon-bedrock-and-verified-permissions/');
+const AI_SPOT = D('arXiv · Spotlighting: defending against indirect prompt injection', 'https://arxiv.org/abs/2403.14720');
+const AI_SW = D('Simon Willison · Indirect prompt injection e exfiltração', 'https://simonwillison.net/2023/Dec/15/writercom-indirect-prompt-injection/');
+const AI_ETR = D('Embrace The Red · Exfiltração via imagens markdown', 'https://embracethered.com/blog/posts/2023/anthropic-fixes-claude-data-exfiltration-via-images/');
+const AI_PYRIT = D('Microsoft · PyRIT docs', 'https://microsoft.github.io/PyRIT/latest/');
+const AI_RT100 = D('arXiv · Lessons from red teaming 100 GenAI products', 'https://arxiv.org/abs/2501.07238');
+const AI_GARAK = ['Repo', 'NVIDIA/garak · LLM vulnerability scanner', 'https://github.com/NVIDIA/garak'];
+const AI_NEMO = ['Repo', 'NVIDIA/NeMo-Guardrails', 'https://github.com/NVIDIA/NeMo-Guardrails'];
+const AI_ATLAS = S('MITRE ATLAS', 'https://atlas.mitre.org/');
+const AI_RMF = D('NIST · AI Risk Management Framework', 'https://www.nist.gov/itl/ai-risk-management-framework');
+const AI_600 = D('NIST AI 600-1 · Generative AI Profile (PDF)', 'https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf');
+const AI_ELASTIC = D('Elastic Security Labs · MCP tools: ataques e defesas', 'https://www.elastic.co/security-labs/mcp-tools-attack-defense-recommendations');
+const AI_SIGMA = ['Repo', 'SigmaHQ/sigma · regras de detecção', 'https://github.com/SigmaHQ/sigma'];
+Object.assign(CHIPMAT, {
+'Treino':[V('3Blue1Brown · Transformers, the tech behind LLMs','wjZofJX0v4M'), V('Andrej Karpathy · Intro to Large Language Models','zjkBMFhNj_g')],
+'Inferência':[V('Andrej Karpathy · Intro to Large Language Models','zjkBMFhNj_g'), V('3Blue1Brown · Transformers, the tech behind LLMs','wjZofJX0v4M')],
+'Overfitting':[V('Underfitting & Overfitting · Explained','o3DztvnfAJg'), V('Bias-Variance Trade-off · Explained','5mbX6ITznHk')],
+'Transformer':[V('3Blue1Brown · Transformers, the tech behind LLMs','wjZofJX0v4M'), ['Playlist','3Blue1Brown · Neural networks','https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi']],
+'Attention':[V('3Blue1Brown · Visualizing transformers and attention','KJtZARuO3JY'), V('3Blue1Brown · Transformers, the tech behind LLMs','wjZofJX0v4M')],
+'Context window':[V('Andrej Karpathy · Intro to Large Language Models','zjkBMFhNj_g'), D('Claude Docs · Prompt caching','https://platform.claude.com/docs/en/build-with-claude/prompt-caching')],
+'Tokenizer':[V('Andrej Karpathy · Let\'s build the GPT Tokenizer','zduSFxRajkE'), V('Andrej Karpathy · Intro to Large Language Models','zjkBMFhNj_g')],
+'Similaridade':[V('Vector Databases simply explained! (Embeddings & Indexes)','dN0lsF2cvm4'), V('Vector Database Explained in under 3 Minutes','juR4EQ7WsrQ')],
+'Cosseno':[V('Vector Database Explained in under 3 Minutes','juR4EQ7WsrQ'), ['Repo','pgvector · operadores de distância','https://github.com/pgvector/pgvector']],
+'top-p':[V('Gentle Introduction to LLM Sampling: Greedy, Top-k, Top-p, Temperature','M4X07FFRKik'), V('Temperature, Top-K & Top-P Explained in 10 Minutes','YMIQrH9BQK0')],
+'Sampling':[V('Temperature, Top-K & Top-P Explained in 10 Minutes','YMIQrH9BQK0'), V('Gentle Introduction to LLM Sampling: Greedy, Top-k, Top-p, Temperature','M4X07FFRKik')],
+'Grounding':[V('OpenAI: Why Language Models Hallucinate','Li2Vuc1nd5g'), AI_CTX],
+'Citações':[V('Why LLMs Hallucinate (and How to Stop It)','APWG1hEqOKk'), AI_PROMPT],
+'System prompt':[AI_PROMPT, AI_PEO],
+'Few-shot':[AI_PEO, AI_PROMPT],
+'JSON Schema':[S('JSON Schema','https://json-schema.org/'), AI_TOOLS],
+'Structured output':[AI_TOOLS, S('JSON Schema','https://json-schema.org/')],
+'Golden set':[AI_HAMEL, D('The Pragmatic Engineer · A pragmatic guide to LLM evals','https://newsletter.pragmaticengineer.com/p/evals')],
+'LLM-as-judge':[V('LLM-as-a-judge: evaluating LLMs with LLMs','Qj3u_kzfJVo'), V('LLM as a Judge, Explained: Let AI Grade AI','VDPXbGr63VI')],
+'Fine-tuning':[V('RAG vs Fine-Tuning vs Prompt Engineering','zYGDpG-pTho'), V('RAG vs. Fine Tuning','00Q0G84kq3M')],
+'RAG':[V('RAG Explained','qppV3n3YlF8'), V('RAG vs Fine-Tuning vs Prompt Engineering','zYGDpG-pTho')],
+'Prompt caching':[D('Claude Docs · Prompt caching','https://platform.claude.com/docs/en/build-with-claude/prompt-caching'), AI_PEO],
+'Batch':[D('Claude Docs · Prompt caching','https://platform.claude.com/docs/en/build-with-claude/prompt-caching'), AI_OTELG],
+'Tracing':[AI_OTEL, AI_OTELA],
+'Observabilidade::Logs':[AI_OTELG, AI_OTEL],
+'Overlap':[V('RAG Chunking Strategies Explained','SPl-_Z4_c9w'), V('RAG Tutorial Part 4 · Chunking Strategies in RAG','XvWDbuIug_0')],
+'Chunk size':[V('RAG Tutorial Part 4 · Chunking Strategies in RAG','XvWDbuIug_0'), AI_CTX],
+'Vector DB':[V('Vector Databases simply explained! (Embeddings & Indexes)','dN0lsF2cvm4'), V('Vector Database Explained in under 3 Minutes','juR4EQ7WsrQ')],
+'pgvector':[['Repo','pgvector/pgvector','https://github.com/pgvector/pgvector'], V('Vector Databases simply explained! (Embeddings & Indexes)','dN0lsF2cvm4')],
+'BM25':[V('Hybrid Search for RAG: BM25 + Vector Search Explained','nA3j1jaQAxo'), AI_CTX],
+'Hybrid search':[V('Hybrid Search for RAG: BM25 + Vector Search Explained','nA3j1jaQAxo'), V('Hybrid Search in RAG Explained','D8LmsEOJvPI')],
+'Cross-encoder':[AI_CE, AI_SBR],
+'Rerank':[AI_SBR, AI_CTX],
+'Data poisoning':[V('Hacking AI: RAG Poisoning & Vector Database Attacks','mnf5IpNUHg8'), AI_L04],
+'LLM04':[AI_L04, V('Detecting & Mitigating Data Poisoning in Vector Databases for RAG','Q3oc8OQg4bs')],
+'ACL':[V('Secure Your RAG Pipeline: Vector DB Vulnerabilities & RBAC','nU6n1xQxJS8'), AI_MSRAG],
+'Multitenancy':[AI_MSRAG, AI_AWSRAG],
+'Function calling':[AI_HOWTOOLS, AI_TOOLS],
+'Tools':[AI_TOOLS, AI_HOWTOOLS],
+'Orquestração':[AI_BEA, V('How AI Agents Actually Work: Tools, MCP, Memory & the Agent Loop','nz2GPauH1io')],
+'Determinismo':[AI_BEA, D('Lilian Weng · LLM powered autonomous agents','https://lilianweng.github.io/posts/2023-06-23-agent/')],
+'Memória':[V('Agent Memory Explained in 5 Minutes','0P-ACuHyu-0'), D('Lilian Weng · LLM powered autonomous agents','https://lilianweng.github.io/posts/2023-06-23-agent/')],
+'Estado':[D('Lilian Weng · LLM powered autonomous agents','https://lilianweng.github.io/posts/2023-06-23-agent/'), V('Agent Memory Explained in 5 Minutes','0P-ACuHyu-0')],
+'Servidor MCP':[AI_MCPI, AI_ELASTIC],
+'Protocolo':[AI_MCPS, AI_MCPI],
+'Aprovação':[AI_L06, AI_BEA],
+'Guardrail':[AI_NEMO, V('Guardrails for LLMs: How to Block Unsafe Inputs','G7kFw64z8os')],
+'Orquestrador':[AI_MARS, D('Anthropic · Multiagent systems','https://www.anthropic.com/research/multiagent-systems')],
+'Subagentes':[AI_MARS, AI_BEA],
+'LLM01':[AI_L01, S('Lakera · Gandalf (jogo de prompt injection)','https://gandalf.lakera.ai/')],
+'Direct injection':[S('Lakera · Gandalf (jogo de prompt injection)','https://gandalf.lakera.ai/'), AI_L01],
+'Indirect injection':[AI_SW, AI_SPOT],
+'Conteúdo não confiável':[AI_SPOT, AI_ELASTIC],
+'Jailbreak':[V('Jailbreak Techniques and Defenses for LLMs Explained','KE7uMgdNV60'), V('How hackers jailbreak LLM chatbots','R9EUGBa5jok')],
+'Roleplay':[V('How hackers jailbreak LLM chatbots','R9EUGBa5jok'), V('Jailbreak Techniques and Defenses for LLMs Explained','KE7uMgdNV60')],
+'LLM02':[AI_L02, AI_ETR],
+'LLM07':[AI_L07, S('Lakera · Gandalf (jogo de prompt injection)','https://gandalf.lakera.ai/')],
+'Exfiltração':[AI_ETR, AI_SW],
+'LLM06':[AI_L06, AI_BEA],
+'Excessive agency':[AI_L06, D('OWASP MCP Top 10 · Tool poisoning','https://owasp.org/www-project-mcp-top-10/2025/MCP03-2025%E2%80%93Tool-Poisoning')],
+'LLM03':[AI_L03, AI_ATLAS],
+'Model supply chain':[AI_L03, D('OWASP MCP Top 10 · Tool poisoning','https://owasp.org/www-project-mcp-top-10/2025/MCP03-2025%E2%80%93Tool-Poisoning')],
+'Input filtering':[V('Llama Guard to Secure LLM Deployment','4mjZiC33Ys0'), AI_NEMO],
+'Output filtering':[AI_NEMO, V('Guardrails for LLMs: How to Block Unsafe Inputs','G7kFw64z8os')],
+'Least privilege':[AI_L06, AI_ELASTIC],
+'Escopo':[AI_HOWTOOLS, AI_L06],
+'Isolamento':[AI_SPOT, AI_BEA],
+'Spotlighting':[AI_SPOT, AI_SW],
+'PyRIT':[AI_PYRIT, AI_RT100],
+'Garak':[AI_GARAK, AI_RT100],
+'Avaliação adversarial':[AI_RT100, AI_PYRIT],
+'Detecção':[AI_ATLAS, AI_OTELA],
+'Monitoramento::Logs':[AI_OTEL, AI_OTELA],
+'Monitoramento::Auditoria':[AI_OTELA, AI_RMF],
+'OWASP LLM Top 10':[AI_L01, AI_L06],
+'MITRE ATLAS':[AI_ATLAS, AI_RT100],
+'NIST AI RMF':[AI_RMF, AI_600],
+'SOC':[V('AI SOC vs. AI in your SOC: what is real today','3WpGfjCayKU'), V('What SOC practitioners need to know about AI','9jhZ9iI_ok8')],
+'Copiloto':[V('IoCs from Wazuh + VirusTotal Enrichment','fNybop2FTRE'), V('AI in Security Operations','k2DMBLj0yVc')],
+'Enriquecimento de IOCs::Threat intel':[V('Introduction to Cyber Threat Intelligence (CTI) for Beginners','_NqnKjsS1ZE'), AI_ATLAS],
+'Automação':[V('From Manual Mayhem to AI-Powered SOC','Wuw3yBjLsMA'), V('IoCs from Wazuh + VirusTotal Enrichment','fNybop2FTRE')],
+'Geração de detecções::Sigma':[AI_SIGMA, V('Sigma Rules Explained: Write One Detection for Any SIEM','KFHf0Wfe6A4')],
+'Geração de detecções::Detection as code':[AI_SIGMA, AI_TOOLS],
+'Análise de logs::Logs':[V('AI in Security Operations','k2DMBLj0yVc'), AI_OTEL],
+'Explicação':[AI_PROMPT, V('AI SOC vs. AI in your SOC: what is real today','3WpGfjCayKU')],
+'Privacidade':[AI_L02, AI_600],
+'Governança':[AI_RMF, AI_600]
+});
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const tracksEl = document.getElementById('tracks');
+const modsEl = document.getElementById('rm-mods');
+const svg = document.getElementById('rm-lines');
+const body = document.getElementById('rm-body');
+const expandBtn = document.getElementById('rm-expand');
+const MOBILE = matchMedia('(max-width: 760px)');
+let current = TRACKS[0];
+
+TRACKS.forEach(t => {
+  const b = el('button', 'track'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'tab-' + t.id;
+  const topics = t.mods.reduce((n, m) => n + (m.L ? m.L.length + m.R.length : 0), 0);
+  const mods = t.mods.filter(m => !m.proj).length;
+  b.append(el('span', 'track-kicker', t.kicker), el('b', null, t.name), el('span', 'track-meta', mods + ' módulos · ' + topics + ' tópicos'));
+  b.addEventListener('click', () => select(t.id, true));
+  tracksEl.append(b);
+});
+
+const addMat = (k, ...xs) => { (MAT[k] = MAT[k] || []).unshift(...xs); };
+addMat('Forense de memória', ['Vídeo','13Cubed · Introduction to Memory Forensics','https://www.youtube.com/watch?v=1PAGcPJFwbE']);
+addMat('Linha do tempo', ['Vídeo','13Cubed · Forensics with fls, Volatility and Timeline Explorer','https://www.youtube.com/watch?v=2SSZs7coCKQ']);
+addMat('Logs do Windows', ['Vídeo','SANS DFIR · Incident Response Event Log Analysis','https://www.youtube.com/watch?v=Xw536W7kbDQ']);
+addMat('Logs e retenção', ['Vídeo','SANS DFIR · Incident Response Event Log Analysis','https://www.youtube.com/watch?v=Xw536W7kbDQ']);
+addMat('Ciclos de resposta', ['Canal','SANS DFIR · webcasts de resposta a incidentes','https://www.youtube.com/c/sansdigitalforensics']);
+addMat('Evento x incidente', ['Canal','SANS DFIR · webcasts de resposta a incidentes','https://www.youtube.com/c/sansdigitalforensics']);
+addMat('Caminhos de ataque', ['Playlist','Hacking Active Directory · OSCP, CPTS e CRTO','https://www.youtube.com/playlist?list=PLM1644RoigJuTWKG4ZUgAFkiY3WBMqoyQ']);
+addMat('Roasting', ['Playlist','Hacking Active Directory · OSCP, CPTS e CRTO','https://www.youtube.com/playlist?list=PLM1644RoigJuTWKG4ZUgAFkiY3WBMqoyQ']);
+addMat('Prompt injection', ['Vídeo','Prompt Injection Explained in 4 Minutes','https://www.youtube.com/watch?v=IwE7D61CgiE']);
+
+const drawer = document.getElementById('drawer');
+const drBody = document.getElementById('dr-body');
+const drBack = document.getElementById('dr-backdrop');
+let drLast = null, drKey = null;
+const isVid = k => /Vídeo|Playlist|Canal/.test(k);
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+function matRow([k, t, u]){
+  const parts = t.split(' · '), src = isVid(k) ? (parts.length > 1 ? parts[0] : 'YouTube') : host(u), ti = t;
+  const a = el('a', 'mrow' + (isVid(k) ? ' vid' : '')); a.href = u; a.target = '_blank'; a.rel = 'noopener';
+  const th = el('span', 'mthumb');
+  if (isVid(k)) { th.append(el('span', 'mplay'), el('span', 'mbadge', k === 'Playlist' ? '≡ playlist' : k === 'Canal' ? 'canal' : 'vídeo')); th.append(el('i', null, src)); }
+  else { th.append(el('b', null, k), el('i', null, host(u))); }
+  const tx = el('span', 'mtext'); tx.append(el('strong', null, ti), el('small', null, k + ' · ' + (isVid(k) ? 'YouTube' : host(u))));
+  a.append(th, tx, el('span', 'mgo', '↗')); return a;
+}
+function matList(mats, label){
+  const box = el('div', 'dr-sec');
+  const h = el('div', 'dr-h'); h.append(el('span', null, label), el('span', null, String(mats.length))); box.append(h);
+  if (!mats.length) box.append(el('p', 'dr-empty', 'Materiais deste tópico em breve.'));
+  const vids = mats.filter(m => isVid(m[0])), rest = mats.filter(m => !isVid(m[0]));
+  [...vids, ...rest].forEach(m => box.append(matRow(m)));
+  return box;
+}
+function rowList(label, items){
+  const box = el('div', 'dr-sec'); const h = el('div', 'dr-h'); h.append(el('span', null, label), el('span', null, String(items.length))); box.append(h);
+  const ul = el('div', 'dr-rows');
+  items.forEach(([txt, fn, meta]) => { const b = el('button', 'dr-row'); b.type = 'button'; b.append(el('span', null, txt)); if (meta) b.append(el('small', null, meta)); b.append(el('span', 'chev', '›')); b.addEventListener('click', fn); ul.append(b); });
+  box.append(ul); return box;
+}
+function openDrawer(key, build, label){
+  if (!drawer.classList.contains('open')) drLast = document.activeElement;
+  drKey = key; drBody.textContent = ''; build(drBody); drBody.scrollTop = 0; drawer.scrollTop = 0;
+  drawer.setAttribute('aria-label', label); drawer.hidden = false;
+  requestAnimationFrame(() => { drawer.classList.add('open'); document.body.classList.add('dr-on'); drBack.hidden = false; });
+  modsEl.querySelectorAll('[data-key]').forEach(n => n.classList.toggle('active', n.dataset.key === key || (key.startsWith(n.dataset.key + '::'))));
+  drawer.querySelector('.dr-close').focus({ preventScroll: true });
+  setTimeout(draw, 320);
+}
+function closeDrawer(){
+  if (!drawer.classList.contains('open')) return;
+  drawer.classList.remove('open'); document.body.classList.remove('dr-on'); drBack.hidden = true; drKey = null;
+  modsEl.querySelectorAll('.active').forEach(n => n.classList.remove('active'));
+  setTimeout(() => { if (!drawer.classList.contains('open')) drawer.hidden = true; draw(); }, 300);
+  if (drLast && drLast.focus) drLast.focus({ preventScroll: true });
+}
+drawer.querySelector('.dr-close').addEventListener('click', closeDrawer);
+drBack.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+function head(box, kicker, title, desc){
+  box.append(el('div', 'dr-kicker', kicker), el('h3', null, title));
+  if (desc) box.append(el('p', 'dr-desc', desc));
+}
+function showTopic(tp, ctx){
+  openDrawer(ctx.key, box => {
+    head(box, 'Módulo ' + ctx.num + ' · ' + ctx.mod.n, tp[0], tp[1]);
+    if (tp[3]) { const pr = el('p', 'dr-practice'); pr.append(el('b', null, 'Na prática'), el('span', null, tp[3])); box.append(pr); }
+    box.append(rowList('Tópicos', tp[2].map(c => [c, () => showChip(tp, c, ctx)])));
+    box.append(matList(MAT[tp[0]] || [], 'Material'));
+  }, tp[0]);
+}
+function showChip(tp, c, ctx){
+  openDrawer(ctx.key + '::' + c, box => {
+    const back = el('button', 'dr-back'); back.type = 'button'; back.append(el('span', null, '‹ '), document.createTextNode(tp[0]));
+    back.addEventListener('click', () => showTopic(tp, ctx)); box.append(back);
+    head(box, 'Módulo ' + ctx.num + ' · ' + ctx.mod.n, c, CHIP[c] || '');
+    const others = tp[2].filter(x => x !== c);
+    if (others.length) { const o = el('div', 'dr-chips'); others.forEach(x => { const b = el('button', 'chip'); b.type = 'button'; b.textContent = x; b.addEventListener('click', () => showChip(tp, x, ctx)); o.append(b); }); box.append(o); }
+    const own = CHIPMAT[tp[0] + '::' + c] || CHIPMAT[c] || [];
+    box.append(own.length ? matList(own, 'Material') : matList(MAT[tp[0]] || [], 'Material do tópico'));
+  }, c);
+}
+function showModule(m, num, topics){
+  openDrawer('mod-' + num, box => {
+    head(box, 'Módulo ' + num, m.n, m.d);
+    box.append(rowList('Tópicos', topics.map(([tp, ctx]) => [tp[0], () => showTopic(tp, ctx), tp[2].length + ''])));
+    const seen = new Set(), all = [];
+    topics.forEach(([tp]) => (MAT[tp[0]] || []).forEach(x => { if (!seen.has(x[2])) { seen.add(x[2]); all.push(x); } }));
+    box.append(matList(all.slice(0, 8), 'Material dos tópicos'));
+  }, m.n);
+}
+
+function topicNode(tp, ctx){
+  const w = el('div', 'topic'); w.dataset.key = ctx.key;
+  const b = el('button', 'topic-btn'); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+  b.append(el('span', 'tt', tp[0]), el('span', 'cnt', String(tp[2].length)), el('span', 'chev', '›'));
+  const chips = el('div', 'chips'); chips.hidden = true;
+  tp[2].forEach(c => { const x = el('button', 'chip'); x.type = 'button'; x.textContent = c; x.dataset.key = ctx.key + '::' + c; x.addEventListener('click', () => showChip(tp, c, ctx)); chips.append(x); });
+  b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    toggle(b, chips, w, open);
+    if (open) showTopic(tp, ctx); else if (drKey && drKey.startsWith(ctx.key)) closeDrawer();
+  });
+  w.append(b, chips); return w;
+}
+function toggle(b, bd, w, force){
+  const open = force != null ? force : b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', String(open)); bd.hidden = !open; if (w) w.dataset.open = String(open);
+  requestAnimationFrame(draw);
+}
+function render(){
+  closeDrawer();
+  modsEl.textContent = '';
+  document.getElementById('rm-title').textContent = current.title;
+  document.getElementById('rm-base').textContent = 'Baseado em ' + current.base + '.';
+  let i = 0;
+  current.mods.forEach(m => {
+    if (m.proj){
+      const p = el('div', 'proj'); p.append(el('small', null, 'Projeto prático'), el('b', null, m.proj));
+      const row = el('div', 'mod'); row.style.gridTemplateColumns = '1fr'; row.append(p); modsEl.append(row); return;
+    }
+    i++;
+    const num = String(i).padStart(2, '0'), topics = [];
+    const row = el('div', 'mod');
+    const L = el('div', 'side left'), R = el('div', 'side right');
+    const mk = (side, t, k) => { const ctx = { key: current.id + '-' + num + '-' + k, num, mod: m }; topics.push([t, ctx]); side.append(topicNode(t, ctx)); };
+    m.L.forEach((t, k) => mk(L, t, 'l' + k)); m.R.forEach((t, k) => mk(R, t, 'r' + k));
+    const hub = el('div', 'hub');
+    const hb = el('button', 'hub-btn'); hb.type = 'button'; hb.dataset.key = 'mod-' + num;
+    hb.append(el('span', 'num', num), el('span', 'lbl', m.n), el('span', 'chev', '›'));
+    { const Ls = [92, 84, 74, 62, 48, 36, 24], l = Ls[(i - 1) % Ls.length]; hb.style.setProperty('--hub', 'hsl(40 3% ' + l + '%)'); hb.style.setProperty('--hubtx', l > 55 ? '#111' : '#f4f4f2'); }
+    hb.addEventListener('click', () => {
+      if (MOBILE.matches){ const o = !row.classList.contains('open'); row.classList.toggle('open', o); hb.setAttribute('aria-expanded', String(o)); return; }
+      showModule(m, num, topics);
+    });
+    hub.append(hb);
+    row.append(L, hub, R); modsEl.append(row);
+  });
+  const refs = el('div', 'refs'); refs.append(el('span', null, 'Referências'));
+  current.refs.forEach(r => { const a = el('a', null, r[0]); a.href = r[1]; a.target = '_blank'; a.rel = 'noopener'; refs.append(a); });
+  modsEl.append(refs);
+  expandBtn.textContent = 'Expandir tudo';
+  requestAnimationFrame(draw);
+}
+function draw(){
+  svg.textContent = '';
+  if (getComputedStyle(svg).display === 'none') return;
+  const box = body.getBoundingClientRect();
+  modsEl.querySelectorAll('.mod').forEach(row => {
+    const hb = row.querySelector('.hub-btn'); if (!hb) return;
+    const h = hb.getBoundingClientRect();
+    const hy = h.top + h.height / 2 - box.top;
+    row.querySelectorAll('.side').forEach(side => {
+      const left = side.classList.contains('left');
+      side.querySelectorAll('.topic-btn').forEach(tb => {
+        const r = tb.getBoundingClientRect();
+        const x1 = (left ? r.right : r.left) - box.left, y1 = r.top + r.height / 2 - box.top;
+        const x2 = (left ? h.left : h.right) - box.left;
+        const mx = (x1 + x2) / 2;
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${hy} ${x2},${hy}`);
+        svg.append(path);
+      });
+    });
+  });
+}
+function select(id, focus){
+  current = TRACKS.find(t => t.id === id) || TRACKS[0];
+  tracksEl.querySelectorAll('.track').forEach(b => b.setAttribute('aria-selected', String(b.id === 'tab-' + current.id)));
+  try { localStorage.setItem('jts-track', current.id); } catch (e) {}
+  render();
+}
+expandBtn.addEventListener('click', () => {
+  const open = expandBtn.textContent === 'Expandir tudo';
+  modsEl.querySelectorAll('.mod').forEach(r => { r.classList.toggle('open', open); const h = r.querySelector('.hub-btn'); if (h && MOBILE.matches) h.setAttribute('aria-expanded', String(open)); });
+  modsEl.querySelectorAll('.topic').forEach(w => toggle(w.querySelector('.topic-btn'), w.querySelector('.chips'), w, open));
+  expandBtn.textContent = open ? 'Recolher tudo' : 'Expandir tudo';
+});
+if ('ResizeObserver' in window) new ResizeObserver(() => draw()).observe(body); else window.addEventListener('resize', draw);
+let saved = null; try { saved = localStorage.getItem('jts-track'); } catch (e) {}
+select(saved || 'csirt');
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+
+(function typeAreas(){
+  const items = [...document.querySelectorAll('.hero-foot .tags li')];
+  if (!items.length) return;
+  const words = items.map(li => li.textContent);
+  items.forEach(li => { li.style.minWidth = li.getBoundingClientRect().width + 'px'; });
+  let running = false, done = false;
+  function reset(){ items.forEach((li, k) => { li.textContent = ''; li.classList.remove('caret', 'typing'); li.style.opacity = '.35'; }); }
+  function run(){
+    if (running) return; running = true; reset();
+    let w = 0, c = 0;
+    (function step(){
+      const li = items[w]; li.style.opacity = '1'; li.classList.add('typing');
+      if (c < words[w].length) { li.textContent = words[w].slice(0, ++c); return setTimeout(step, 60 + Math.random() * 80); }
+      li.classList.remove('typing'); w++; c = 0;
+      if (w < items.length) setTimeout(step, 300); else { items[items.length - 1].classList.add('caret'); running = false; done = true; }
+    })();
+  }
+  if ('IntersectionObserver' in window){
+    let seen = true;
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && (seen || done)) { seen = false; done = false; setTimeout(run, 350); }
+      if (!e.isIntersecting && !running) seen = true;
+    }), { threshold: .6 }).observe(document.querySelector('.hero-foot .tags'));
+  } else setTimeout(run, 600);
+})();
+
+(function carousel(){
+  const track = document.getElementById('proj-track'); if (!track) return;
+  const slides = [...track.children], dots = document.getElementById('proj-dots'), count = document.getElementById('proj-count');
+  const pad = n => String(n).padStart(2, '0');
+  slides.forEach((sl, k) => {
+    const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Ir para o projeto ' + (k + 1));
+    d.addEventListener('click', () => go(k)); dots.append(d);
+  });
+  let idx = 0;
+  function go(k){ idx = (k + slides.length) % slides.length; track.scrollTo({ left: idx * track.clientWidth }); mark(); }
+  function mark(){
+    [...dots.children].forEach((d, k) => d.setAttribute('aria-current', String(k === idx)));
+    count.textContent = pad(idx + 1) + ' / ' + pad(slides.length);
+    slides.forEach((sl, k) => sl.setAttribute('aria-hidden', String(k !== idx)));
+  }
+  let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { idx = Math.round(track.scrollLeft / track.clientWidth); mark(); }, 80); });
+  document.getElementById('proj-prev').addEventListener('click', () => go(idx - 1));
+  document.getElementById('proj-next').addEventListener('click', () => go(idx + 1));
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); } });
+  mark();
+})();
+
+/* bolinha da linha do tempo acompanha a rolagem */
+(function timelineDot(){
+  const tl = document.querySelector('.timeline'); if (!tl) return;
+  const jobs = [...tl.querySelectorAll('.job')]; if (!jobs.length) return;
+  const fill = document.createElement('div'); fill.className = 'tl-fill'; fill.setAttribute('aria-hidden','true');
+  const dot = document.createElement('div'); dot.className = 'tl-dot'; dot.setAttribute('aria-hidden','true');
+  tl.append(fill, dot);
+  let raf = 0;
+  function update(){
+    raf = 0;
+    const r = tl.getBoundingClientRect();
+    const start = jobs[0].offsetTop + 16, end = Math.max(start, tl.clientHeight - 11);
+    // perto do fim da página, o ponto de referência desliza até o fim da linha, para a bolinha chegar lá
+    const vh = window.innerHeight, left = document.documentElement.scrollHeight - vh - scrollY;
+    const t = Math.min(1, Math.max(0, 1 - left / (vh * 0.8)));
+    const anchor = vh * 0.4 * (1 - t) + (r.top + end) * t;
+    const y = Math.min(end, Math.max(start, anchor - r.top));
+    dot.style.transform = 'translateY(' + y + 'px)';
+    fill.style.height = (y + 5) + 'px';
+    jobs.forEach(j => j.classList.toggle('on', j.offsetTop + 16 <= y + 1));
+  }
+  const req = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', req, {passive:true}); addEventListener('resize', req); update();
+})();
+</script>
+</body>
+</html>
