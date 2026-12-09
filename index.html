@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-jdcFUYD1+2g67EehKEJD7bI41RJ3xiMCVRDEYTQ/y50='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-z3t7ZN88EffNv0cSKa0PWtN2pUFCxOGzOWPXojmyhag='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jean · JantheSec | Cyber Defense Analyst</title>
@@ -127,7 +127,7 @@ h1 mark{background:linear-gradient(transparent 55%, var(--marker) 55% 92%, trans
 .xp ul{flex-direction:row;flex-wrap:nowrap;gap:24px;overflow-x:auto}
 .xp li{flex:none}
 .xp b{display:inline}
-.soon{font-family:var(--font-mono);font-size:.68rem;font-weight:400;border:1px dashed var(--line);padding:1px 6px;border-radius:4px;color:var(--muted);vertical-align:middle;margin-left:6px}
+.soon{white-space:nowrap;font-family:var(--font-mono);font-size:.68rem;font-weight:400;border:1px dashed var(--line);padding:1px 6px;border-radius:4px;color:var(--muted);vertical-align:middle;margin-left:6px}
 
 /* trilhas de estudo + roadmap em árvore */
 .tracks{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:12px;margin-bottom:16px}
@@ -324,7 +324,9 @@ h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem, 4vw, 
 .credit a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
 .credit a:hover{border-bottom-color:var(--ink)}
 .skills{display:grid;grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));gap:12px}
-.skill{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.skill{text-decoration:none;color:inherit;transition:border-color .15s;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.skill:hover{border-color:var(--ink)}
+.skill:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
 .skill .cmd{font-family:var(--font-mono);font-weight:600;font-size:.9rem;color:var(--pen);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .skill .verb{font-family:var(--font-display);font-weight:700;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--margin)}
 .skill pre{margin-top:auto!important}
@@ -358,7 +360,11 @@ h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem, 4vw, 
 .carousel{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
 .projects{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border:1px solid var(--line);border-radius:8px;background:var(--card);min-width:0;outline-offset:4px}
 .projects::-webkit-scrollbar{display:none}
-.project{flex:0 0 100%;scroll-snap-align:center;padding:40px clamp(20px,5vw,56px);display:flex;flex-direction:column;gap:12px;min-width:0;min-height:230px;justify-content:center}
+.project{flex:0 0 100%;scroll-snap-align:center;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px clamp(20px,3vw,36px);align-items:center;min-width:0}
+.project .ptxt{display:flex;flex-direction:column;gap:12px;min-width:0}
+.project .shot{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f6f6f5}
+.project .shot img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+@media (max-width:760px){.project{grid-template-columns:1fr}}
 .project h3{font-family:var(--font-mono);font-size:1.35rem;margin:0}
 .project p{margin:0;color:var(--muted);max-width:60ch;font-size:1.02rem}
 .car-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s}
@@ -454,35 +460,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         </div>
         <div class="actions">
           <button class="btn" id="copy-install" type="button">Copiar pedido de instalação</button>
-          <a class="btn ghost" href="https://github.com/Jeanrlx">Ver no GitHub</a>
+          <a class="btn ghost" href="https://github.com/Jeanrlx/Jeanrlx.github.io/tree/main/skills" target="_blank" rel="noopener">Ver no GitHub</a>
         </div>
       </div>
       <div class="skills">
-        <article class="skill">
+        <a class="skill" href="https://github.com/Jeanrlx/Jeanrlx.github.io/tree/main/skills/lesson" target="_blank" rel="noopener">
           <span class="verb">Aprenda</span>
           <div class="cmd">/lesson</div>
           <p>Aula visual sobre um conceito.</p>
-        </article>
-        <article class="skill">
+        </a>
+        <a class="skill" href="https://github.com/Jeanrlx/Jeanrlx.github.io/tree/main/skills/video-lesson" target="_blank" rel="noopener">
           <span class="verb">Entenda</span>
           <div class="cmd">/video-lesson</div>
           <p>Vídeo narrado de ~4 minutos.</p>
-        </article>
-        <article class="skill">
+        </a>
+        <a class="skill" href="https://github.com/Jeanrlx/Jeanrlx.github.io/tree/main/skills/quiz" target="_blank" rel="noopener">
           <span class="verb">Questione</span>
           <div class="cmd">/quiz</div>
           <p>Perguntas com correção.</p>
-        </article>
-        <article class="skill">
+        </a>
+        <a class="skill" href="https://github.com/Jeanrlx/Jeanrlx.github.io/tree/main/skills/spaced-repetition" target="_blank" rel="noopener">
           <span class="verb">Fixe</span>
           <div class="cmd">/spaced-repetition</div>
           <p>Revisão em 1, 3, 7, 15 e 30 dias.</p>
-        </article>
-        <article class="skill">
+        </a>
+        <a class="skill" href="https://github.com/Jeanrlx/Jeanrlx.github.io/tree/main/skills/arch-maps" target="_blank" rel="noopener">
           <span class="verb">Visualize</span>
           <div class="cmd">/arch-maps</div>
           <p>Mapas de arquitetura e fluxos.</p>
-        </article>
+        </a>
         
       </div>
     </div>
@@ -536,16 +542,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <button class="car-btn" type="button" id="proj-prev" aria-label="Projeto anterior">‹</button>
         <div class="projects" id="proj-track" tabindex="0" aria-label="Projetos, use as setas para navegar">
         <article class="project" role="group" aria-roledescription="projeto">
-          <h3>jean-skills <span class="soon">repo em breve</span></h3>
+          <figure class="shot"><img src="img/proj-jean-skills.jpg" alt="Banner do jean-skills: cinco comandos de estudo ligados a seu estudo" loading="lazy" width="1800" height="900"></figure>
+          <div class="ptxt">
+          <h3>jean-skills</h3>
           <p>As skills desta página, prontas para instalar no seu agente de IA.</p>
+          <a href="https://github.com/Jeanrlx/Jeanrlx.github.io/tree/main/skills" target="_blank" rel="noopener">Ver código →</a>
+          </div>
         </article>
         <article class="project" role="group" aria-roledescription="projeto">
+          <figure class="shot"><img src="img/proj-second-brain.jpg" alt="Banner do second-brain: clientes de IA ligados às notas em Markdown" loading="lazy" width="1800" height="900"></figure>
+          <div class="ptxt">
           <h3>second-brain <span class="soon">repo em breve</span></h3>
           <p>Meu segundo cérebro: um servidor MCP na Cloudflare onde a IA salva e busca minhas notas de estudo.</p>
+          </div>
         </article>
         <article class="project" role="group" aria-roledescription="projeto">
+          <figure class="shot"><img src="img/proj-ioc-analyzer.jpg" alt="Banner do ioc-analyzer: fontes de reputação ligadas a um veredito" loading="lazy" width="1800" height="900"></figure>
+          <div class="ptxt">
           <h3>ioc-analyzer <span class="soon">em planejamento</span></h3>
           <p>Recebe um IP, domínio, URL ou hash e cruza a reputação em várias fontes, como VirusTotal, Shodan, AbuseIPDB, IBM X-Force e Hybrid Analysis, num veredito único.</p>
+          </div>
         </article>
       </div>
         <button class="car-btn" type="button" id="proj-next" aria-label="Próximo projeto">›</button>
@@ -651,13 +667,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   });
 })();
 
-const installText = "Clone https://github.com/Jeanrlx/jean-skills e instale as skills seguindo o AGENTS.md do repositório.";
+const installText = "Instale as skills da pasta skills/ de https://github.com/Jeanrlx/Jeanrlx.github.io seguindo o README dessa pasta.";
 const btn = document.getElementById('copy-install');
 const toast = document.getElementById('toast');
 function show(msg){ toast.textContent = msg; toast.hidden = false; clearTimeout(show.t); show.t = setTimeout(()=>toast.hidden = true, 2200); }
 btn.addEventListener('click', () => {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(installText).then(() => show('Pedido copiado'), () => show(installText));
+    navigator.clipboard.writeText(installText).then(() => show('Pedido copiado. Cole no seu agente de IA.'), () => show(installText));
   } else { show(installText); }
 });
 
