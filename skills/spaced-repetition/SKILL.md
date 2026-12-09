@@ -3,6 +3,8 @@ name: "spaced-repetition"
 description: "Review a study topic with spaced repetition (1, 3, 7, 15, 30 days), new questions each round, cards kept in the Second Brain. Use for \"/spaced-repetition\", \"revisar\", \"o que tenho pra revisar hoje\"."
 ---
 
+<!-- Inspired by the spaced-repetition skill in ganeko-skills by Yudi Ganeko (https://github.com/YudiG12/ganeko-skills), MIT License, Copyright (c) 2026 Yudi Ganeko. Rewritten here: fixed 1-3-7-15-30 day ladder kept as a Markdown table in the Second Brain, no script. -->
+
 Arguments: `[topic or track] [--add <concept>]`
 
 A **review** brings back the topics that are due today and asks fresh questions about each one, so the user remembers them weeks later. Each topic climbs a ladder of intervals: **1, 3, 7, 15 and 30 days**. A correct answer moves it one step up; a wrong one moves it one step down.

@@ -25,8 +25,16 @@ Ou peça direto ao seu agente: *"Instale as skills da pasta skills/ de https://g
 
 `/video-lesson` e `/arch-maps` baixam os scripts e templates do repositório original na primeira execução.
 
-## Créditos
+## Créditos e o que mudou
 
-`/lesson`, `/video-lesson`, `/quiz` e `/arch-maps` são adaptações das [ganeko-skills](https://github.com/YudiG12/ganeko-skills), de **Yudi Ganeko**, publicadas sob licença MIT. `/spaced-repetition` foi escrita aqui, inspirada no mesmo formato.
+Todas as skills partem das [ganeko-skills](https://github.com/YudiG12/ganeko-skills), de **Yudi Ganeko** (licença MIT). O que mudou aqui:
 
-Licença: [MIT](LICENSE).
+| Skill | Mudanças em relação ao original |
+|---|---|
+| `/lesson` | Guia de estilo (STYLE.md) embutido no arquivo; salva a aula no Second Brain quando ele está conectado. |
+| `/video-lesson` | Mesmo fluxo; os scripts e o motor de vídeo continuam vindo do repositório original. |
+| `/quiz` | Fontes (SOURCES.md) embutidas; novo modo `--entrevista` para treinar entrevistas. |
+| `/spaced-repetition` | Reescrita: escada fixa de 1, 3, 7, 15 e 30 dias, cartões numa tabela em Markdown no Second Brain, sem script (o original usa FSRS e `sr.py`). |
+| `/arch-maps` | Guias LLD.md e README-IMAGES.md embutidos; os templates continuam vindo do repositório original. |
+
+Cada SKILL.md mantém um aviso de origem no topo. Licença: [MIT](LICENSE), com o copyright do Yudi preservado.

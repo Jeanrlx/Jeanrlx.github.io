@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7foJVre1rbvJGTF9yag0mlhqrmsK59eok/WRQstcMqs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-z3t7ZN88EffNv0cSKa0PWtN2pUFCxOGzOWPXojmyhag='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jean · JantheSec | Cyber Defense Analyst</title>
@@ -673,7 +673,7 @@ const toast = document.getElementById('toast');
 function show(msg){ toast.textContent = msg; toast.hidden = false; clearTimeout(show.t); show.t = setTimeout(()=>toast.hidden = true, 2200); }
 btn.addEventListener('click', () => {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(installText).then(() => show('Pedido copiado'), () => show(installText));
+    navigator.clipboard.writeText(installText).then(() => show('Pedido copiado. Cole no seu agente de IA.'), () => show(installText));
   } else { show(installText); }
 });
 
