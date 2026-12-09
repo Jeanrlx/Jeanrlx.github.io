@@ -127,7 +127,7 @@ h1 mark{background:linear-gradient(transparent 55%, var(--marker) 55% 92%, trans
 .xp ul{flex-direction:row;flex-wrap:nowrap;gap:24px;overflow-x:auto}
 .xp li{flex:none}
 .xp b{display:inline}
-.soon{font-family:var(--font-mono);font-size:.68rem;font-weight:400;border:1px dashed var(--line);padding:1px 6px;border-radius:4px;color:var(--muted);vertical-align:middle;margin-left:6px}
+.soon{white-space:nowrap;font-family:var(--font-mono);font-size:.68rem;font-weight:400;border:1px dashed var(--line);padding:1px 6px;border-radius:4px;color:var(--muted);vertical-align:middle;margin-left:6px}
 
 /* trilhas de estudo + roadmap em árvore */
 .tracks{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:12px;margin-bottom:16px}
@@ -358,7 +358,11 @@ h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem, 4vw, 
 .carousel{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
 .projects{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border:1px solid var(--line);border-radius:8px;background:var(--card);min-width:0;outline-offset:4px}
 .projects::-webkit-scrollbar{display:none}
-.project{flex:0 0 100%;scroll-snap-align:center;padding:40px clamp(20px,5vw,56px);display:flex;flex-direction:column;gap:12px;min-width:0;min-height:230px;justify-content:center}
+.project{flex:0 0 100%;scroll-snap-align:center;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px clamp(20px,3vw,36px);align-items:center;min-width:0}
+.project .ptxt{display:flex;flex-direction:column;gap:12px;min-width:0}
+.project .shot{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f6f6f5}
+.project .shot img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+@media (max-width:760px){.project{grid-template-columns:1fr}}
 .project h3{font-family:var(--font-mono);font-size:1.35rem;margin:0}
 .project p{margin:0;color:var(--muted);max-width:60ch;font-size:1.02rem}
 .car-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s}
@@ -536,16 +540,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <button class="car-btn" type="button" id="proj-prev" aria-label="Projeto anterior">‹</button>
         <div class="projects" id="proj-track" tabindex="0" aria-label="Projetos, use as setas para navegar">
         <article class="project" role="group" aria-roledescription="projeto">
+          <figure class="shot"><img src="img/proj-jean-skills.jpg" alt="Banner do jean-skills: cinco comandos de estudo ligados a seu estudo" loading="lazy" width="1800" height="900"></figure>
+          <div class="ptxt">
           <h3>jean-skills <span class="soon">repo em breve</span></h3>
           <p>As skills desta página, prontas para instalar no seu agente de IA.</p>
+          </div>
         </article>
         <article class="project" role="group" aria-roledescription="projeto">
+          <figure class="shot"><img src="img/proj-second-brain.jpg" alt="Banner do second-brain: clientes de IA ligados às notas em Markdown" loading="lazy" width="1800" height="900"></figure>
+          <div class="ptxt">
           <h3>second-brain <span class="soon">repo em breve</span></h3>
           <p>Meu segundo cérebro: um servidor MCP na Cloudflare onde a IA salva e busca minhas notas de estudo.</p>
+          </div>
         </article>
         <article class="project" role="group" aria-roledescription="projeto">
+          <figure class="shot"><img src="img/proj-ioc-analyzer.jpg" alt="Banner do ioc-analyzer: fontes de reputação ligadas a um veredito" loading="lazy" width="1800" height="900"></figure>
+          <div class="ptxt">
           <h3>ioc-analyzer <span class="soon">em planejamento</span></h3>
           <p>Recebe um IP, domínio, URL ou hash e cruza a reputação em várias fontes, como VirusTotal, Shodan, AbuseIPDB, IBM X-Force e Hybrid Analysis, num veredito único.</p>
+          </div>
         </article>
       </div>
         <button class="car-btn" type="button" id="proj-next" aria-label="Próximo projeto">›</button>
