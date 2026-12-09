@@ -317,7 +317,10 @@ h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem, 4vw, 
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 
 /* skills */
-.credit{display:block;margin:-6px 0 12px;font-family:var(--font-mono);font-size:.78rem;font-style:italic;color:var(--muted);letter-spacing:.02em}
+.title-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.title-row h2{margin-bottom:0}
+.title-row + p{margin-top:12px}
+.credit{display:inline-block;margin:0;font-family:var(--font-mono);font-size:.78rem;font-style:italic;color:var(--muted);letter-spacing:.02em}
 .credit a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
 .credit a:hover{border-bottom-color:var(--ink)}
 .skills{display:grid;grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));gap:12px}
@@ -446,8 +449,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <h2>Skills</h2>
-          <span class="credit">by <a href="https://github.com/YudiG12/ganeko-skills" target="_blank" rel="noopener">Yudi Ganeko</a></span>
+          <div class="title-row"><h2>Skills</h2><span class="credit">by <a href="https://github.com/YudiG12/ganeko-skills" target="_blank" rel="noopener">Yudi Ganeko</a></span></div>
           <p>Skills pequenas e independentes para agentes de IA. Cada uma faz uma coisa só, para encaixar no seu jeito de trabalhar em vez de impor o meu.</p>
         </div>
         <div class="actions">
