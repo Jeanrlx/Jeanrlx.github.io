@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-z3t7ZN88EffNv0cSKa0PWtN2pUFCxOGzOWPXojmyhag='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4PVmvzO9T2so0xudb1X35nmfe4Hv8Jj9nafuyaEHQS8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jean · JantheSec | Cyber Defense Analyst</title>
@@ -403,6 +403,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .cert-big ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
 .cert-big li{font-family:var(--font-mono);font-size:.72rem;border:1px dashed var(--line);padding:2px 8px;border-radius:4px}
 .cert-big > div{flex:1;min-width:0}
+.cert-link{margin-top:16px}
 .cert-grid{grid-template-columns:minmax(0,720px)}
 @media (max-width:760px){.nav-cert{display:none}}
 @media (max-width:560px){.cert-big{flex-direction:column;align-items:flex-start}.cert-grid{grid-template-columns:1fr}}
@@ -668,6 +669,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
             <ul aria-label="Domínios da prova">
               <li>Security concepts</li><li>Threats &amp; vulnerabilities</li><li>Security architecture</li><li>Security operations</li><li>Program management</li>
             </ul>
+            <a class="pbtn cert-link" href="https://www.credly.com/badges/9c14c359-b71b-4bef-b93e-24446d9a9db7/public_url" target="_blank" rel="noopener noreferrer">Ver no Credly ↗</a>
           </div>
         </article>
       </div>
@@ -764,9 +766,14 @@ const TRACKS = [
    {n:'Forense digital', d:'Coletar e analisar evidências de forma que se sustentem depois.',
     L:[['Ordem de volatilidade','Coletar primeiro o que some primeiro: memória, conexões e processos; depois disco e logs remotos.',['RFC 3227','Volátil'],'Escreva o roteiro de coleta para um servidor Windows ainda ligado.'],
        ['Cadeia de custódia','Registre quem coletou, quando, como, onde ficou guardado e o hash da evidência. Sem isso a evidência pode ser contestada.',['Hash','Custódia'],'Preencha um formulário de cadeia de custódia para uma imagem de disco.'],
-       ['Aquisição','Imagem de disco e dump de memória com ferramentas confiáveis, sempre gerando hash na origem e na cópia.',['FTK Imager','KAPE','DumpIt'],'Faça a coleta triagem de uma VM com KAPE.']],
+       ['Aquisição','Imagem de disco e dump de memória com ferramentas confiáveis, sempre gerando hash na origem e na cópia.',['FTK Imager','KAPE','DumpIt'],'Faça a coleta triagem de uma VM com KAPE.'],
+       ['Imagem de disco','Cópia bit a bit do disco inteiro, inclusive espaço livre e áreas apagadas. Calcula-se o hash do original e da cópia, e toda a análise acontece só na cópia.',['dd','dc3dd','E01','Write blocker'],'Crie a imagem de um pendrive com dc3dd, confira o SHA-256 e monte a cópia somente leitura.'],
+       ['Sistemas de arquivos','Como o disco se organiza: tabela de partições, sistema de arquivos e metadados de cada arquivo. É o mapa para achar e interpretar a evidência.',['MBR e GPT','NTFS','ext4','ADS'],'Abra uma imagem com mmls e fls e identifique as partições, os arquivos e um ADS.'],
+       ['Recuperação de dados','Apagar um arquivo só libera o espaço: o conteúdo fica no disco até ser sobrescrito. Dá para recuperar pelos metadados ou pela assinatura do arquivo.',['Sleuth Kit','Autopsy','File carving','Slack space'],'Apague arquivos de um pendrive de teste e recupere-os com Autopsy e PhotoRec.']],
     R:[['Forense de memória','Encontra processos injetados, conexões e credenciais que nunca tocaram o disco.',['Volatility','Injeção','LSASS'],'Analise um dump de memória de desafio e identifique o processo malicioso.'],
        ['Artefatos do Windows','Prefetch, Amcache, ShimCache, LNK, Jump Lists, Shellbags e Registro provam execução e acesso a arquivos.',['Prefetch','Amcache','Registro'],'Prove que um executável rodou usando dois artefatos diferentes.'],
+       ['Artefatos de Linux e navegador','No Linux, histórico do shell, logs de autenticação e tarefas agendadas mostram o que foi executado. No navegador, histórico, downloads e cookies mostram o caminho do usuário.',['bash_history','auth.log','Histórico do navegador'],'Num servidor de laboratório, encontre o login SSH e os comandos executados logo depois.'],
+       ['Antiforense','Técnicas do atacante para apagar ou disfarçar rastros. Reconhecer esses sinais também é evidência.',['Timestomping','Limpeza de logs','BitLocker'],'Altere a data de um arquivo e detecte a mudança comparando $SI e $FN na MFT.'],
        ['Linha do tempo','Ordenar artefatos de disco, logs e rede para contar a história do ataque, do acesso inicial ao impacto.',['Plaso','MFT','Super timeline'],'Monte a timeline de um caso de laboratório e destaque o acesso inicial.']]},
    {n:'Pós-incidente e melhoria', d:'Aprender com o incidente para o próximo ser menor.',
     L:[['Lições aprendidas','Reunião sem caça às bruxas: o que funcionou, o que faltou, o que muda e quem é dono de cada ação.',['Post-mortem','Ações'],'Escreva o post-mortem de um incidente que você atendeu.'],
@@ -897,6 +904,11 @@ const PI = ['Artigo','Simon Willison · série sobre prompt injection','https://
 const AGENTS = ['Artigo','Anthropic · Building effective agents','https://www.anthropic.com/engineering/building-effective-agents'];
 const PS = (path, t) => ['Lab', 'Web Security Academy · ' + t, 'https://portswigger.net/web-security/' + path];
 const MAT = {
+  'Imagem de disco':[['Doc','forensics.wiki · dc3dd','https://forensics.wiki/dc3dd/'],['Aula','UMass CS365 · Acquisition, volumes, MBRs','https://people.cs.umass.edu/~brian/2023-fall-cs365/lecture-notes/06-acquisition-volumes-mbrs']],
+  'Sistemas de arquivos':[['Artigo','HackTricks · Partitions, file systems e carving','https://book.hacktricks.xyz/generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving'],['Livro','Brian Carrier · File System Forensic Analysis (trecho)','https://www.computerworld.com/article/1701967/book-excerpt-file-system-forensic-analysis.html']],
+  'Recuperação de dados':[['Doc','Autopsy · PhotoRec Carver','https://www.sleuthkit.org/autopsy/docs/user-docs/4.21.0/photorec_carver_page.html'],['Doc','CGSecurity · PhotoRec Data Carving','https://www.cgsecurity.org/wiki/PhotoRec_Data_Carving']],
+  'Artefatos de Linux e navegador':[['Artigo','Magnet Forensics · Linux artifacts every investigator should know','https://www.magnetforensics.com/blog/6-new-linux-artifacts-and-why-they-matter/'],['Artigo','SANS · Google Chrome forensics','https://www.sans.org/blog/google-chrome-forensics']],
+  'Antiforense':[['Doc','MITRE ATT&CK · T1070.001 Clear Windows Event Logs','https://attack.mitre.org/techniques/T1070/001'],['Artigo','Magnet Forensics · NTFS timestamp mismatch','https://www.magnetforensics.com/blog/expose-evidence-of-timestomping-with-the-ntfs-timestamp-mismatch-artifact/']],
   'Ciclos de resposta':[['Doc','NIST SP 800-61r3 · Incident Response','https://csrc.nist.gov/pubs/sp/800/61/r3/final']],
   'Logs do Windows':[['Ferramenta','Sysmon · Microsoft Learn','https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon']],
   'Regras Sigma':[['Repositório','SigmaHQ · regras de detecção','https://github.com/SigmaHQ/sigma']],
@@ -944,6 +956,24 @@ const MAT = {
   'Frameworks':[['Doc','OWASP Top 10 for LLM Applications','https://genai.owasp.org/llm-top-10/'],['Site','MITRE ATLAS','https://atlas.mitre.org/'],['Doc','NIST AI RMF','https://www.nist.gov/itl/ai-risk-management-framework']]
 };
 const CHIP = {
+'dd':'Comando do Linux que copia dados bloco a bloco. Na forense, gera a imagem raw de um disco inteiro. Trocar if e of destrói a evidência.',
+'dc3dd':'Versão do dd feita para forense: calcula o hash durante a cópia, registra log e mostra o progresso.',
+'E01':'Formato Expert Witness (EnCase): imagem com compressão, hash embutido e metadados do caso. A alternativa ao raw do dd.',
+'Write blocker':'Dispositivo ou software que deixa ler o disco e bloqueia qualquer escrita, para a coleta não alterar a evidência.',
+'MBR e GPT':'Tabelas de partição. O MBR é o formato antigo, com até 4 partições primárias e 2 TB; o GPT é o atual, usado com UEFI e com cópia de backup no fim do disco.',
+'NTFS':'Sistema de arquivos do Windows. A MFT guarda um registro por arquivo, com dois conjuntos de datas ($SI e $FN) e o journal de mudanças.',
+'ext4':'Sistema de arquivos padrão do Linux. Cada arquivo tem um inode com dono, permissões e datas; o journal ajuda a reconstruir mudanças.',
+'ADS':'Alternate Data Stream: dado escondido "atrás" de um arquivo NTFS. O Zone.Identifier mostra de onde veio um download; atacantes usam ADS para esconder payload.',
+'Sleuth Kit':'Conjunto de ferramentas de linha de comando para analisar imagens: mmls (partições), fls (arquivos, inclusive apagados), istat e icat.',
+'Autopsy':'Interface gráfica do Sleuth Kit: abre a imagem, indexa, recupera apagados, faz carving e monta a linha do tempo.',
+'File carving':'Recuperação de arquivos pelo conteúdo (cabeçalho e rodapé), sem depender dos metadados. Funciona mesmo com o sistema de arquivos danificado.',
+'Slack space':'Sobra entre o fim do arquivo e o fim do último cluster. Pode guardar restos de arquivos antigos; o espaço não alocado guarda arquivos apagados.',
+'bash_history':'Histórico de comandos do shell de cada usuário (~/.bash_history). Atacantes costumam apagar ou desativar, e a ausência também chama atenção.',
+'auth.log':'Log de autenticação do Linux (/var/log/auth.log ou secure): logins SSH, sudo, falhas de senha e criação de usuário.',
+'Histórico do navegador':'Bancos SQLite do Chrome, Edge e Firefox com histórico, downloads, cookies e buscas. Mostram de onde veio o phishing ou o download.',
+'Timestomping':'Alterar as datas de um arquivo para ele se misturar aos legítimos. No NTFS, a diferença entre $SI e $FN costuma denunciar.',
+'Limpeza de logs':'Apagar logs para esconder o ataque (MITRE T1070). O próprio apagamento gera rastro: evento 1102 no Security e 104 no System.',
+'BitLocker':'Criptografia de disco do Windows. Sem a chave de recuperação, a imagem fica ilegível: por isso a chave e a memória são coletadas com a máquina ligada.',
 'NIST SP 800-61r3':'Guia do NIST para resposta a incidentes, revisado em 2025 para se alinhar às funções do CSF 2.0.',
 'CIA':'Confidencialidade, integridade e disponibilidade. Um incidente é o evento que ameaça pelo menos um desses três pilares.',
 'Matriz de impacto':'Tabela que cruza impacto no negócio com urgência para definir a prioridade de cada incidente.',
@@ -1370,6 +1400,24 @@ const V = (t, id) => ['Vídeo', t, 'https://www.youtube.com/watch?v=' + id];
 const D = (t, u) => ['Doc', t, u];
 const S = (t, u) => ['Site', t, u];
 const CHIPMAT = {
+'dd':[D('dd(1) · Linux manual page','https://www.man7.org/linux/man-pages/man1/dd.1.html'), D('forensics.wiki · dcfldd','https://forensics.wiki/dcfldd/')],
+'dc3dd':[D('forensics.wiki · dc3dd','https://forensics.wiki/dc3dd/'), ['Ferramenta','Kali Tools · dc3dd','https://www.kali.org/tools/dc3dd']],
+'E01':[D('forensics.wiki · EnCase image file format','https://forensics.wiki/encase_image_file_format/'), ['Repositório','libewf','https://github.com/libyal/libewf/wiki']],
+'Write blocker':[D('NIST CFTT · Strategy for testing hardware write block devices','https://www.nist.gov/publications/strategy-testing-hardware-write-block-devices'), ['Aula','UMass CS365 · Acquisition, volumes, MBRs','https://people.cs.umass.edu/~brian/2023-fall-cs365/lecture-notes/06-acquisition-volumes-mbrs']],
+'MBR e GPT':[['Lab','TryHackMe · MBR and GPT Analysis','https://tryhackme.com/room/mbrandgptanalysis'], ['Artigo','HackTricks · Partitions, file systems e carving','https://book.hacktricks.xyz/generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving']],
+'NTFS':[['Artigo','Andrea Fortuna · NTFS forensics deep dive','https://andreafortuna.org/2026/07/06/ntfs-forensics-deep-dive/'], ['Artigo','Infosec · NTFS timestamps em investigação','https://infosecinstitute.com/resources/digital-forensics/understanding-critical-windows-artifacts-and-their-relevance-during-investigation/']],
+'ext4':[['Artigo','Oracle Linux · Understanding ext4 disk layout','https://blogs.oracle.com/linux/post/understanding-ext4-disk-layout-part-1'], ['Paper','DFRWS · An analysis of ext4 for digital forensics','https://dfrws.org/sites/default/files/session-files/2012_USA_pres-an_analysis_of_ext4_for_digital_forensics.pdf']],
+'ADS':[['Artigo','SANS · Alternate Data Streams overview','https://www.sans.org/blog/alternate-data-streams-overview'], ['Artigo','Digital Detective · Zone.Identifier stream','https://www.digital-detective.net/forensic-analysis-of-zone-identifier-stream/']],
+'Sleuth Kit':[D('The Sleuth Kit · visão geral das ferramentas','https://wiki.sleuthkit.org/TSK-Tool-Overview/'), D('The Sleuth Kit · fls','https://www.sleuthkit.org/sleuthkit/man/fls.html')],
+'Autopsy':[D('Autopsy · documentação','https://www.sleuthkit.org/autopsy/docs/user-docs/4.21.0/photorec_carver_page.html'), D('forensics.wiki · The Sleuth Kit','https://forensics.wiki/the_sleuth_kit')],
+'File carving':[D('CGSecurity · PhotoRec Data Carving','https://www.cgsecurity.org/wiki/PhotoRec_Data_Carving'), D('CGSecurity · Recovering deleted files using PhotoRec','https://www.cgsecurity.org/testdisk_doc/photorec.html')],
+'Slack space':[['Artigo','TechTarget · O que é slack space','https://www.techtarget.com/whatis/definition/slack-space-file-slack-space'], ['Artigo','Pen Test Partners · Unallocated space analysis','https://www.pentestpartners.com/security-blog/unallocated-space-analysis/']],
+'bash_history':[['Artigo','Hermes Codex · Linux shell history','https://hermes-codex.vercel.app/forensics/linux-shell-history/'], ['Artigo','Magnet Forensics · Linux artifacts every investigator should know','https://www.magnetforensics.com/blog/6-new-linux-artifacts-and-why-they-matter/']],
+'auth.log':[['Artigo','Hermes Codex · Linux auth logs','https://hermes-codex.vercel.app/forensics/linux-auth-logs/'], ['Cheatsheet','Linux Forensics Analysis','https://fareedfauzi.github.io/cheatsheets/linux-forensics']],
+'Histórico do navegador':[['Artigo','SANS · Google Chrome forensics','https://www.sans.org/blog/google-chrome-forensics'], ['Repositório','Hindsight · histórico do Chrome','https://github.com/obsidianforensics/hindsight']],
+'Timestomping':[['Artigo','Inversecos · Timestomping detection','https://inversecos.com/2022/04/defence-evasion-technique-timestomping.html'], ['Artigo','SANS · Detecting time stamp manipulation','https://www.sans.org/blog/digital-forensics-detecting-time-stamp-manipulation/']],
+'Limpeza de logs':[D('MITRE ATT&CK · T1070.001','https://attack.mitre.org/techniques/T1070/001'), D('Elastic · regra Clearing Windows Event Logs','https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/windows/defense_evasion_clearing_windows_event_logs')],
+'BitLocker':[D('Microsoft · BitLocker','https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/'), ['Artigo','Forensic Focus · imagem BitLocker clear-key','https://www.forensicfocus.com/articles/how-to-process-a-clear-key-bitlocker-image-file-to-generate-a-decrypted-raw-image/']],
 'NIST SP 800-61r3':[NIST61, D('NIST · Cybersecurity Framework 2.0','https://www.nist.gov/cyberframework')],
 'CIA':[V('Cyber Security Essentials · The CIA Triad Explained','bkJuj2OZubI'), V('The CIA Triad: A Visual Explanation','eN-oFSTqMx8')],
 'Matriz de impacto':[CISA_PB, D('SANS · Incident Handler\'s Handbook','https://www.sans.org/white-papers/33901')],
